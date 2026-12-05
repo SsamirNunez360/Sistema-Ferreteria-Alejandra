@@ -28,9 +28,17 @@ erDiagram
     clientes |o--o{ pedidos : hace
     clientes |o--o{ ventas : compra
     ventas ||--o{ abonos : recibe
+    users ||--o{ cortes_caja : cierra
     cotizaciones |o--o| ventas : "se convierte en"
     pedidos |o--o| ventas : "se convierte en"
 ```
+
+Diagramas generados a partir de las migraciones (`docs/diagramas/`):
+
+- [Modelo lógico](diagramas/modelo-logico.svg): tablas, claves y relaciones.
+- [Modelo físico](diagramas/modelo-fisico.svg): todas las columnas con su tipo, nulos y únicos. También en [PDF](diagramas/modelo-fisico.pdf).
+
+Las relaciones de origen van en un solo sentido: la venta guarda de qué pedido o cotización viene (`pedido_id`, `cotizacion_id`, únicos), así no hay referencias circulares.
 
 ## 3. Tablas
 
@@ -47,7 +55,7 @@ erDiagram
 - `existencia` y `existencia_reservada` **no** se editan en el formulario: solo cambian por movimientos.
 - No se envía a la papelera si tiene existencia reservada por pedidos abiertos (409).
 
-**`categorias`** (lista de apoyo, no es módulo): `nombre` único, `slug` único, `orden`, `visible`. Se administra desde Productos; no se elimina si tiene productos (409).
+**`categorias`** (lista de apoyo, no es módulo): `nombre` único, `slug` único, `orden`, `visible`, `es_demo`, auditoría y softDeletes. Se administra desde Productos; no se envía a la papelera si tiene productos (409).
 
 **`movimientos_inventario`** (kárdex): `producto_id`, `tipo` enum, `cantidad` (positiva entra, negativa sale), `existencia_anterior`, `existencia_resultante`, `motivo` nullable, `origen_type` + `origen_id` (venta o ajuste, nullable), `created_by`, timestamps.
 
@@ -61,7 +69,7 @@ erDiagram
 La reserva de pedidos no cambia `existencia`, solo `existencia_reservada`, por eso no va al kárdex.
 
 ### Módulo 2 · Cotizaciones
-**`cotizaciones`**: `numero` único ("C-000123"), `fecha`, `cliente_id` nullable, `cliente_nombre` (si no está registrado), `vigencia_dias` (def. 15), `vence_el` (date), `subtotal`, `descuento`, `total`, `estado` enum (`vigente`, `aceptada`, `vencida`, `anulada`), `venta_id` nullable, `notas`, `es_demo`.
+**`cotizaciones`**: `numero` único ("C-000123"), `fecha`, `cliente_id` nullable, `cliente_nombre` (si no está registrado), `vigencia_dias` (def. 15), `vence_el` (date), `subtotal`, `descuento`, `total`, `estado` enum (`vigente`, `aceptada`, `vencida`, `anulada`), `notas`, `es_demo`. La venta que la acepta se guarda en `ventas.cotizacion_id`.
 **`cotizacion_detalles`**: `cotizacion_id`, `producto_id`, `cantidad`, `precio_unitario`, `subtotal`.
 
 - No toca la existencia. Solo se edita mientras está `vigente`.
@@ -70,7 +78,7 @@ La reserva de pedidos no cambia `existencia`, solo `existencia_reservada`, por e
 - Eliminar = anular (no se permite si ya está aceptada).
 
 ### Módulo 3 · Pedidos en línea
-**`pedidos`**: `numero` único ("P-000123"), `cliente_nombre`, `cliente_telefono` (8 dígitos), `cliente_id` nullable, `notas`, `estado` enum (`recibido`, `confirmado`, `listo`, `entregado`, `cancelado`), `total`, `venta_id` nullable, `created_by` **nullable** (nulo cuando lo crea un visitante).
+**`pedidos`**: `numero` único ("P-000123"), `cliente_nombre`, `cliente_telefono` (8 dígitos), `cliente_id` nullable, `notas`, `estado` enum (`recibido`, `confirmado`, `listo`, `entregado`, `cancelado`), `total`, `es_demo`, `created_by` **nullable** (nulo cuando lo crea un visitante). La venta de la entrega se guarda en `ventas.pedido_id`.
 **`pedido_detalles`**: `pedido_id`, `producto_id`, `cantidad`, `precio_unitario`, `subtotal`.
 
 - **Al recibirse** valida el disponible y suma a `existencia_reservada`.
@@ -87,7 +95,7 @@ La reserva de pedidos no cambia `existencia`, solo `existencia_reservada`, por e
 - No se envía a la papelera si tiene saldo pendiente (409).
 
 ### Módulo 5 · Ventas (POS)
-**`ventas`**: `numero` único ("V-000123"), `fecha`, `cliente_id` nullable (nulo = consumidor final, solo contado), `forma_pago` enum (`contado`, `credito`), `subtotal`, `descuento`, `total`, `efectivo_recibido` nullable, `cambio` nullable, `pagado`, `estado` enum (`pagada`, `pendiente`), `pedido_id` nullable, `cotizacion_id` nullable. El vendedor es `created_by`.
+**`ventas`**: `numero` único ("V-000123"), `fecha`, `cliente_id` nullable (nulo = consumidor final, solo contado), `forma_pago` enum (`contado`, `credito`), `subtotal`, `descuento`, `total`, `efectivo_recibido` nullable, `cambio` nullable, `pagado`, `estado` enum (`pagada`, `pendiente`), `pedido_id` nullable único, `cotizacion_id` nullable único, `es_demo`. El vendedor es `created_by`.
 **`venta_detalles`**: `venta_id`, `producto_id`, `cantidad`, `precio_unitario`, `subtotal`.
 
 1. Cada producto debe tener **disponible** suficiente.
@@ -96,6 +104,12 @@ La reserva de pedidos no cambia `existencia`, solo `existencia_reservada`, por e
 4. Al guardar: baja la existencia (kárdex `venta`) y, si es crédito, sube el saldo.
 5. **Eliminar = anular:** devuelve la existencia (`anulacion_venta`) y descuenta del saldo lo pendiente. Restaurar vuelve a aplicarla si hay disponible.
 6. **Comprobante** imprimible (no fiscal) y **corte de caja**: totales del día por vendedor y forma de pago y abonos recibidos.
+
+**`cortes_caja`** (cierre del vendedor al final del turno): `fecha`, `efectivo_esperado` (ventas al contado + abonos en efectivo del turno), `efectivo_contado` (lo que cuenta el vendedor), `diferencia` (contado − esperado), `resultado` enum (`cuadrado`, `faltante`, `sobrante`), `nota`, `created_by` (vendedor), timestamps, softDeletes.
+
+- El esperado lo calcula el sistema; el vendedor solo escribe lo contado.
+- Un corte por vendedor y día; las ventas posteriores al corte pasan al día siguiente.
+- La nota es obligatoria si hay faltante o sobrante.
 
 ## 4. Configuración del negocio (vendible)
 
