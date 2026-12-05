@@ -33,10 +33,10 @@ erDiagram
     pedidos |o--o| ventas : "se convierte en"
 ```
 
-Diagramas generados a partir de las migraciones (`docs/diagramas/`):
+Diagramas en `docs/diagramas/`:
 
-- [Modelo lógico](diagramas/modelo-logico.svg): tablas, claves y relaciones.
-- [Modelo físico](diagramas/modelo-fisico.svg): todas las columnas con su tipo, nulos y únicos. También en [PDF](diagramas/modelo-fisico.pdf).
+- [Modelo entidad-relación (notación de Peter Chen)](diagramas/modelo-chen.drawio): entidades, atributos y relaciones con su cardinalidad. Se abre en draw.io (app.diagrams.net).
+- [Diagrama EER de MySQL Workbench](diagramas/modelo-workbench.png): todas las tablas con sus columnas, tipos y llaves foráneas. El modelo editable está en [`ferreteria_alejandra.mwb`](diagramas/ferreteria_alejandra.mwb) y se generó del script [`ferreteria_alejandra.sql`](diagramas/ferreteria_alejandra.sql) (File → Import → Reverse Engineer MySQL Create Script).
 
 Las relaciones de origen van en un solo sentido: la venta guarda de qué pedido o cotización viene (`pedido_id`, `cotizacion_id`, únicos), así no hay referencias circulares.
 
