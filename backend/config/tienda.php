@@ -1,0 +1,31 @@
+<?php
+
+/*
+| Datos del negocio. Todo se configura en el .env para instalar el mismo
+| sistema en otra ferretería o agroservicio sin tocar el código.
+*/
+
+return [
+    'nombre' => env('TIENDA_NOMBRE', 'Ferretería Alejandra'),
+    'lema' => env('TIENDA_LEMA', 'Todo para su obra, su casa y el campo'),
+    'telefono' => env('TIENDA_TELEFONO'),
+    // Solo dígitos con código de país, por ejemplo 50499999999.
+    'whatsapp' => env('TIENDA_WHATSAPP'),
+    'direccion' => env('TIENDA_DIRECCION', 'Orocuina, Choluteca'),
+    'horario' => env('TIENDA_HORARIO'),
+    'facebook' => env('TIENDA_FACEBOOK'),
+
+    // Menú del panel: nombre de ruta => texto y roles que lo ven.
+    // Cada módulo se agrega aquí en su commit.
+    'modulos' => [
+        'panel.inicio' => ['texto' => 'Inicio', 'roles' => ['admin', 'vendedor']],
+    ],
+
+    // Módulos que aún no están construidos (se muestran como "Próximamente").
+    'pendientes' => ['Productos e inventario', 'Cotizaciones', 'Pedidos en línea', 'Clientes y crédito', 'Ventas (POS)'],
+
+    'roles' => [
+        'admin' => 'Administrador',
+        'vendedor' => 'Vendedor',
+    ],
+];

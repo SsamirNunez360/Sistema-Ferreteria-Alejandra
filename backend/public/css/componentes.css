@@ -1,0 +1,52 @@
+/* Botones, formularios, alertas, banda de título, login y portada. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  padding: 0.65rem 1.25rem; border: 2px solid transparent; border-radius: var(--radio);
+  font: 600 0.95rem var(--fuente); text-decoration: none; cursor: pointer; transition: background 0.15s ease;
+}
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn--primario { background: var(--marca); color: #fff; }
+.btn--primario:hover { background: var(--marca-oscura); }
+.btn--borde { background: transparent; border-color: var(--acero); color: var(--acero); }
+.btn--borde-claro { background: transparent; border-color: #fff; color: #fff; }
+.btn--peligro { background: var(--error); color: #fff; }
+.btn--bloque { width: 100%; }
+.btn--chico { padding: 0.35rem 0.7rem; font-size: 0.85rem; }
+
+.campo { display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 1rem; }
+.campo label { font-weight: 600; color: var(--acero); }
+.campo input, .campo select, .campo textarea {
+  padding: 0.65rem 0.75rem; border: 1px solid var(--borde); border-radius: var(--radio);
+  font: 1rem var(--fuente); color: var(--texto); background: #fff;
+}
+.campo [aria-invalid='true'] { border-color: var(--error); }
+.campo__error { color: var(--error); font-size: 0.875rem; }
+
+.alerta { padding: 0.75rem 1rem; border-radius: var(--radio); margin-bottom: 1rem; font-size: 0.95rem; }
+.alerta--error { background: #FDECEA; color: var(--error); }
+.alerta--exito { background: #E6F4EA; color: var(--exito); }
+.alerta--aviso { background: #FFF6E0; color: #7A5410; }
+
+.saltar { position: absolute; left: -9999px; top: 0; z-index: 100; background: var(--marca); color: #fff; padding: 0.5rem 1rem; }
+.saltar:focus { left: 1rem; top: 1rem; }
+
+.banda { background: var(--acero); padding: 2.25rem 0; border-bottom: 4px solid var(--marca); }
+.banda__titulo { color: #fff; font-size: 2rem; margin: 0; }
+.banda__subtitulo { color: #CBD2D9; margin: 0.5rem 0 0; max-width: 60ch; }
+
+.centrada { max-width: 640px; margin: 0 auto; text-align: center; }
+
+.acceso { min-height: 60vh; display: grid; place-items: center; padding: 3rem 1rem; background: var(--fondo); }
+.acceso__tarjeta { width: 100%; max-width: 420px; }
+.acceso__titulo { text-align: center; font-size: 1.6rem; }
+.acceso__ayuda { text-align: center; margin: 0 0 1.5rem; font-size: 0.95rem; color: var(--acero-medio); }
+.recordar { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem; font-size: 0.95rem; }
+
+.portada { background: linear-gradient(135deg, var(--acero) 60%, #323F4B); color: #fff; padding: 3.5rem 0; border-bottom: 4px solid var(--marca); }
+.portada__titulo { color: #fff; font-size: 2.4rem; margin: 0; }
+.portada__lema { color: var(--marca); font-weight: 700; font-size: 1.2rem; margin: 0.25rem 0 1rem; }
+.portada__texto { max-width: 60ch; margin: 0 0 1.5rem; color: #E4E7EB; }
+.ventajas { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.ventajas h2 { font-size: 1.15rem; }
+.ventajas p { margin: 0; }
+@media (max-width: 576px) { .portada__titulo { font-size: 1.8rem; } .banda__titulo { font-size: 1.6rem; } }

@@ -1,0 +1,49 @@
+<?php
+
+namespace App\Providers;
+
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\ServiceProvider;
+
+class AppServiceProvider extends ServiceProvider
+{
+    public function register(): void
+    {
+        //
+    }
+
+    public function boot(): void
+    {
+        $this->configurarLimites();
+    }
+
+    /**
+     * login: 6 intentos por minuto por cuenta e IP (alternar usuario y correo
+     * no da más intentos) y 20 por minuto por IP.
+     * api: 60 peticiones por minuto por usuario autenticado o IP.
+     */
+    private function configurarLimites(): void
+    {
+        // En la API responde JSON; en el sitio web regresa al formulario con el mensaje.
+        $demasiados = function (Request $request, array $headers) {
+            $mensaje = 'Demasiados intentos. Espere un minuto e intente de nuevo.';
+
+            return $request->is('api/*') || $request->expectsJson()
+                ? response()->json(['message' => $mensaje], 429, $headers)
+                : back()->withErrors(['login' => $mensaje])->onlyInput('login');
+        };
+
+        RateLimiter::for('login', fn (Request $request) => [
+            Limit::perMinute(6)
+                ->by(mb_strtolower(trim((string) $request->input('login'))).'|'.$request->ip())
+                ->response($demasiados),
+            Limit::perMinute(20)->by($request->ip())->response($demasiados),
+        ]);
+
+        RateLimiter::for('api', fn (Request $request) => Limit::perMinute(60)
+            ->by($request->user()?->id ?: $request->ip())
+            ->response($demasiados));
+    }
+}

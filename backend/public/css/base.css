@@ -1,0 +1,56 @@
+/* Guía de estilo de la ferretería: colores, tipografía y elementos base.
+   Para otro cliente basta con cambiar las variables. */
+:root {
+  --marca: #E8590C;
+  --marca-oscura: #C2410C;
+  --acero: #1F2933;
+  --acero-medio: #52606D;
+  --fondo: #F5F7FA;
+  --borde: #DDE1E8;
+  --texto: #323F4B;
+  --exito: #2F855A;
+  --aviso: #B7791F;
+  --error: #C53030;
+
+  --radio: 6px;
+  --radio-pildora: 999px;
+  --sombra: 0 2px 8px rgba(31, 41, 51, 0.08);
+  --ancho-max: 1200px;
+  --fuente: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0; font-family: var(--fuente); font-size: 1rem; line-height: 1.6;
+  color: var(--texto); background: #fff;
+  display: flex; flex-direction: column; min-height: 100vh;
+}
+.principal { flex: 1; }
+
+h1, h2, h3 { color: var(--acero); line-height: 1.25; margin: 0 0 0.75rem; }
+h1 { font-size: 2rem; font-weight: 700; }
+h2 { font-size: 1.5rem; font-weight: 700; }
+h3 { font-size: 1.2rem; font-weight: 600; }
+
+a { color: var(--marca-oscura); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--marca); outline-offset: 2px;
+}
+img { max-width: 100%; height: auto; display: block; }
+
+.contenedor { width: 100%; max-width: var(--ancho-max); margin: 0 auto; padding: 0 1rem; }
+.seccion { padding: 3rem 0; }
+.seccion--gris { background: var(--fondo); }
+
+.pildora {
+  display: inline-block; padding: 0.15rem 0.75rem; border-radius: var(--radio-pildora);
+  background: var(--marca); color: #fff; font-size: 0.875rem; font-weight: 600;
+}
+.tarjeta { background: #fff; border-radius: var(--radio); box-shadow: var(--sombra); padding: 1.5rem; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}

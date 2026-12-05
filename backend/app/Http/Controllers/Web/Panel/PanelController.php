@@ -1,0 +1,19 @@
+<?php
+
+namespace App\Http\Controllers\Web\Panel;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
+
+/**
+ * Inicio del panel. El resumen del día (ventas, existencia baja y saldos)
+ * se agrega cuando existan los módulos de los que depende.
+ */
+class PanelController extends Controller
+{
+    public function __invoke(Request $request): View
+    {
+        return view('panel.inicio', ['usuario' => $request->user()->load('role')]);
+    }
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@hasSection('titulo')@yield('titulo') | @endif{{ config('tienda.nombre') }}</title>
+    <meta name="description" content="@yield('descripcion', config('tienda.nombre').' — '.config('tienda.lema').'. '.config('tienda.direccion').'.')">
+    <meta name="theme-color" content="#1F2933">
+    <link rel="icon" href="{{ asset('favicon.ico') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="{{ asset('css/base.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/componentes.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/encabezado.css') }}">
+    @stack('estilos')
+</head>
+<body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    @include('partials.encabezado')
+
+    <main id="contenido" class="principal">
+        @if (session('estado'))
+            <div class="contenedor" style="padding-top: 1rem">
+                <div class="alerta alerta--exito" role="status">{{ session('estado') }}</div>
+            </div>
+        @endif
+        @yield('contenido')
+    </main>
+
+    @include('partials.pie')
+    <script src="{{ asset('js/sitio.js') }}" defer></script>
+    @stack('scripts')
+</body>
+</html>
