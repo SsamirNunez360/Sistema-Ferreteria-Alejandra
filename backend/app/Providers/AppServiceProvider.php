@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
@@ -17,6 +18,17 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configurarLimites();
+        $this->configurarFormatos();
+    }
+
+    /**
+     * @lempiras($monto)   → L 1,250.00
+     * @cantidad($numero)  → 12 · 2.5 (sin ceros de más)
+     */
+    private function configurarFormatos(): void
+    {
+        Blade::directive('lempiras', fn (string $valor) => "<?php echo 'L '.number_format((float) ({$valor}), 2); ?>");
+        Blade::directive('cantidad', fn (string $valor) => "<?php echo rtrim(rtrim(number_format((float) ({$valor}), 2, '.', ','), '0'), '.'); ?>");
     }
 
     /**

@@ -1,0 +1,33 @@
+codigo,categoria,nombre,marca,unidad,precio,existencia,minima,descripcion
+HER-001,Herramientas,Martillo de uña 16 oz,,unidad,185.00,24,5,Mango de fibra de vidrio.
+HER-002,Herramientas,Juego de desarmadores 6 piezas,,unidad,240.00,12,3,Planos y de cruz.
+HER-003,Herramientas,Cinta métrica 5 m,,unidad,95.00,30,6,
+HER-004,Herramientas,Alicate universal 8 pulgadas,,unidad,210.00,4,5,
+HER-005,Herramientas,Machete 22 pulgadas,,unidad,165.00,40,10,Con funda.
+HER-006,Herramientas,Pala redonda con mango,,unidad,320.00,0,4,
+HER-007,Herramientas,Carretilla de 5 pies cúbicos,,unidad,1850.00,3,2,Llanta neumática.
+CON-001,Construcción,Cemento gris 42.5 kg,,bolsa,245.00,120,30,
+CON-002,Construcción,Varilla de hierro 3/8 x 6 m,,unidad,135.00,200,50,
+CON-003,Construcción,Bloque de concreto 15 cm,,unidad,18.50,800,200,
+CON-004,Construcción,Clavo de 3 pulgadas,,libra,22.00,150,25,
+CON-005,Construcción,Alambre de amarre,,libra,28.00,18,20,
+CON-006,Construcción,Lámina de zinc 12 pies,,unidad,390.00,60,15,
+ELE-001,Eléctrico,Cable THHN calibre 12,,metro,18.00,500,100,
+ELE-002,Eléctrico,Tomacorriente doble,,unidad,45.00,35,10,
+ELE-003,Eléctrico,Interruptor sencillo,,unidad,38.00,40,10,
+ELE-004,Eléctrico,Bombillo LED 9 W,,unidad,55.00,8,12,
+ELE-005,Eléctrico,Cinta aislante,,rollo,25.00,60,15,
+PLO-001,Plomería,Tubo PVC 1/2 pulgada x 6 m,,unidad,85.00,90,20,
+PLO-002,Plomería,Codo PVC 1/2 pulgada,,unidad,8.00,300,50,
+PLO-003,Plomería,Pegamento para PVC 1/4 galón,,unidad,160.00,15,5,
+PLO-004,Plomería,Llave de paso 1/2 pulgada,,unidad,120.00,0,5,
+PLO-005,Plomería,Teflón,,rollo,12.00,100,20,
+PIN-001,Pinturas,Pintura de aceite blanca,,galon,520.00,14,4,
+PIN-002,Pinturas,Pintura látex para exterior,,galon,450.00,20,5,
+PIN-003,Pinturas,Brocha de 3 pulgadas,,unidad,65.00,25,8,
+PIN-004,Pinturas,Rodillo de 9 pulgadas,,unidad,110.00,3,4,
+AGR-001,Agro y campo,Alambre de púas,,rollo,1150.00,22,5,Rollo de 400 m.
+AGR-002,Agro y campo,Manguera de jardín 1/2 pulgada,,metro,15.00,150,30,
+AGR-003,Agro y campo,Bomba de mochila 16 litros,,unidad,980.00,6,3,
+AGR-004,Agro y campo,Lima triangular,,unidad,48.00,50,10,Para afilar machete.
+AGR-005,Agro y campo,Grapas para cerca,,libra,30.00,40,10,

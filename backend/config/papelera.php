@@ -8,4 +8,6 @@
 
 return [
     'usuarios' => [App\Models\User::class, 'username', 'Usuarios'],
+    'categorias' => [App\Models\Categoria::class, 'nombre', 'Categorías'],
+    'productos' => [App\Models\Producto::class, 'nombre', 'Productos'],
 ];

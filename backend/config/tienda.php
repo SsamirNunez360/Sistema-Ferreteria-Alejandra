@@ -19,10 +19,11 @@ return [
     // Cada módulo se agrega aquí en su commit.
     'modulos' => [
         'panel.inicio' => ['texto' => 'Inicio', 'roles' => ['admin', 'vendedor']],
+        'panel.productos.index' => ['texto' => 'Productos e inventario', 'roles' => ['admin', 'vendedor']],
     ],
 
     // Módulos que aún no están construidos (se muestran como "Próximamente").
-    'pendientes' => ['Productos e inventario', 'Cotizaciones', 'Pedidos en línea', 'Clientes y crédito', 'Ventas (POS)'],
+    'pendientes' => ['Cotizaciones', 'Pedidos en línea', 'Clientes y crédito', 'Ventas (POS)'],
 
     'roles' => [
         'admin' => 'Administrador',

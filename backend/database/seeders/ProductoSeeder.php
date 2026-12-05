@@ -1,0 +1,56 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\Categoria;
+use App\Models\MovimientoInventario;
+use App\Models\Producto;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
+
+/**
+ * Productos de demostración (es_demo = true) desde data/productos.csv. No son el inventario
+ * ni los precios reales de la ferretería. La existencia entra al kárdex como "Existencia inicial".
+ */
+class ProductoSeeder extends Seeder
+{
+    public function run(): void
+    {
+        $actor = UserSeeder::actor();
+        $categorias = Categoria::pluck('id', 'nombre');
+
+        foreach (LectorCsv::filas(__DIR__.'/data/productos.csv') as $fila) {
+            if (Producto::withTrashed()->where('codigo', $fila['codigo'])->exists()) {
+                continue;
+            }
+
+            $producto = new Producto;
+            $producto->categoria_id = $categorias[$fila['categoria']];
+            $producto->codigo = $fila['codigo'];
+            $producto->nombre = $fila['nombre'];
+            $producto->slug = Str::slug("{$fila['nombre']} {$fila['codigo']}");
+            $producto->marca = $fila['marca'] ?: null;
+            $producto->descripcion = $fila['descripcion'] ?: null;
+            $producto->unidad = $fila['unidad'];
+            $producto->precio = $fila['precio'];
+            $producto->existencia = $fila['existencia'];
+            $producto->existencia_minima = $fila['minima'];
+            $producto->publicado = true;
+            $producto->es_demo = true;
+            $producto->created_by = $actor;
+            $producto->save();
+
+            if ((float) $fila['existencia'] > 0) {
+                $movimiento = new MovimientoInventario;
+                $movimiento->producto_id = $producto->id;
+                $movimiento->tipo = 'entrada';
+                $movimiento->cantidad = $fila['existencia'];
+                $movimiento->existencia_anterior = 0;
+                $movimiento->existencia_resultante = $fila['existencia'];
+                $movimiento->motivo = 'Existencia inicial (demostración)';
+                $movimiento->created_by = $actor;
+                $movimiento->save();
+            }
+        }
+    }
+}

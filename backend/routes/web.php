@@ -1,7 +1,10 @@
 <?php
 
 use App\Http\Controllers\Web\Auth\SesionController;
+use App\Http\Controllers\Web\Panel\CategoriaController;
+use App\Http\Controllers\Web\Panel\InventarioController;
 use App\Http\Controllers\Web\Panel\PanelController;
+use App\Http\Controllers\Web\Panel\ProductoController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -23,4 +26,29 @@ Route::post('logout', [SesionController::class, 'destroy'])->middleware('auth')-
  */
 Route::middleware('auth')->prefix('panel')->name('panel.')->group(function () {
     Route::get('/', PanelController::class)->name('inicio');
+
+    // Módulo 1 · Productos e inventario. Solo administración: crear, editar, eliminar, entradas y ajustes.
+    Route::middleware('rol:admin')->group(function () {
+        Route::get('productos/papelera', [ProductoController::class, 'papelera'])->name('productos.papelera');
+        Route::post('productos/{id}/restaurar', [ProductoController::class, 'restaurar'])
+            ->whereNumber('id')->name('productos.restaurar');
+        Route::resource('productos', ProductoController::class)
+            ->except(['index', 'show'])->parameters(['productos' => 'producto']);
+
+        Route::get('inventario/nuevo', [InventarioController::class, 'create'])->name('inventario.create');
+        Route::post('inventario', [InventarioController::class, 'store'])->name('inventario.store');
+
+        Route::get('categorias/papelera', [CategoriaController::class, 'papelera'])->name('categorias.papelera');
+        Route::post('categorias/{id}/restaurar', [CategoriaController::class, 'restaurar'])
+            ->whereNumber('id')->name('categorias.restaurar');
+        Route::resource('categorias', CategoriaController::class)
+            ->only(['index', 'store', 'update', 'destroy'])->parameters(['categorias' => 'categoria']);
+    });
+
+    // Consulta de productos y kárdex: administración y vendedores.
+    Route::middleware('rol:admin,vendedor')->group(function () {
+        Route::get('productos', [ProductoController::class, 'index'])->name('productos.index');
+        Route::get('productos/{producto}', [ProductoController::class, 'show'])->whereNumber('producto')->name('productos.show');
+        Route::get('inventario', [InventarioController::class, 'index'])->name('inventario.index');
+    });
 });

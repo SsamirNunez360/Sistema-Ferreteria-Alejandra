@@ -62,3 +62,5 @@
 .etiqueta--aviso { background: #FFF6E0; color: #7A5410; }
 .etiqueta--error { background: #FDECEA; color: var(--error); }
 .precio { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.texto-exito { color: var(--exito); font-weight: 600; }
+.texto-error { color: var(--error); font-weight: 600; }
