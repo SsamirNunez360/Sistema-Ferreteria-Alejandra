@@ -1,0 +1,102 @@
+# Modelo de datos — Ferretería Alejandra
+
+## 1. Reglas
+
+| Regla | Cómo se cumple |
+|---|---|
+| **Sin migraciones incrementales** | Cada tabla se crea completa en su migración `create_<tabla>_table`. Si hace falta otra columna se modifica la migración original y la base local se reconstruye con `php artisan migrate:fresh --seed`. Nunca en producción. |
+| **Fechas** | Todas las tablas llevan `timestamps()`, incluidas las de detalle. |
+| **Borrado lógico** | Las tablas principales llevan `softDeletes()` y su modelo hereda de `ModelBase`. Lo eliminado va a la papelera y se puede restaurar. En ventas y cotizaciones, eliminar significa **anular**. |
+| **Responsables** | `created_by`, `updated_by` y `deleted_by` (FK a `users`) los llena `ModelBase` con el usuario autenticado. No están en `$fillable`. |
+| **Historial** | `bitacoras` guarda cada acción con valores antes y después; `movimientos_inventario` (kárdex) guarda cada cambio de existencia. |
+| **Dinero y cantidades** | `decimal(10,2)`. Las cantidades admiten decimales (metros, libras, galones). |
+| **Inventario en tiempo real** | Toda operación que toca existencia corre en `DB::transaction` con `lockForUpdate` sobre los productos (y el cliente si hay crédito), y la clase `Services/Inventario` es la única que cambia `existencia` y `existencia_reservada`, escribiendo el kárdex. |
+
+**Sin borrado lógico:** `bitacoras`, `personal_access_tokens`, `movimientos_inventario` (el kárdex no se edita: un error se corrige con un ajuste) y las tablas de detalle, que dependen de su registro padre.
+
+## 2. Diagrama
+
+```mermaid
+erDiagram
+    roles ||--o{ users : tiene
+    categorias ||--o{ productos : clasifica
+    productos ||--o{ movimientos_inventario : "kárdex"
+    cotizaciones ||--|{ cotizacion_detalles : contiene
+    pedidos ||--|{ pedido_detalles : contiene
+    ventas ||--|{ venta_detalles : contiene
+    clientes |o--o{ cotizaciones : solicita
+    clientes |o--o{ pedidos : hace
+    clientes |o--o{ ventas : compra
+    ventas ||--o{ abonos : recibe
+    cotizaciones |o--o| ventas : "se convierte en"
+    pedidos |o--o| ventas : "se convierte en"
+```
+
+## 3. Tablas
+
+### Núcleo
+- **`roles`**: `nombre` único (`admin`, `vendedor`), `descripcion`.
+- **`users`**: `role_id`, `name`, `username` único, `email` único, `password` (hash), `activo`, softDeletes. Login por usuario o correo.
+- **`bitacoras`**: `user_id`, `accion`, `modelo`, `modelo_id`, `descripcion`, `antes`, `despues` (json), `ip`.
+
+### Módulo 1 · Productos e inventario
+**`productos`**: `categoria_id`, `codigo` string(20) único ("TOR-001"), `codigo_barras` string(20) nullable único, `nombre` string(120), `slug` único (URL `/productos/{slug}`), `marca` nullable, `descripcion` nullable, `unidad` enum (`unidad`, `metro`, `libra`, `galon`, `bolsa`, `caja`, `rollo`, `par`), `precio`, `existencia`, `existencia_reservada` (def. 0), `existencia_minima`, `foto` nullable, `publicado`, `es_demo`.
+
+- **Disponible** = `existencia − existencia_reservada`. Es lo que muestra la tienda y lo que se puede vender o pedir.
+- **Estado calculado:** agotado (disponible ≤ 0), bajo (≤ mínima) o disponible.
+- `existencia` y `existencia_reservada` **no** se editan en el formulario: solo cambian por movimientos.
+- No se envía a la papelera si tiene existencia reservada por pedidos abiertos (409).
+
+**`categorias`** (lista de apoyo, no es módulo): `nombre` único, `slug` único, `orden`, `visible`. Se administra desde Productos; no se elimina si tiene productos (409).
+
+**`movimientos_inventario`** (kárdex): `producto_id`, `tipo` enum, `cantidad` (positiva entra, negativa sale), `existencia_anterior`, `existencia_resultante`, `motivo` nullable, `origen_type` + `origen_id` (venta o ajuste, nullable), `created_by`, timestamps.
+
+| Tipo | Lo genera | Cantidad |
+|---|---|---|
+| `entrada` | Entrada de mercadería (Productos) | + |
+| `ajuste` | Daño, pérdida o conteo físico, con motivo obligatorio (Productos, solo admin) | + o − |
+| `venta` | Venta guardada (POS, pedido entregado o cotización aceptada) | − |
+| `anulacion_venta` | Venta enviada a la papelera | + |
+
+La reserva de pedidos no cambia `existencia`, solo `existencia_reservada`, por eso no va al kárdex.
+
+### Módulo 2 · Cotizaciones
+**`cotizaciones`**: `numero` único ("C-000123"), `fecha`, `cliente_id` nullable, `cliente_nombre` (si no está registrado), `vigencia_dias` (def. 15), `vence_el` (date), `subtotal`, `descuento`, `total`, `estado` enum (`vigente`, `aceptada`, `vencida`, `anulada`), `venta_id` nullable, `notas`, `es_demo`.
+**`cotizacion_detalles`**: `cotizacion_id`, `producto_id`, `cantidad`, `precio_unitario`, `subtotal`.
+
+- No toca la existencia. Solo se edita mientras está `vigente`.
+- Pasa a `vencida` al consultarla después de `vence_el` (sin tareas programadas).
+- **Aceptar** crea la venta con los precios cotizados, verificando la existencia disponible de ese momento.
+- Eliminar = anular (no se permite si ya está aceptada).
+
+### Módulo 3 · Pedidos en línea
+**`pedidos`**: `numero` único ("P-000123"), `cliente_nombre`, `cliente_telefono` (8 dígitos), `cliente_id` nullable, `notas`, `estado` enum (`recibido`, `confirmado`, `listo`, `entregado`, `cancelado`), `total`, `venta_id` nullable, `created_by` **nullable** (nulo cuando lo crea un visitante).
+**`pedido_detalles`**: `pedido_id`, `producto_id`, `cantidad`, `precio_unitario`, `subtotal`.
+
+- **Al recibirse** valida el disponible y suma a `existencia_reservada`.
+- **Al cancelarse** (o enviarse a la papelera) libera la reserva.
+- **Al entregarse** libera la reserva y crea la venta, que descuenta la existencia.
+- La tienda limita los pedidos por teléfono e IP (rate limiter) para que nadie aparte todo el inventario.
+
+### Módulo 4 · Clientes y crédito
+**`clientes`**: `nombre`, `identidad` string(14) nullable único (DNI 13 o RTN 14), `telefono`, `direccion` (aldea o barrio), `limite_credito` (0 = solo contado), `saldo` (suma de lo pendiente), `activo`, `es_demo`.
+**`abonos`**: `venta_id`, `monto`, `fecha`, `nota`, `created_by`, timestamps. Se registran desde la ficha del cliente o de la venta.
+
+- **Estado de cuenta:** ventas al crédito y abonos aplicados al saldo.
+- Un abono no supera lo pendiente de su venta; al completarse, la venta pasa a `pagada`.
+- No se envía a la papelera si tiene saldo pendiente (409).
+
+### Módulo 5 · Ventas (POS)
+**`ventas`**: `numero` único ("V-000123"), `fecha`, `cliente_id` nullable (nulo = consumidor final, solo contado), `forma_pago` enum (`contado`, `credito`), `subtotal`, `descuento`, `total`, `efectivo_recibido` nullable, `cambio` nullable, `pagado`, `estado` enum (`pagada`, `pendiente`), `pedido_id` nullable, `cotizacion_id` nullable. El vendedor es `created_by`.
+**`venta_detalles`**: `venta_id`, `producto_id`, `cantidad`, `precio_unitario`, `subtotal`.
+
+1. Cada producto debe tener **disponible** suficiente.
+2. Contado: `efectivo_recibido ≥ total`, `cambio = efectivo − total`.
+3. Crédito: requiere cliente activo y `saldo + total ≤ limite_credito`.
+4. Al guardar: baja la existencia (kárdex `venta`) y, si es crédito, sube el saldo.
+5. **Eliminar = anular:** devuelve la existencia (`anulacion_venta`) y descuenta del saldo lo pendiente. Restaurar vuelve a aplicarla si hay disponible.
+6. **Comprobante** imprimible (no fiscal) y **corte de caja**: totales del día por vendedor y forma de pago y abonos recibidos.
+
+## 4. Configuración del negocio (vendible)
+
+En `.env`, sin tocar código: `TIENDA_NOMBRE`, `TIENDA_LEMA`, `TIENDA_TELEFONO`, `TIENDA_WHATSAPP`, `TIENDA_DIRECCION`, `TIENDA_HORARIO`, `TIENDA_FACEBOOK`. El logo se reemplaza en `public/img/logo.webp`.
