@@ -1,4 +1,4 @@
-{{-- Paginación accesible del panel. Uso: $registros->links('partials.paginacion') --}}
+{{-- Paginación accesible de la tienda y el panel. Uso: $registros->links('partials.paginacion') --}}
 @if ($paginator->hasPages())
     <nav aria-label="Paginación">
         <ul class="paginacion">

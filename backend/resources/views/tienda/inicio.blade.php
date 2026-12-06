@@ -1,35 +1,87 @@
 @extends('layouts.sitio')
 
-{{-- Portada de la tienda. El catálogo con existencia en tiempo real se agrega con el módulo de Productos. --}}
+@push('estilos')
+    <link rel="stylesheet" href="{{ asset('css/tienda.css') }}">
+@endpush
+
+{{-- Portada: buscador, categorías, beneficios y productos recientes con existencia en tiempo real. --}}
 @section('contenido')
     <section class="portada">
         <div class="contenedor portada__contenido">
             <h1 class="portada__titulo">{{ config('tienda.nombre') }}</h1>
             <p class="portada__lema">{{ config('tienda.lema') }}</p>
             <p class="portada__texto">
-                Herramientas, materiales de construcción, eléctrico, plomería e insumos para el campo.
-                Muy pronto podrá ver aquí los productos, sus precios y la cantidad disponible en tienda.
+                @if ($totalProductos > 0)
+                    Vea el precio y la cantidad disponible en tienda de {{ $totalProductos }} productos antes de viajar.
+                @else
+                    Herramientas, materiales de construcción, eléctrico, plomería e insumos para el campo.
+                @endif
             </p>
-            @if (config('tienda.whatsapp'))
-                <a class="btn btn--primario" href="https://wa.me/{{ config('tienda.whatsapp') }}" target="_blank" rel="noopener">Consultar por WhatsApp</a>
-            @endif
+            @include('tienda._buscador', ['id' => 'buscar-portada'])
         </div>
     </section>
 
-    <section class="seccion">
-        <div class="contenedor ventajas">
-            <article class="tarjeta">
-                <h2>Vea antes de viajar</h2>
-                <p>Consulte precio y disponibilidad desde su celular, sin tener que llegar a la tienda.</p>
-            </article>
-            <article class="tarjeta">
-                <h2>Pida y retire</h2>
-                <p>Arme su pedido en línea y retírelo en la tienda; lo apartamos para usted.</p>
-            </article>
-            <article class="tarjeta">
-                <h2>Cotice su obra</h2>
-                <p>Solicite una cotización con los materiales que necesita.</p>
-            </article>
+    @if ($categorias->where('productos_count', '>', 0)->isNotEmpty())
+        <section class="seccion" aria-labelledby="titulo-categorias">
+            <div class="contenedor">
+                <h2 id="titulo-categorias" class="titulo-seccion">Compre por categoría</h2>
+                <ul class="categorias">
+                    @foreach ($categorias->where('productos_count', '>', 0) as $categoria)
+                        <li>
+                            <a class="categoria" href="{{ route('tienda.catalogo', ['categoria' => $categoria->slug]) }}">
+                                <span class="categoria__icono">@include('tienda._icono', ['slug' => $categoria->slug])</span>
+                                <span class="categoria__nombre">{{ $categoria->nombre }}</span>
+                                <span class="categoria__total">{{ $categoria->productos_count }} {{ $categoria->productos_count == 1 ? 'producto' : 'productos' }}</span>
+                            </a>
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
+        </section>
+    @endif
+
+    @if ($recientes->isNotEmpty())
+        <section class="seccion seccion--gris" aria-labelledby="titulo-recientes">
+            <div class="contenedor">
+                <div class="encabezado-seccion">
+                    <h2 id="titulo-recientes" class="titulo-seccion">Recién agregados</h2>
+                    <a href="{{ route('tienda.catalogo', ['orden' => 'nuevos']) }}">Ver todo el catálogo →</a>
+                </div>
+                <div class="rejilla">
+                    @foreach ($recientes as $producto)
+                        @include('tienda._tarjeta')
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
+    {{-- Cada beneficio corresponde a un módulo real del sistema. --}}
+    <section class="seccion" aria-labelledby="titulo-beneficios">
+        <div class="contenedor">
+            <h2 id="titulo-beneficios" class="titulo-seccion">Por qué comprar con nosotros</h2>
+            <div class="beneficios">
+                <article class="beneficio">
+                    <h3>Existencia al momento</h3>
+                    <p>La cantidad que ve es la que hay en tienda: cada venta la descuenta al instante.</p>
+                </article>
+                <article class="beneficio">
+                    <h3>Aparte y retire</h3>
+                    <p>Pida en línea y pase a recoger; apartamos los productos para usted.</p>
+                </article>
+                <article class="beneficio">
+                    <h3>Cotice su obra</h3>
+                    <p>Pida una cotización con todos los materiales que necesita.</p>
+                </article>
+                <article class="beneficio">
+                    <h3>Crédito para clientes</h3>
+                    <p>Clientes frecuentes pueden comprar al crédito y abonar a su cuenta.</p>
+                </article>
+            </div>
         </div>
     </section>
 @endsection
+
+@push('scripts')
+    <script src="{{ asset('js/tienda.js') }}" defer></script>
+@endpush

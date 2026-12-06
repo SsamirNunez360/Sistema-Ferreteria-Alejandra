@@ -7,7 +7,7 @@
 | Aplicación | Laravel 13 (PHP 8.3+) con vistas **Blade** renderizadas en el servidor |
 | Base de datos | MySQL / MariaDB (XAMPP en desarrollo) |
 | API | REST con **Laravel Sanctum** (tokens Bearer, 2 h) |
-| Tiempo real | La tienda y el POS consultan `GET /api/productos/{id}/disponible` con `fetch` (sondeo corto) para refrescar la existencia sin recargar |
+| Tiempo real | La ficha del producto y el POS consultan `GET /api/productos/{id}/disponible` y el catálogo `GET /api/tienda/disponibilidad?ids=…` con `fetch` cada 15 s (sondeo corto, pausado si la pestaña no está a la vista) para refrescar la existencia sin recargar |
 | Estilos | CSS propio en `public/css`, sin herramientas de compilación |
 | Pruebas de la API | Colección de Postman en `postman/` |
 
@@ -30,6 +30,18 @@ backend/
 docs/       Planteamiento, modelo de datos, arquitectura y guía de estilo
 postman/    Colección de pruebas
 ```
+
+## Tienda pública
+
+| Ruta | Qué muestra |
+|---|---|
+| `GET /` | Portada: buscador con categoría, categorías con ícono, productos recién agregados y beneficios |
+| `GET /productos` | Catálogo con `?buscar=`, `?categoria=<slug>`, `?disponibles=1` y `?orden=nombre\|precio\|-precio\|nuevos`; 12 por página |
+| `GET /productos/{slug}` | Ficha: precio, disponibilidad en tiempo real, descripción, WhatsApp y productos de la misma categoría |
+| `GET /api/productos/{id}/disponible` | Público, sin token: `disponible`, `estado`, `etiqueta`, `precio` y hora de la consulta |
+| `GET /api/tienda/disponibilidad?ids=1,2,3` | Lo mismo para hasta 48 productos en una sola petición |
+
+Solo se muestran productos publicados de categorías visibles; las rutas públicas de la API no exponen la existencia total, lo apartado ni la auditoría, y tienen su propio límite (120 peticiones por minuto por IP).
 
 ## Reglas de código
 

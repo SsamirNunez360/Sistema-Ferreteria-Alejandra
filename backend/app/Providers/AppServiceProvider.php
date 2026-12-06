@@ -35,6 +35,7 @@ class AppServiceProvider extends ServiceProvider
      * login: 6 intentos por minuto por cuenta e IP (alternar usuario y correo
      * no da más intentos) y 20 por minuto por IP.
      * api: 60 peticiones por minuto por usuario autenticado o IP.
+     * tienda: 120 por minuto por IP para la existencia en tiempo real.
      */
     private function configurarLimites(): void
     {
@@ -56,6 +57,11 @@ class AppServiceProvider extends ServiceProvider
 
         RateLimiter::for('api', fn (Request $request) => Limit::perMinute(60)
             ->by($request->user()?->id ?: $request->ip())
+            ->response($demasiados));
+
+        // Tienda pública: el sondeo de existencia, por IP.
+        RateLimiter::for('tienda', fn (Request $request) => Limit::perMinute(120)
+            ->by($request->ip())
             ->response($demasiados));
     }
 }

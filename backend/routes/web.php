@@ -5,12 +5,15 @@ use App\Http\Controllers\Web\Panel\CategoriaController;
 use App\Http\Controllers\Web\Panel\InventarioController;
 use App\Http\Controllers\Web\Panel\PanelController;
 use App\Http\Controllers\Web\Panel\ProductoController;
+use App\Http\Controllers\Web\Tienda\TiendaController;
 use Illuminate\Support\Facades\Route;
 
 /*
  * Tienda en línea pública (Blade, renderizada en el servidor).
  */
-Route::view('/', 'tienda.inicio')->name('inicio');
+Route::get('/', [TiendaController::class, 'inicio'])->name('inicio');
+Route::get('productos', [TiendaController::class, 'catalogo'])->name('tienda.catalogo');
+Route::get('productos/{slug}', [TiendaController::class, 'producto'])->name('tienda.producto');
 
 /*
  * Inicio y cierre de sesión del personal.

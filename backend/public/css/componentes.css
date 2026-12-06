@@ -50,3 +50,21 @@
 .ventajas h2 { font-size: 1.15rem; }
 .ventajas p { margin: 0; }
 @media (max-width: 576px) { .portada__titulo { font-size: 1.8rem; } .banda__titulo { font-size: 1.6rem; } }
+
+/* Etiquetas de estado y paginación (las usan la tienda y el panel). */
+.etiqueta { display: inline-block; padding: 0.1rem 0.55rem; border-radius: 999px; background: var(--fondo); font-size: 0.8rem; font-weight: 600; }
+.paginacion { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem; list-style: none; padding: 0; margin: 1.25rem 0 0; }
+.paginacion a, .paginacion span { display: block; min-width: 2.3rem; padding: 0.4rem 0.6rem; text-align: center; border: 1px solid var(--borde); border-radius: var(--radio); background: #fff; text-decoration: none; font-size: 0.9rem; }
+.paginacion [aria-current='page'] { background: var(--marca); border-color: var(--marca); color: #fff; font-weight: 700; }
+.paginacion [aria-disabled='true'] { color: #999; }
+.etiqueta--exito { background: #E6F4EA; color: var(--exito); }
+.etiqueta--aviso { background: #FFF6E0; color: #7A5410; }
+.etiqueta--error { background: #FDECEA; color: var(--error); }
+
+/* WhatsApp: botón y burbuja flotante. */
+.btn--whatsapp { background: #1E8E4E; color: #fff; }
+.btn--whatsapp:hover { background: #166C3B; }
+.whatsapp-flotante { position: fixed; right: 1rem; bottom: 1rem; z-index: 20; display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.75rem 1.1rem; border-radius: var(--radio-pildora); background: #1E8E4E; color: #fff; font-weight: 700; text-decoration: none; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25); }
+.whatsapp-flotante:hover { background: #166C3B; }
+@media (max-width: 576px) { .whatsapp-flotante__texto { display: none; } .whatsapp-flotante { padding: 0.85rem; } }

@@ -9,6 +9,7 @@
         <nav id="menu-principal" class="menu" aria-label="Menú principal">
             <ul class="menu__lista">
                 <li><a href="{{ route('inicio') }}" @class(['menu__enlace', 'menu__enlace--activo' => request()->routeIs('inicio')])>Inicio</a></li>
+                <li><a href="{{ route('tienda.catalogo') }}" @class(['menu__enlace', 'menu__enlace--activo' => request()->routeIs('tienda.*')])>Productos</a></li>
                 @if (config('tienda.whatsapp'))
                     <li><a class="menu__enlace" href="https://wa.me/{{ config('tienda.whatsapp') }}" target="_blank" rel="noopener">WhatsApp</a></li>
                 @endif
