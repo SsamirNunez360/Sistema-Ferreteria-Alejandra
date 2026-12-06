@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [TiendaController::class, 'inicio'])->name('inicio');
 Route::get('productos', [TiendaController::class, 'catalogo'])->name('tienda.catalogo');
 Route::get('productos/{slug}', [TiendaController::class, 'producto'])->name('tienda.producto');
+Route::get('creditos', [TiendaController::class, 'creditos'])->name('tienda.creditos');
 
 /*
  * Inicio y cierre de sesión del personal.

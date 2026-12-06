@@ -32,7 +32,7 @@
     <div class="pie__base">
         <div class="contenedor pie__base-contenido">
             <span>© {{ date('Y') }} {{ config('tienda.nombre') }}</span>
-            <span>Los precios y la existencia pueden cambiar sin previo aviso.</span>
+            <span>Los precios y la existencia pueden cambiar sin previo aviso. <a href="{{ route('tienda.creditos') }}">Créditos de las fotos</a></span>
         </div>
     </div>
 </footer>

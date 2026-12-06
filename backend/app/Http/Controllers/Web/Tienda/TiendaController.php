@@ -70,6 +70,16 @@ class TiendaController extends Controller
         return view('tienda.producto', compact('producto', 'relacionados'));
     }
 
+    /** GET /creditos: autores y licencias de las fotos de demostración. */
+    public function creditos(): View
+    {
+        $productos = Producto::enTienda()->where('es_demo', true)->orderBy('codigo')->get()
+            ->map(fn (Producto $p) => ['producto' => $p, 'credito' => \App\Support\FotosDemo::credito($p)])
+            ->filter(fn ($fila) => $fila['credito']);
+
+        return view('tienda.creditos', compact('productos'));
+    }
+
     /** Categorías visibles con la cantidad de productos publicados. */
     private function categorias(): Collection
     {

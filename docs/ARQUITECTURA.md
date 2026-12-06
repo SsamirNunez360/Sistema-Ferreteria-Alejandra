@@ -41,6 +41,8 @@ postman/    Colección de pruebas
 | `GET /api/productos/{id}/disponible` | Público, sin token: `disponible`, `estado`, `etiqueta`, `precio` y hora de la consulta |
 | `GET /api/tienda/disponibilidad?ids=1,2,3` | Lo mismo para hasta 48 productos en una sola petición |
 
+**Fotos de los productos de demostración:** son ilustrativas, de Wikimedia Commons con licencias libres (CC0, dominio público, CC BY y CC BY-SA). Están en `backend/database/seeders/fotos/` y sus autores y licencias en `config/fotos_demo.php`; el seeder las copia al disco `public` (requiere `php artisan storage:link`) y la ficha y `GET /creditos` dan el crédito que piden las licencias. `php artisan tienda:fotos-demo` las vuelve a descargar si faltan. Una foto subida desde el panel reemplaza a la de demostración y deja de mostrar el crédito.
+
 Solo se muestran productos publicados de categorías visibles; las rutas públicas de la API no exponen la existencia total, lo apartado ni la auditoría, y tienen su propio límite (120 peticiones por minuto por IP).
 
 ## Reglas de código

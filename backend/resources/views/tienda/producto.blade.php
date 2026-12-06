@@ -23,7 +23,20 @@
         <article class="ficha">
             <div class="ficha__imagen">
                 @if ($producto->fotoUrl())
-                    <img src="{{ $producto->fotoUrl() }}" alt="{{ $producto->nombre }}" width="560" height="420">
+                    <figure class="ficha__foto">
+                        <img src="{{ $producto->fotoUrl() }}" alt="{{ $producto->nombre }}" width="560" height="420">
+                        @if ($credito = \App\Support\FotosDemo::credito($producto))
+                            <figcaption class="credito">
+                                Foto ilustrativa: <a href="{{ $credito['pagina'] }}" target="_blank" rel="noopener">{{ $credito['autor'] }}</a>,
+                                @if ($credito['licencia_url'])
+                                    <a href="{{ $credito['licencia_url'] }}" target="_blank" rel="noopener license">{{ $credito['licencia'] }}</a>,
+                                @else
+                                    {{ $credito['licencia'] }},
+                                @endif
+                                Wikimedia Commons.
+                            </figcaption>
+                        @endif
+                    </figure>
                 @else
                     <span class="producto__sin-foto producto__sin-foto--grande">@include('tienda._icono', ['slug' => $producto->categoria->slug])</span>
                 @endif

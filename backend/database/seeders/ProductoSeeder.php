@@ -5,12 +5,14 @@ namespace Database\Seeders;
 use App\Models\Categoria;
 use App\Models\MovimientoInventario;
 use App\Models\Producto;
+use App\Support\FotosDemo;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
 
 /**
  * Productos de demostración (es_demo = true) desde data/productos.csv. No son el inventario
  * ni los precios reales de la ferretería. La existencia entra al kárdex como "Existencia inicial".
+ * Las fotos salen de database/seeders/fotos/ (ver config/fotos_demo.php).
  */
 class ProductoSeeder extends Seeder
 {
@@ -39,6 +41,7 @@ class ProductoSeeder extends Seeder
             $producto->es_demo = true;
             $producto->created_by = $actor;
             $producto->save();
+            FotosDemo::asignar($producto); // Foto de demostración si ya se descargó (tienda:fotos-demo).
 
             if ((float) $fila['existencia'] > 0) {
                 $movimiento = new MovimientoInventario;
