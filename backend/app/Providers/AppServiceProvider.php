@@ -2,10 +2,12 @@
 
 namespace App\Providers;
 
+use App\Models\Categoria;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +21,12 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->configurarLimites();
         $this->configurarFormatos();
+
+        // Categorías del menú y del pie de la tienda: una sola consulta por petición.
+        View::composer(['partials.encabezado', 'partials.pie'], fn ($vista) => $vista->with('categoriasMenu', once(
+            fn () => Categoria::where('visible', true)->whereHas('productos', fn ($q) => $q->where('publicado', true))
+                ->orderBy('orden')->orderBy('nombre')->get(['id', 'nombre', 'slug'])
+        )));
     }
 
     /**

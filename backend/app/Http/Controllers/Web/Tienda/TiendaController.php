@@ -26,9 +26,18 @@ class TiendaController extends Controller
 
     public function inicio(): View
     {
+        $base = fn () => Producto::enTienda()->with('categoria');
+        $hayExistencia = '(existencia - existencia_reservada) > 0';
+
         return view('tienda.inicio', [
             'categorias' => $this->categorias(),
-            'recientes' => Producto::enTienda()->with('categoria')->latest('id')->take(8)->get(),
+            'destacados' => $base()->whereNotNull('foto')->whereRaw($hayExistencia)->inRandomOrder()->take(3)->get(),
+            // Pestañas de la portada (como "lo más nuevo / lo más buscado" de otras ferreterías).
+            'pestanas' => [
+                'nuevos' => ['Recién agregados', $base()->latest('id')->take(8)->get()],
+                'economicos' => ['Precios bajos', $base()->whereRaw($hayExistencia)->orderBy('precio')->take(8)->get()],
+                'ultimas' => ['Últimas unidades', $base()->conExistencia('bajo')->orderByRaw('(existencia - existencia_reservada)')->take(8)->get()],
+            ],
             'totalProductos' => Producto::enTienda()->count(),
         ]);
     }

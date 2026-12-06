@@ -1,4 +1,4 @@
-/* Botones, formularios, alertas, banda de título, login y portada. */
+/* Botones, formularios, alertas, banda de título y login. */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
   padding: 0.65rem 1.25rem; border: 2px solid transparent; border-radius: var(--radio);
@@ -9,6 +9,9 @@
 .btn--primario:hover { background: var(--marca-oscura); }
 .btn--borde { background: transparent; border-color: var(--acero); color: var(--acero); }
 .btn--borde-claro { background: transparent; border-color: #fff; color: #fff; }
+.btn--acento { background: var(--acento); color: var(--acero); }
+.btn--acento:hover { background: var(--acento-oscuro); }
+.btn--borde:hover { border-color: var(--marca); color: var(--marca); }
 .btn--peligro { background: var(--error); color: #fff; }
 .btn--bloque { width: 100%; }
 .btn--chico { padding: 0.35rem 0.7rem; font-size: 0.85rem; }
@@ -30,9 +33,9 @@
 .saltar { position: absolute; left: -9999px; top: 0; z-index: 100; background: var(--marca); color: #fff; padding: 0.5rem 1rem; }
 .saltar:focus { left: 1rem; top: 1rem; }
 
-.banda { background: var(--acero); padding: 2.25rem 0; border-bottom: 4px solid var(--marca); }
-.banda__titulo { color: #fff; font-size: 2rem; margin: 0; }
-.banda__subtitulo { color: #CBD2D9; margin: 0.5rem 0 0; max-width: 60ch; }
+.banda { background: var(--fondo); padding: 1.75rem 0; border-bottom: 1px solid var(--borde); }
+.banda__titulo { color: var(--acero); font-size: 1.9rem; font-weight: 800; margin: 0; }
+.banda__subtitulo { color: var(--acero-medio); margin: 0.4rem 0 0; max-width: 60ch; }
 
 .centrada { max-width: 640px; margin: 0 auto; text-align: center; }
 
@@ -42,14 +45,7 @@
 .acceso__ayuda { text-align: center; margin: 0 0 1.5rem; font-size: 0.95rem; color: var(--acero-medio); }
 .recordar { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem; font-size: 0.95rem; }
 
-.portada { background: linear-gradient(135deg, var(--acero) 60%, #323F4B); color: #fff; padding: 3.5rem 0; border-bottom: 4px solid var(--marca); }
-.portada__titulo { color: #fff; font-size: 2.4rem; margin: 0; }
-.portada__lema { color: var(--marca); font-weight: 700; font-size: 1.2rem; margin: 0.25rem 0 1rem; }
-.portada__texto { max-width: 60ch; margin: 0 0 1.5rem; color: #E4E7EB; }
-.ventajas { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-.ventajas h2 { font-size: 1.15rem; }
-.ventajas p { margin: 0; }
-@media (max-width: 576px) { .portada__titulo { font-size: 1.8rem; } .banda__titulo { font-size: 1.6rem; } }
+@media (max-width: 576px) { .banda__titulo { font-size: 1.6rem; } }
 
 /* Etiquetas de estado y paginación (las usan la tienda y el panel). */
 .etiqueta { display: inline-block; padding: 0.1rem 0.55rem; border-radius: 999px; background: var(--fondo); font-size: 0.8rem; font-weight: 600; }
@@ -61,10 +57,6 @@
 .etiqueta--aviso { background: #FFF6E0; color: #7A5410; }
 .etiqueta--error { background: #FDECEA; color: var(--error); }
 
-/* WhatsApp: botón y burbuja flotante. */
+/* Botón de WhatsApp. */
 .btn--whatsapp { background: #1E8E4E; color: #fff; }
 .btn--whatsapp:hover { background: #166C3B; }
-.whatsapp-flotante { position: fixed; right: 1rem; bottom: 1rem; z-index: 20; display: inline-flex; align-items: center; gap: 0.5rem;
-  padding: 0.75rem 1.1rem; border-radius: var(--radio-pildora); background: #1E8E4E; color: #fff; font-weight: 700; text-decoration: none; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25); }
-.whatsapp-flotante:hover { background: #166C3B; }
-@media (max-width: 576px) { .whatsapp-flotante__texto { display: none; } .whatsapp-flotante { padding: 0.85rem; } }

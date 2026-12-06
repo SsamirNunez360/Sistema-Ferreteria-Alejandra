@@ -3,6 +3,27 @@
 // - Las tarjetas del catálogo se consultan juntas con GET /api/tienda/disponibilidad?ids=1,2,3.
 // Se repite cada 15 s y se pausa cuando la pestaña no está a la vista.
 
+// Pestañas de la portada (teclado: flechas izquierda y derecha).
+document.querySelectorAll('[data-pestanas]').forEach((grupo) => {
+  const pestanas = [...grupo.querySelectorAll('[role="tab"]')];
+  const activar = (pestana) => {
+    pestanas.forEach((p) => {
+      const activa = p === pestana;
+      p.setAttribute('aria-selected', String(activa));
+      p.tabIndex = activa ? 0 : -1;
+      document.getElementById(p.getAttribute('aria-controls')).hidden = !activa;
+    });
+    pestana.focus();
+  };
+  pestanas.forEach((p, i) => {
+    p.addEventListener('click', () => activar(p));
+    p.addEventListener('keydown', (e) => {
+      const paso = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (paso) activar(pestanas[(i + paso + pestanas.length) % pestanas.length]);
+    });
+  });
+});
+
 (() => {
   const INTERVALO = 15000;
   const elementos = [...document.querySelectorAll('[data-disponibilidad]')];

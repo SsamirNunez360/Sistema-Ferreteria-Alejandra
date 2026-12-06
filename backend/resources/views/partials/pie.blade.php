@@ -6,6 +6,15 @@
         </section>
 
         <section>
+            <h2 class="pie__titulo">Categorías</h2>
+            <ul class="pie__lista">
+                @foreach ($categoriasMenu as $c)
+                    <li><a href="{{ route('tienda.catalogo', ['categoria' => $c->slug]) }}">{{ $c->nombre }}</a></li>
+                @endforeach
+            </ul>
+        </section>
+
+        <section>
             <h2 class="pie__titulo">Visítenos</h2>
             <p class="pie__texto">
                 {{ config('tienda.direccion') }}

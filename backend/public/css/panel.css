@@ -50,7 +50,7 @@
 .modulo--pendiente { opacity: 0.6; border-top-color: var(--borde); }
 
 .avatar { display: inline-block; border-radius: 50%; object-fit: cover; vertical-align: middle; }
-.avatar--iniciales { display: inline-grid; place-items: center; background: var(--acero); color: var(--marca); font-weight: 700; }
+.avatar--iniciales { display: inline-grid; place-items: center; background: var(--acero); color: var(--acento); font-weight: 700; }
 
 .miniatura { display: block; max-width: 220px; border-radius: var(--radio); margin: 0.5rem 0; }
 .precio { font-variant-numeric: tabular-nums; white-space: nowrap; }

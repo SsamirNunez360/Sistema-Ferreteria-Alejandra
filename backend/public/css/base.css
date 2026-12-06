@@ -1,25 +1,28 @@
 /* Guía de estilo de la ferretería: colores, tipografía y elementos base.
    Para otro cliente basta con cambiar las variables. */
 :root {
-  --marca: #E8590C;
-  --marca-oscura: #C2410C;
-  --acero: #1F2933;
+  --marca: #1452A8;
+  --marca-oscura: #0E3D80;
+  --acento: #FFC107;
+  --acento-oscuro: #E0A800;
+  --acero: #0B2545;
   --acero-medio: #52606D;
-  --fondo: #F5F7FA;
+  --fondo: #F3F5F9;
   --borde: #DDE1E8;
   --texto: #323F4B;
   --exito: #2F855A;
   --aviso: #B7791F;
   --error: #C53030;
 
-  --radio: 6px;
+  --radio: 10px;
   --radio-pildora: 999px;
-  --sombra: 0 2px 8px rgba(31, 41, 51, 0.08);
+  --sombra: 0 6px 18px rgba(11, 37, 69, 0.10);
   --ancho-max: 1200px;
   --fuente: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
 
 body {
@@ -34,9 +37,9 @@ h1 { font-size: 2rem; font-weight: 700; }
 h2 { font-size: 1.5rem; font-weight: 700; }
 h3 { font-size: 1.2rem; font-weight: 600; }
 
-a { color: var(--marca-oscura); }
+a { color: var(--marca); }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-  outline: 3px solid var(--marca); outline-offset: 2px;
+  outline: 3px solid var(--acento); outline-offset: 2px;
 }
 img { max-width: 100%; height: auto; display: block; }
 

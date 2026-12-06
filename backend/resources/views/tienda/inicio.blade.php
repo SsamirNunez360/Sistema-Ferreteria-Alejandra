@@ -4,26 +4,38 @@
     <link rel="stylesheet" href="{{ asset('css/tienda.css') }}">
 @endpush
 
-{{-- Portada: buscador, categorías, beneficios y productos recientes con existencia en tiempo real. --}}
+{{-- Portada: banner, categorías, pestañas de productos y beneficios (cada uno es un módulo real). --}}
 @section('contenido')
-    <section class="portada">
-        <div class="contenedor portada__contenido">
-            <h1 class="portada__titulo">{{ config('tienda.nombre') }}</h1>
-            <p class="portada__lema">{{ config('tienda.lema') }}</p>
-            <p class="portada__texto">
-                @if ($totalProductos > 0)
-                    Vea el precio y la cantidad disponible en tienda de {{ $totalProductos }} productos antes de viajar.
-                @else
-                    Herramientas, materiales de construcción, eléctrico, plomería e insumos para el campo.
-                @endif
-            </p>
-            @include('tienda._buscador', ['id' => 'buscar-portada'])
-        </div>
-    </section>
+    <div class="contenedor">
+        <section class="banner" aria-labelledby="titulo-banner">
+            <div class="banner__texto">
+                <p class="banner__etiqueta">{{ config('tienda.direccion') }}</p>
+                <h1 id="titulo-banner" class="banner__titulo">{{ config('tienda.lema') }}</h1>
+                <p class="banner__descripcion">
+                    @if ($totalProductos > 0)
+                        Vea el precio y la existencia en tienda de {{ $totalProductos }} productos antes de viajar.
+                    @else
+                        Herramientas, construcción, eléctrico, plomería, pinturas e insumos para el campo.
+                    @endif
+                </p>
+                <div class="banner__acciones">
+                    <a class="btn btn--acento" href="{{ route('tienda.catalogo') }}">Ver productos</a>
+                    @if (config('tienda.whatsapp'))
+                        <a class="btn btn--borde-claro" href="https://wa.me/{{ config('tienda.whatsapp') }}" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+                    @endif
+                </div>
+            </div>
+            @if ($destacados->count() === 3)
+                <div class="banner__fotos" aria-hidden="true">
+                    @foreach ($destacados as $d)
+                        <img src="{{ $d->fotoUrl() }}" alt="" width="240" height="180">
+                    @endforeach
+                </div>
+            @endif
+        </section>
 
-    @if ($categorias->where('productos_count', '>', 0)->isNotEmpty())
-        <section class="seccion" aria-labelledby="titulo-categorias">
-            <div class="contenedor">
+        @if ($categorias->where('productos_count', '>', 0)->isNotEmpty())
+            <section class="seccion" aria-labelledby="titulo-categorias">
                 <h2 id="titulo-categorias" class="titulo-seccion">Compre por categoría</h2>
                 <ul class="categorias">
                     @foreach ($categorias->where('productos_count', '>', 0) as $categoria)
@@ -36,50 +48,48 @@
                         </li>
                     @endforeach
                 </ul>
-            </div>
-        </section>
-    @endif
+            </section>
+        @endif
 
-    @if ($recientes->isNotEmpty())
-        <section class="seccion seccion--gris" aria-labelledby="titulo-recientes">
-            <div class="contenedor">
-                <div class="encabezado-seccion">
-                    <h2 id="titulo-recientes" class="titulo-seccion">Recién agregados</h2>
-                    <a href="{{ route('tienda.catalogo', ['orden' => 'nuevos']) }}">Ver todo el catálogo →</a>
-                </div>
-                <div class="rejilla">
-                    @foreach ($recientes as $producto)
+        <section class="seccion seccion--sin-arriba" aria-label="Productos" data-pestanas>
+            <div class="pestanas" role="tablist">
+                @foreach ($pestanas as $clave => [$titulo, $lista])
+                    @continue($lista->isEmpty())
+                    <button type="button" role="tab" id="pestana-{{ $clave }}" aria-controls="panel-{{ $clave }}"
+                            aria-selected="{{ $loop->first ? 'true' : 'false' }}" @unless ($loop->first) tabindex="-1" @endunless>{{ $titulo }}</button>
+                @endforeach
+            </div>
+            @foreach ($pestanas as $clave => [$titulo, $lista])
+                @continue($lista->isEmpty())
+                <div class="rejilla" role="tabpanel" id="panel-{{ $clave }}" aria-labelledby="pestana-{{ $clave }}" @unless ($loop->first) hidden @endunless>
+                    @foreach ($lista as $producto)
                         @include('tienda._tarjeta')
                     @endforeach
                 </div>
+            @endforeach
+            <p class="centrada"><a class="btn btn--borde" href="{{ route('tienda.catalogo') }}">Ver todo el catálogo</a></p>
+        </section>
+
+        <section class="seccion seccion--sin-arriba" aria-labelledby="titulo-beneficios">
+            <h2 id="titulo-beneficios" class="sr-only">Por qué comprar con nosotros</h2>
+            <div class="beneficios">
+                @foreach ([
+                    ['reloj', 'Existencia al momento', 'Lo que ve es lo que hay en tienda: cada venta la descuenta al instante.'],
+                    ['bolsa', 'Aparte y retire', 'Pida en línea y pase a recoger; apartamos los productos para usted.'],
+                    ['lista', 'Cotice su obra', 'Pida una cotización con todos los materiales que necesita.'],
+                    ['tarjeta', 'Crédito para clientes', 'Clientes frecuentes compran al crédito y abonan a su cuenta.'],
+                ] as [$icono, $titulo, $texto])
+                    <article class="beneficio">
+                        <span class="beneficio__icono">@include('tienda._beneficio-icono')</span>
+                        <div>
+                            <h3>{{ $titulo }}</h3>
+                            <p>{{ $texto }}</p>
+                        </div>
+                    </article>
+                @endforeach
             </div>
         </section>
-    @endif
-
-    {{-- Cada beneficio corresponde a un módulo real del sistema. --}}
-    <section class="seccion" aria-labelledby="titulo-beneficios">
-        <div class="contenedor">
-            <h2 id="titulo-beneficios" class="titulo-seccion">Por qué comprar con nosotros</h2>
-            <div class="beneficios">
-                <article class="beneficio">
-                    <h3>Existencia al momento</h3>
-                    <p>La cantidad que ve es la que hay en tienda: cada venta la descuenta al instante.</p>
-                </article>
-                <article class="beneficio">
-                    <h3>Aparte y retire</h3>
-                    <p>Pida en línea y pase a recoger; apartamos los productos para usted.</p>
-                </article>
-                <article class="beneficio">
-                    <h3>Cotice su obra</h3>
-                    <p>Pida una cotización con todos los materiales que necesita.</p>
-                </article>
-                <article class="beneficio">
-                    <h3>Crédito para clientes</h3>
-                    <p>Clientes frecuentes pueden comprar al crédito y abonar a su cuenta.</p>
-                </article>
-            </div>
-        </div>
-    </section>
+    </div>
 @endsection
 
 @push('scripts')
