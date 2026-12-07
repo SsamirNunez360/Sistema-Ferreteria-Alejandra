@@ -1,0 +1,6 @@
+# macOS
+.DS_Store
+
+# Respaldos automáticos de MySQL Workbench y draw.io
+*.bak
+*.bkp
