@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\Categoria;
+use App\Support\Carrito;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Blade;
@@ -27,6 +28,9 @@ class AppServiceProvider extends ServiceProvider
             fn () => Categoria::where('visible', true)->whereHas('productos', fn ($q) => $q->where('publicado', true))
                 ->orderBy('orden')->orderBy('nombre')->get(['id', 'nombre', 'slug'])
         )));
+
+        // Cuántos productos lleva el visitante en su pedido (botón "Mi pedido" del encabezado).
+        View::composer('partials.encabezado', fn ($vista) => $vista->with('carritoProductos', app(Carrito::class)->totalProductos()));
     }
 
     /**
@@ -44,6 +48,8 @@ class AppServiceProvider extends ServiceProvider
      * no da más intentos) y 20 por minuto por IP.
      * api: 60 peticiones por minuto por usuario autenticado o IP.
      * tienda: 120 por minuto por IP para la existencia en tiempo real.
+     * pedidos: 6 envíos cada 10 minutos por IP y 5 al día por teléfono, para que nadie aparte todo el inventario.
+     * consultas: 10 por minuto por IP al consultar un pedido con número y teléfono.
      */
     private function configurarLimites(): void
     {
@@ -66,6 +72,22 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('api', fn (Request $request) => Limit::perMinute(60)
             ->by($request->user()?->id ?: $request->ip())
             ->response($demasiados));
+
+        // Pedidos de la tienda: el mensaje vuelve a "Mi pedido" (web) o como JSON (API).
+        $demasiadosPedidos = fn (Request $request, array $headers) => $request->is('api/*') || $request->expectsJson()
+            ? response()->json(['message' => 'Ya hizo varios pedidos seguidos. Espere un momento o escríbanos por WhatsApp.'], 429, $headers)
+            : back()->withErrors(['productos' => 'Ya hizo varios pedidos seguidos. Espere un momento o escríbanos por WhatsApp.'])->withInput();
+
+        RateLimiter::for('pedidos', fn (Request $request) => [
+            Limit::perMinutes(10, 6)->by('ip|'.$request->ip())->response($demasiadosPedidos),
+            Limit::perDay(5)->by('tel|'.preg_replace('/\D/', '', (string) $request->input('cliente_telefono')))->response($demasiadosPedidos),
+        ]);
+
+        RateLimiter::for('consultas', fn (Request $request) => Limit::perMinute(10)->by($request->ip())->response(
+            fn (Request $request, array $headers) => $request->is('api/*') || $request->expectsJson()
+                ? response()->json(['message' => 'Demasiadas consultas. Espere un minuto.'], 429, $headers)
+                : redirect()->route('tienda.consultar')->withErrors(['numero' => 'Demasiadas consultas. Espere un minuto e intente de nuevo.'])
+        ));
 
         // Tienda pública: el sondeo de existencia, por IP.
         RateLimiter::for('tienda', fn (Request $request) => Limit::perMinute(120)

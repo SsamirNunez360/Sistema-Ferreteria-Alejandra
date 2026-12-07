@@ -25,6 +25,9 @@ class Producto extends ModelBase
         'bolsa' => 'Bolsa', 'caja' => 'Caja', 'rollo' => 'Rollo', 'par' => 'Par',
     ];
 
+    /** Unidades que se venden fraccionadas (2.5 metros, 1.5 libras). Las demás, solo enteras. */
+    public const UNIDADES_FRACCIONABLES = ['metro', 'libra'];
+
     public const ESTADOS = ['disponible' => 'Disponible', 'bajo' => 'Últimas unidades', 'agotado' => 'Agotado'];
 
     /** Campos de negocio que se guardan desde la API y el panel. */
@@ -56,6 +59,11 @@ class Producto extends ModelBase
     public function disponible(): float
     {
         return max(0, round((float) $this->existencia - (float) $this->existencia_reservada, 2));
+    }
+
+    public function admiteDecimales(): bool
+    {
+        return in_array($this->unidad, self::UNIDADES_FRACCIONABLES, true);
     }
 
     public function estadoExistencia(): string

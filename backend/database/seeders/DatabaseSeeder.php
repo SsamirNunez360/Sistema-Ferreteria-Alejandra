@@ -23,6 +23,7 @@ class DatabaseSeeder extends Seeder
             CategoriaSeeder::class,
             ProductoSeeder::class,
             CotizacionSeeder::class,
+            PedidoSeeder::class,
         ]);
     }
 }

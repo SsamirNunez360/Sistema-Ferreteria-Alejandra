@@ -57,9 +57,24 @@
                     <p class="ficha__actualizado" data-actualizado>Existencia en tienda a las {{ now()->format('g:i a') }} (se actualiza sola)</p>
                 </div>
 
+                @if ($producto->disponible() > 0)
+                    {{-- Agregar al pedido: la existencia se verifica de nuevo y se aparta al enviar el pedido. --}}
+                    <form method="POST" action="{{ route('tienda.carrito.agregar') }}" class="agregar">
+                        @csrf
+                        <input type="hidden" name="producto_id" value="{{ $producto->id }}">
+                        <div class="agregar__cantidad">
+                            <label for="cantidad">Cantidad <small>({{ $unidad }})</small></label>
+                            <input id="cantidad" name="cantidad" type="number" value="1" min="{{ $producto->admiteDecimales() ? '0.01' : '1' }}"
+                                   step="{{ $producto->admiteDecimales() ? 'any' : '1' }}" max="{{ $producto->disponible() }}" inputmode="decimal" required>
+                        </div>
+                        <button type="submit" class="btn btn--primario">Agregar a mi pedido</button>
+                    </form>
+                    <p class="agregar__ayuda">Haga su pedido en línea y páguelo al recogerlo en la tienda.</p>
+                @endif
+
                 @if (config('tienda.whatsapp'))
                     @php($mensaje = "Hola, me interesa: {$producto->nombre} (código {$producto->codigo}). ¿Me lo pueden apartar?")
-                    <a class="btn btn--whatsapp btn--bloque" href="https://wa.me/{{ config('tienda.whatsapp') }}?text={{ rawurlencode($mensaje) }}" target="_blank" rel="noopener">
+                    <a class="btn btn--borde btn--bloque" href="https://wa.me/{{ config('tienda.whatsapp') }}?text={{ rawurlencode($mensaje) }}" target="_blank" rel="noopener">
                         Consultar por WhatsApp
                     </a>
                 @endif

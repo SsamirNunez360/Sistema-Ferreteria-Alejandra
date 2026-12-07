@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Web\Panel;
 
 use App\Http\Controllers\Controller;
+use App\Models\Pedido;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -14,6 +15,9 @@ class PanelController extends Controller
 {
     public function __invoke(Request $request): View
     {
-        return view('panel.inicio', ['usuario' => $request->user()->load('role')]);
+        return view('panel.inicio', [
+            'usuario' => $request->user()->load('role'),
+            'pedidosNuevos' => Pedido::where('estado', 'recibido')->count(),
+        ]);
     }
 }

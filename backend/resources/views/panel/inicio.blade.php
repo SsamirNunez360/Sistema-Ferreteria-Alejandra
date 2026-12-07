@@ -9,6 +9,13 @@
         <span class="pildora">{{ config('tienda.roles.' . $usuario->role?->nombre, 'Sin rol') }}</span>
     </div>
 
+    @if ($pedidosNuevos > 0)
+        <div class="alerta alerta--aviso aviso-panel" role="status">
+            <span>Hay <strong>{{ $pedidosNuevos }}</strong> {{ $pedidosNuevos === 1 ? 'pedido en línea nuevo' : 'pedidos en línea nuevos' }} por confirmar.</span>
+            <a href="{{ route('panel.pedidos.index', ['estado' => 'recibido']) }}" class="btn btn--primario btn--chico">Atender</a>
+        </div>
+    @endif
+
     <div class="modulos">
         @foreach (config('tienda.modulos') as $ruta => $modulo)
             @if ($ruta !== 'panel.inicio' && $usuario->tieneRol(...$modulo['roles']))

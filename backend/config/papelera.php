@@ -11,4 +11,5 @@ return [
     'categorias' => [App\Models\Categoria::class, 'nombre', 'Categorías'],
     'productos' => [App\Models\Producto::class, 'nombre', 'Productos'],
     'cotizaciones' => [App\Models\Cotizacion::class, 'numero', 'Cotizaciones'],
+    'pedidos' => [App\Models\Pedido::class, 'numero', 'Pedidos en línea'],
 ];

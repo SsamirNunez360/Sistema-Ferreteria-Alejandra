@@ -25,6 +25,20 @@
                 <div class="alerta alerta--exito" role="status">{{ session('estado') }}</div>
             </div>
         @endif
+        {{-- En el panel los errores los muestra layouts.panel. --}}
+        @if (session('error') && ! request()->is('panel*'))
+            <div class="contenedor" style="padding-top: 1rem">
+                <div class="alerta alerta--error" role="alert">{{ session('error') }}</div>
+            </div>
+        @endif
+        @if (session('agregado'))
+            <div class="contenedor" style="padding-top: 1rem">
+                <div class="alerta alerta--exito aviso-carrito" role="status">
+                    <span>Se agregó «{{ session('agregado') }}» a su pedido.</span>
+                    <a href="{{ route('tienda.carrito') }}" class="btn btn--primario btn--chico">Ver mi pedido</a>
+                </div>
+            </div>
+        @endif
         @yield('contenido')
     </main>
 

@@ -59,13 +59,39 @@ class Inventario
         return $movimiento;
     }
 
+    /**
+     * Aparta existencia para un pedido en línea. No cambia la existencia física ni va al kárdex.
+     * Debe llamarse dentro de una transacción con el producto bloqueado (lockForUpdate).
+     */
+    public function reservar(Producto $producto, float $cantidad): void
+    {
+        $disponible = $producto->disponible();
+
+        if ($cantidad > $disponible) {
+            $unidad = mb_strtolower(Producto::UNIDADES[$producto->unidad]);
+            $this->fallar($disponible > 0
+                ? "De «{$producto->nombre}» solo quedan {$this->numero($disponible)} ({$unidad}). Ajuste la cantidad."
+                : "«{$producto->nombre}» se agotó mientras hacía su pedido. Quítelo para continuar.", 'productos');
+        }
+
+        $producto->existencia_reservada = round((float) $producto->existencia_reservada + $cantidad, 2);
+        $producto->saveQuietly(); // El cambio queda en la bitácora del pedido, no del producto.
+    }
+
+    /** Devuelve lo apartado por un pedido (cancelado, vencido o entregado). Mismas condiciones que reservar(). */
+    public function liberar(Producto $producto, float $cantidad): void
+    {
+        $producto->existencia_reservada = max(0, round((float) $producto->existencia_reservada - $cantidad, 2));
+        $producto->saveQuietly();
+    }
+
     private function numero(float|string $valor): string
     {
         return rtrim(rtrim(number_format((float) $valor, 2, '.', ','), '0'), '.');
     }
 
-    private function fallar(string $mensaje): never
+    private function fallar(string $mensaje, string $campo = 'cantidad'): never
     {
-        throw ValidationException::withMessages(['cantidad' => $mensaje]);
+        throw ValidationException::withMessages([$campo => $mensaje]);
     }
 }

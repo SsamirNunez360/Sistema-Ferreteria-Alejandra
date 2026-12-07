@@ -82,7 +82,10 @@ La reserva de pedidos no cambia `existencia`, solo `existencia_reservada`, por e
 **`pedidos`**: `numero` único ("P-000123"), `cliente_nombre`, `cliente_telefono` (8 dígitos), `cliente_id` nullable, `notas`, `estado` enum (`recibido`, `confirmado`, `listo`, `entregado`, `cancelado`), `total`, `es_demo`, `created_by` **nullable** (nulo cuando lo crea un visitante). La venta de la entrega se guarda en `ventas.pedido_id`.
 **`pedido_detalles`**: `pedido_id`, `producto_id`, `cantidad`, `precio_unitario`, `subtotal`.
 
-- **Al recibirse** valida el disponible y suma a `existencia_reservada`.
+- El visitante arma su pedido en un carrito (sesión, sin cuenta) y lo envía con nombre y teléfono; lo consulta después con número y teléfono.
+- **Al recibirse** valida el disponible y suma a `existencia_reservada`, bloqueando los productos para que dos clientes no aparten la misma última unidad.
+- Si nadie lo confirma en `TIENDA_PEDIDO_HORAS` (48 h por defecto) se cancela solo al consultar los pedidos y libera la reserva (sin tareas programadas).
+- Flujo en el panel: `recibido → confirmado → listo`; cualquiera de ellos puede cancelarse. `entregado` lo asigna Ventas.
 - **Al cancelarse** (o enviarse a la papelera) libera la reserva.
 - **Al entregarse** libera la reserva y crea la venta, que descuenta la existencia.
 - La tienda limita los pedidos por teléfono e IP (rate limiter) para que nadie aparte todo el inventario.
