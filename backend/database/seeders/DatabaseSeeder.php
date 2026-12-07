@@ -22,6 +22,7 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             CategoriaSeeder::class,
             ProductoSeeder::class,
+            ClienteSeeder::class,
             CotizacionSeeder::class,
             PedidoSeeder::class,
         ]);

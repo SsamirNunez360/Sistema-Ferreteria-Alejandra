@@ -89,3 +89,30 @@
 .auditoria--acciones p { margin: 0; }
 .aviso-panel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
 @media (max-width: 600px) { .conteo-pedidos { grid-template-columns: 1fr; } }
+
+/* Clientes y crédito */
+.conteo-pedidos--dos { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 640px; }
+.filtros--tres { grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)) auto; }
+.uso-credito { display: flex; align-items: center; gap: 0.5rem; min-width: 140px; }
+.uso-credito__barra { flex: 1; height: 8px; background: var(--fondo); border-radius: var(--radio-pildora); overflow: hidden; }
+.uso-credito__relleno { display: block; height: 100%; background: var(--exito); }
+.uso-credito__relleno--medio { background: var(--acento); }
+.uso-credito__relleno--lleno { background: var(--error); }
+.uso-credito__texto { font-size: 0.82rem; color: var(--acero-medio); font-variant-numeric: tabular-nums; min-width: 2.8rem; text-align: right; }
+.ficha-cliente { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem; margin-bottom: 1.25rem; }
+.credito { border-top: 4px solid var(--marca); }
+.credito__cifras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin: 0 0 1rem; }
+.credito__cifras dt { font-size: 0.82rem; color: var(--acero-medio); }
+.credito__cifras dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.credito__saldo { font-family: var(--fuente-titulos); font-size: 1.6rem; }
+.abono { display: grid; grid-template-columns: minmax(0, 1.4fr) 10rem minmax(0, 1fr) auto; gap: 1rem; align-items: end; margin-bottom: 1.25rem; border-left: 4px solid var(--acento); }
+.abono h3 { margin-bottom: 0.2rem; }
+.abono p { margin: 0; }
+.abono .campo { margin: 0; }
+.seccion-titulo { margin: 1.75rem 0 0.75rem; }
+.lista-simple { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.4rem; }
+.tabla th.num, .tabla td.num { text-align: right; }
+@media (max-width: 860px) {
+  .ficha-cliente, .abono { grid-template-columns: 1fr; }
+  .filtros--tres { grid-template-columns: 1fr; }
+}

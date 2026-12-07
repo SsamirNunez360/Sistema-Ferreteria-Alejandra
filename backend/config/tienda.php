@@ -30,10 +30,11 @@ return [
         'panel.productos.index' => ['texto' => 'Productos e inventario', 'roles' => ['admin', 'vendedor']],
         'panel.cotizaciones.index' => ['texto' => 'Cotizaciones', 'roles' => ['admin', 'vendedor']],
         'panel.pedidos.index' => ['texto' => 'Pedidos en línea', 'roles' => ['admin', 'vendedor']],
+        'panel.clientes.index' => ['texto' => 'Clientes y crédito', 'roles' => ['admin', 'vendedor']],
     ],
 
     // Módulos que aún no están construidos (se muestran como "Próximamente").
-    'pendientes' => ['Clientes y crédito', 'Ventas (POS)'],
+    'pendientes' => ['Ventas (POS)'],
 
     'roles' => [
         'admin' => 'Administrador',

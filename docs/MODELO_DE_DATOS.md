@@ -95,7 +95,10 @@ La reserva de pedidos no cambia `existencia`, solo `existencia_reservada`, por e
 **`abonos`**: `venta_id`, `monto`, `fecha`, `nota`, `created_by`, timestamps. Se registran desde la ficha del cliente o de la venta.
 
 - **Estado de cuenta:** ventas al crédito y abonos aplicados al saldo.
-- Un abono no supera lo pendiente de su venta; al completarse, la venta pasa a `pagada`.
+- Un abono no supera lo pendiente; al completarse, la venta pasa a `pagada`.
+- Desde la ficha del cliente, un abono a la cuenta se aplica primero a la venta más antigua: un mismo pago puede saldar varias ventas (un registro en `abonos` por cada una).
+- El límite de crédito solo lo asigna el administrador; el vendedor registra clientes y abonos.
+- Estado de cuenta en PDF para entregar o enviar al cliente.
 - No se envía a la papelera si tiene saldo pendiente (409).
 
 ### Módulo 5 · Ventas (POS)

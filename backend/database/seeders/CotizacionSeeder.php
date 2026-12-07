@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Cliente;
 use App\Models\Cotizacion;
 use App\Models\Producto;
 use App\Models\User;
@@ -34,6 +35,7 @@ class CotizacionSeeder extends Seeder
 
         $precios = Producto::pluck('precio', 'codigo');
         $ids = Producto::pluck('id', 'codigo');
+        $clientes = Cliente::pluck('id', 'nombre'); // Si el cliente está registrado, la cotización queda ligada a él.
 
         foreach ($cotizaciones as [$cliente, $dias, $vigencia, $descuento, $notas, $lineas, $responsable]) {
             $detalles = collect($lineas)->map(fn ($cantidad, $codigo) => [
@@ -46,7 +48,8 @@ class CotizacionSeeder extends Seeder
 
             $cotizacion = new Cotizacion;
             $cotizacion->fecha = today()->subDays($dias);
-            $cotizacion->cliente_nombre = $cliente;
+            $cotizacion->cliente_id = $clientes[$cliente] ?? null;
+            $cotizacion->cliente_nombre = $cotizacion->cliente_id ? null : $cliente;
             $cotizacion->vigencia_dias = $vigencia;
             $cotizacion->vence_el = $cotizacion->fecha->copy()->addDays($vigencia);
             $cotizacion->subtotal = $subtotal;

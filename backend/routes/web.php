@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Web\Auth\SesionController;
 use App\Http\Controllers\Web\Panel\CategoriaController;
+use App\Http\Controllers\Web\Panel\ClienteController;
 use App\Http\Controllers\Web\Panel\CotizacionController;
 use App\Http\Controllers\Web\Panel\InventarioController;
 use App\Http\Controllers\Web\Panel\PanelController;
@@ -79,6 +80,11 @@ Route::middleware('auth')->prefix('panel')->name('panel.')->group(function () {
         // Módulo 3 · Pedidos en línea: confirmar, marcar listos, cancelar y enviar a la papelera.
         Route::patch('pedidos/{pedido}/estado', [PedidoController::class, 'estado'])->whereNumber('pedido')->name('pedidos.estado');
         Route::resource('pedidos', PedidoController::class)->only(['index', 'show', 'destroy'])->where(['pedido' => '[0-9]+']);
+
+        // Módulo 4 · Clientes y crédito: registrar, editar, ver estado de cuenta y recibir abonos.
+        Route::post('clientes/{cliente}/abonos', [ClienteController::class, 'abonar'])->whereNumber('cliente')->name('clientes.abonar');
+        Route::get('clientes/{cliente}/estado-de-cuenta', [ClienteController::class, 'estadoCuenta'])->whereNumber('cliente')->name('clientes.estado-cuenta');
+        Route::resource('clientes', ClienteController::class)->except(['destroy'])->where(['cliente' => '[0-9]+']);
     });
 
     // Papelera de cotizaciones (anuladas): solo administración.
@@ -89,5 +95,9 @@ Route::middleware('auth')->prefix('panel')->name('panel.')->group(function () {
 
         Route::get('pedidos/papelera', [PedidoController::class, 'papelera'])->name('pedidos.papelera');
         Route::post('pedidos/{id}/restaurar', [PedidoController::class, 'restaurar'])->whereNumber('id')->name('pedidos.restaurar');
+
+        Route::delete('clientes/{cliente}', [ClienteController::class, 'destroy'])->whereNumber('cliente')->name('clientes.destroy');
+        Route::get('clientes/papelera', [ClienteController::class, 'papelera'])->name('clientes.papelera');
+        Route::post('clientes/{id}/restaurar', [ClienteController::class, 'restaurar'])->whereNumber('id')->name('clientes.restaurar');
     });
 });
