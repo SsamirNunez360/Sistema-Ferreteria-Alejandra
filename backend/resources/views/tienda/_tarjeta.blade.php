@@ -11,9 +11,6 @@
     <div class="producto__cuerpo">
         <span class="producto__codigo">{{ $producto->codigo }}</span>
         <h3 class="producto__nombre"><a href="{{ $url }}">{{ $producto->nombre }}</a></h3>
-        @if ($producto->marca)
-            <span class="producto__marca">{{ $producto->marca }}</span>
-        @endif
         <p class="producto__precio">
             <strong>@lempiras($producto->precio)</strong>
             <span>/ {{ mb_strtolower(\App\Models\Producto::UNIDADES[$producto->unidad]) }}</span>

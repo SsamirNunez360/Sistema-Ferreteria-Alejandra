@@ -1,33 +1,101 @@
 codigo,categoria,nombre,marca,unidad,precio,existencia,minima,descripcion
-HER-001,Herramientas,Martillo de uña 16 oz,,unidad,185.00,24,5,Mango de fibra de vidrio.
-HER-002,Herramientas,Juego de desarmadores 6 piezas,,unidad,240.00,12,3,Planos y de cruz.
-HER-003,Herramientas,Cinta métrica 5 m,,unidad,95.00,30,6,
-HER-004,Herramientas,Alicate universal 8 pulgadas,,unidad,210.00,4,5,
-HER-005,Herramientas,Machete 22 pulgadas,,unidad,165.00,40,10,Con funda.
-HER-006,Herramientas,Pala redonda con mango,,unidad,320.00,0,4,
-HER-007,Herramientas,Carretilla de 5 pies cúbicos,,unidad,1850.00,3,2,Llanta neumática.
-CON-001,Construcción,Cemento gris 42.5 kg,,bolsa,245.00,120,30,
-CON-002,Construcción,Varilla de hierro 3/8 x 6 m,,unidad,135.00,200,50,
-CON-003,Construcción,Bloque de concreto 15 cm,,unidad,18.50,800,200,
-CON-004,Construcción,Clavo de 3 pulgadas,,libra,22.00,150,25,
-CON-005,Construcción,Alambre de amarre,,libra,28.00,18,20,
-CON-006,Construcción,Lámina de zinc 12 pies,,unidad,390.00,60,15,
-ELE-001,Eléctrico,Cable THHN calibre 12,,metro,18.00,500,100,
-ELE-002,Eléctrico,Tomacorriente doble,,unidad,45.00,35,10,
-ELE-003,Eléctrico,Interruptor sencillo,,unidad,38.00,40,10,
-ELE-004,Eléctrico,Bombillo LED 9 W,,unidad,55.00,8,12,
-ELE-005,Eléctrico,Cinta aislante,,rollo,25.00,60,15,
-PLO-001,Plomería,Tubo PVC 1/2 pulgada x 6 m,,unidad,85.00,90,20,
-PLO-002,Plomería,Codo PVC 1/2 pulgada,,unidad,8.00,300,50,
-PLO-003,Plomería,Pegamento para PVC 1/4 galón,,unidad,160.00,15,5,
-PLO-004,Plomería,Llave de paso 1/2 pulgada,,unidad,120.00,0,5,
-PLO-005,Plomería,Teflón,,rollo,12.00,100,20,
-PIN-001,Pinturas,Pintura de aceite blanca,,galon,520.00,14,4,
-PIN-002,Pinturas,Pintura látex para exterior,,galon,450.00,20,5,
-PIN-003,Pinturas,Brocha de 3 pulgadas,,unidad,65.00,25,8,
-PIN-004,Pinturas,Rodillo de 9 pulgadas,,unidad,110.00,3,4,
-AGR-001,Agro y campo,Alambre de púas,,rollo,1150.00,22,5,Rollo de 400 m.
-AGR-002,Agro y campo,Manguera de jardín 1/2 pulgada,,metro,15.00,150,30,
-AGR-003,Agro y campo,Bomba de mochila 16 litros,,unidad,980.00,6,3,
-AGR-004,Agro y campo,Lima triangular,,unidad,48.00,50,10,Para afilar machete.
-AGR-005,Agro y campo,Grapas para cerca,,libra,30.00,40,10,
+HER-001,Herramientas,"Martillo de uña curva Truper 16 oz, mango de fibra de vidrio",Truper,unidad,185.00,24,5,"Cabeza de acero forjado y mango de fibra de vidrio con empuñadura antiderrapante. Para clavar y sacar clavos en carpintería y construcción."
+HER-002,Herramientas,"Juego de 6 desarmadores Stanley, planos y de cruz (Phillips)",Stanley,unidad,240.00,12,3,"Tres planos y tres de cruz con punta magnética y mango ergonómico. Para trabajos de casa, electricidad y carpintería."
+HER-003,Herramientas,"Cinta métrica Stanley PowerLock 5 m x 19 mm",Stanley,unidad,95.00,30,6,"Cinta de acero con escala en metros y pulgadas, seguro de bloqueo y carcasa resistente a golpes."
+HER-004,Herramientas,"Alicate universal Truper de 8 pulgadas, mango de doble material",Truper,unidad,210.00,4,5,"Corta, sujeta y dobla alambre. Acero al cromo-vanadio y mangos aislados de doble material."
+HER-005,Herramientas,"Machete Imacasa de 22 pulgadas, hoja recta, con funda",Imacasa,unidad,165.00,40,10,"Hoja de acero al carbono templado para chapia y trabajo de campo. Incluye funda."
+HER-006,Herramientas,"Pala cuadrada Truper con mango de madera de 47 pulgadas",Truper,unidad,320.00,0,4,"Hoja de acero para mover arena, grava y tierra suelta. Mango largo de madera."
+HER-007,Herramientas,"Carretilla Truper de 5 pies cúbicos, llanta neumática",Truper,unidad,1850.00,3,2,"Batea de acero reforzada, estructura tubular y llanta neumática para terreno irregular. Ideal para obra."
+CON-001,Construcción,"Cemento gris Argos de uso general, bolsa de 42.5 kg",Argos,bolsa,245.00,120,30,"Cemento para pegado de bloque, repello, firmes y concreto en obras de casa."
+CON-002,Construcción,"Varilla de acero corrugada Ternium grado 40 de 3/8 pulgada x 6 m",Ternium,unidad,135.00,200,50,"Varilla para refuerzo de columnas, vigas, soleras y losas."
+CON-003,Construcción,"Bloque de concreto de 6 pulgadas (15 x 20 x 40 cm)",,unidad,18.50,800,200,"Bloque hueco de concreto para paredes de carga y divisiones. Se vende por unidad."
+CON-004,Construcción,"Clavo de acero con cabeza Fiero de 3 pulgadas",Fiero,libra,22.00,150,25,"Clavo común para carpintería, formaleta y construcción. Se vende por libra."
+CON-005,Construcción,"Alambre de amarre recocido Fiero calibre 16",Fiero,libra,28.00,18,20,"Alambre suave y fácil de torcer para amarrar varilla en armados de columnas y losas."
+CON-006,Construcción,"Lámina de zinc acanalada Ternium calibre 26 de 12 pies",Ternium,unidad,390.00,60,15,"Lámina galvanizada para techos y cerramientos, resistente a la corrosión."
+ELE-001,Eléctrico,"Cable THHN Phelps Dodge calibre 12 AWG de cobre, 600 V",Phelps Dodge,metro,18.00,500,100,"Cable de cobre con aislamiento de PVC y cubierta de nylon para instalaciones residenciales. Se vende por metro."
+ELE-002,Eléctrico,"Tomacorriente doble polarizado Leviton 15 A 125 V con placa",Leviton,unidad,45.00,35,10,"Tomacorriente doble con conexión a tierra para caja rectangular."
+ELE-003,Eléctrico,"Interruptor sencillo Leviton 15 A 120 V con placa",Leviton,unidad,38.00,40,10,"Interruptor de palanca para controlar una lámpara desde un punto."
+ELE-004,Eléctrico,"Bombillo LED Sylvania de 9 W, rosca E27, luz blanca 6500 K",Sylvania,unidad,55.00,8,12,"Equivale a un bombillo incandescente de 60 W y consume hasta 85 % menos energía."
+ELE-005,Eléctrico,"Cinta aislante 3M Temflex 1700 negra de 19 mm x 18 m",3M,rollo,25.00,60,15,"Cinta de vinil para aislar y proteger empalmes eléctricos de hasta 600 V."
+PLO-001,Plomería,"Tubo PVC Durman de 1/2 pulgada SDR 13.5 x 6 m para agua potable",Durman,unidad,85.00,90,20,"Tubo de presión para instalaciones de agua fría en casa."
+PLO-002,Plomería,"Codo PVC Durman de 1/2 pulgada a 90 grados, liso",Durman,unidad,8.00,300,50,"Codo para cambio de dirección en tubería de agua de 1/2 pulgada. Se pega con pegamento para PVC."
+PLO-003,Plomería,"Pegamento para PVC Oatey transparente, 1/4 de galón",Oatey,unidad,160.00,15,5,"Cemento solvente para unir tubería y accesorios de PVC de agua."
+PLO-004,Plomería,"Llave de paso de bola Foset de 1/2 pulgada, bronce",Foset,unidad,120.00,0,5,"Válvula de cierre rápido de un cuarto de vuelta para controlar el paso del agua."
+PLO-005,Plomería,"Cinta teflón Truper de 1/2 pulgada x 10 m",Truper,rollo,12.00,100,20,"Sella las roscas de tubería y accesorios para evitar fugas de agua."
+PIN-001,Pinturas,"Pintura de aceite esmalte Sur blanco brillante, galón",Pinturas Sur,galon,520.00,14,4,"Esmalte de alto brillo para puertas, ventanas, metal y madera. Rinde hasta 40 m² por galón."
+PIN-002,Pinturas,"Pintura látex Sherwin-Williams para exterior, blanco, galón",Sherwin-Williams,galon,450.00,20,5,"Látex acrílico lavable, resistente al sol y la lluvia, para paredes exteriores."
+PIN-003,Pinturas,"Brocha Truper de 3 pulgadas con cerdas naturales y mango de madera",Truper,unidad,65.00,25,8,"Para pintura de aceite, barniz y látex en superficies medianas."
+PIN-004,Pinturas,"Rodillo Truper de 9 pulgadas con felpa de 3/8 y bandeja escurridora",Truper,unidad,110.00,3,4,"Felpa para paredes lisas y semilisas. Incluye bandeja escurridora."
+AGR-001,Agro y campo,"Alambre de púas Fiero calibre 15.5, rollo de 400 m",Fiero,rollo,1150.00,22,5,"Alambre galvanizado de dos hilos para cercas de potreros y terrenos."
+AGR-002,Agro y campo,"Manguera de jardín Truper de 1/2 pulgada reforzada, por metro",Truper,metro,15.00,150,30,"Manguera flexible de PVC reforzada con malla. Se corta a la medida."
+AGR-003,Agro y campo,"Bomba de mochila manual Jacto de 16 litros",Jacto,unidad,980.00,6,3,"Bomba de palanca para fumigar cultivos, con tanque de polietileno, boquilla regulable y correas acolchadas."
+AGR-004,Agro y campo,"Lima triangular Nicholson de 6 pulgadas para afilar machete",Nicholson,unidad,48.00,50,10,"Lima de acero templado para afilar machetes, serruchos y herramientas de corte."
+AGR-005,Agro y campo,"Grapa para cerca galvanizada Fiero de 1 pulgada",Fiero,libra,30.00,40,10,"Grapa en U para fijar alambre de púas y malla a postes de madera. Se vende por libra."
+HER-008,Herramientas,"Serrucho Truper de 20 pulgadas para madera, mango de plástico",Truper,unidad,195.00,15,4,"Hoja de acero templado con dientes afilados para cortes rápidos en madera."
+HER-009,Herramientas,"Nivel de aluminio Stanley de 24 pulgadas con 3 burbujas",Stanley,unidad,240.00,10,3,"Nivel de aluminio con burbujas horizontal, vertical y a 45 grados para obra y carpintería."
+HER-010,Herramientas,"Llave ajustable Truper de 10 pulgadas, cromada",Truper,unidad,175.00,18,4,"Llave perica de acero cromo-vanadio con escala de apertura para tuercas y pernos."
+HER-011,Herramientas,"Taladro percutor Black+Decker de 1/2 pulgada, 650 W",Black+Decker,unidad,1450.00,5,2,"Taladro con función de percusión para concreto, madera y metal; velocidad variable y reversa."
+HER-012,Herramientas,"Cuchara de albañil Truper de 10 pulgadas, mango de madera",Truper,unidad,120.00,20,5,"Cuchara de acero para pegar bloque, repellar y mezclar mortero."
+HER-013,Herramientas,"Esmeriladora angular DeWalt de 4-1/2 pulgadas, 700 W",DeWalt,unidad,1950.00,3,2,"Para cortar y desbastar metal, cerámica y concreto con disco de 4-1/2 pulgadas."
+CON-007,Construcción,"Arena de río lavada, saco de 50 libras",,bolsa,45.00,80,20,"Arena limpia para mezcla de mortero, repello y concreto."
+CON-008,Construcción,"Cal hidratada Horcalsa, bolsa de 25 kg",Horcalsa,bolsa,150.00,40,10,"Cal para mezclas de repello, pegado de bloque y encalado de paredes."
+CON-009,Construcción,"Malla electrosoldada Ternium 6x6 calibre 10, hoja de 2.35 x 6 m",Ternium,unidad,680.00,25,6,"Malla de acero para refuerzo de firmes, losas y aceras."
+CON-010,Construcción,"Tabla de pino de 1 x 12 pulgadas x 4 varas",,unidad,160.00,45,10,"Madera de pino nacional cepillada para formaleta, estantes y carpintería."
+CON-011,Construcción,"Adhesivo para cerámica Sika Ceram, bolsa de 20 kg",Sika,bolsa,195.00,30,8,"Pegamento en polvo para instalar cerámica y piso en paredes y suelos."
+CON-012,Construcción,"Clavo para lámina con arandela Fiero de 2-1/2 pulgadas",Fiero,libra,35.00,70,15,"Clavo galvanizado con arandela de hule para fijar lámina de zinc sin goteras."
+ELE-006,Eléctrico,"Breaker Square D QO de 1 polo, 20 A",Square D,unidad,165.00,25,6,"Interruptor termomagnético para proteger circuitos de tomacorrientes e iluminación."
+ELE-007,Eléctrico,"Centro de carga Square D QO de 4 espacios",Square D,unidad,650.00,6,2,"Caja para breakers de sobreponer o empotrar, para instalaciones residenciales."
+ELE-008,Eléctrico,"Caja rectangular galvanizada de 2 x 4 pulgadas para interruptor",,unidad,18.00,120,30,"Caja metálica para empotrar interruptores y tomacorrientes."
+ELE-009,Eléctrico,"Extensión eléctrica Truper de 3 m con 3 tomas, calibre 16",Truper,unidad,145.00,22,5,"Extensión de uso doméstico con clavija polarizada y tres contactos."
+ELE-010,Eléctrico,"Tubo conduit PVC Durman de 1/2 pulgada x 3 m",Durman,unidad,45.00,100,25,"Tubo para proteger cables en instalaciones eléctricas empotradas o expuestas."
+ELE-011,Eléctrico,"Plafón de porcelana para bombillo, rosca E27",,unidad,35.00,50,12,"Portalámparas de porcelana resistente al calor para techo o pared."
+ELE-012,Eléctrico,"Cable dúplex Phelps Dodge calibre 14, por metro",Phelps Dodge,metro,14.00,400,80,"Cable paralelo de cobre para lámparas, extensiones y aparatos pequeños."
+PLO-006,Plomería,"Tee PVC Durman de 1/2 pulgada, lisa",Durman,unidad,9.00,250,50,"Accesorio para hacer derivaciones en tubería de agua de 1/2 pulgada."
+PLO-007,Plomería,"Tubo PVC Durman de 4 pulgadas para drenaje x 6 m",Durman,unidad,650.00,20,5,"Tubo para aguas negras y aguas lluvias en casas y comercios."
+PLO-008,Plomería,"Llave de chorro de bronce Foset de 1/2 pulgada",Foset,unidad,135.00,30,8,"Grifo para pila, jardín o patio con rosca para manguera."
+PLO-009,Plomería,"Tanque de agua Rotoplas de 1,100 litros con accesorios",Rotoplas,unidad,4800.00,4,2,"Tanque de polietileno tricapa para almacenar agua potable; incluye flotador y accesorios."
+PLO-010,Plomería,"Inodoro Incesa de dos piezas, blanco, con accesorios",Incesa,unidad,2250.00,5,2,"Sanitario de porcelana vitrificada con tanque, asiento y herrajes."
+PLO-011,Plomería,"Lavamanos de pedestal Incesa, blanco",Incesa,unidad,1650.00,4,2,"Lavamanos de porcelana con pedestal para baño."
+PLO-012,Plomería,"Cabezal de ducha cromado Foset de 3 pulgadas",Foset,unidad,165.00,15,4,"Regadera de chorro fijo con brazo ajustable."
+PIN-005,Pinturas,"Pintura en aerosol Rust-Oleum negro mate, 340 g",Rust-Oleum,unidad,120.00,30,8,"Pintura en spray de secado rápido para metal, madera y plástico."
+PIN-006,Pinturas,"Thinner (diluyente) Sur, galón",Pinturas Sur,galon,260.00,18,5,"Para diluir pintura de aceite y limpiar brochas y herramientas."
+PIN-007,Pinturas,"Lija de agua Truper grano 150, pliego",Truper,unidad,12.00,200,40,"Lija impermeable para lijar pintura, madera y metal en seco o con agua."
+PIN-008,Pinturas,"Masilla para pared Sur, galón",Pinturas Sur,galon,280.00,12,4,"Pasta para resanar grietas y emparejar paredes antes de pintar."
+PIN-009,Pinturas,"Espátula Truper de 3 pulgadas, mango de plástico",Truper,unidad,55.00,25,6,"Para aplicar masilla, raspar pintura vieja y resanar."
+PIN-010,Pinturas,"Cinta de enmascarar 3M de 1 pulgada x 50 m",3M,rollo,45.00,40,10,"Cinta masking para proteger bordes y marcos al pintar."
+PIN-011,Pinturas,"Anticorrosivo Sur gris, galón",Pinturas Sur,galon,480.00,10,3,"Base protectora contra el óxido para portones, balcones y estructuras de metal."
+AGR-006,Agro y campo,"Azadón Truper de 2 libras con mango de madera",Truper,unidad,245.00,16,4,"Para limpiar, abrir surcos y aporcar en la milpa y la huerta."
+AGR-007,Agro y campo,"Piocha (pico) Truper de 5 libras con mango",Truper,unidad,320.00,10,3,"Para romper suelo duro, piedra y concreto."
+AGR-008,Agro y campo,"Tijera de podar Truper de 8 pulgadas",Truper,unidad,165.00,14,4,"Tijera de mano para podar ramas, arbustos y frutales."
+AGR-009,Agro y campo,"Malla ciclón galvanizada calibre 12.5, rollo de 1.5 x 20 m",,rollo,2400.00,6,2,"Malla para cercar patios, terrenos y corrales."
+AGR-010,Agro y campo,"Cuma Imacasa de 14 pulgadas con mango de madera",Imacasa,unidad,140.00,20,5,"Machete curvo para chapia, limpieza de cercos y corte de maleza."
+AGR-011,Agro y campo,"Rastrillo Truper de 14 dientes con mango de madera",Truper,unidad,180.00,12,3,"Para juntar hojas y basura y emparejar tierra."
+AGR-012,Agro y campo,"Regadera plástica de 10 litros",,unidad,95.00,15,4,"Para regar plantas, almácigos y viveros."
+FER-001,Ferretería general,"Tornillo para madera Fiero de 1-1/2 pulgadas, caja de 100",Fiero,caja,85.00,30,8,"Tornillo de punta fina con cabeza Phillips para madera y tablayeso."
+FER-002,Ferretería general,"Taco plástico (ancla) Fiero de 1/4 pulgada, bolsa de 100",Fiero,bolsa,45.00,40,10,"Ancla de plástico para fijar tornillos en concreto y bloque."
+FER-003,Ferretería general,"Perno hexagonal galvanizado de 3/8 x 3 pulgadas con tuerca",,unidad,12.00,300,60,"Perno con tuerca para unir estructuras de madera y metal."
+FER-004,Ferretería general,"Candado de latón Yale de 40 mm",Yale,unidad,260.00,18,5,"Candado de cuerpo de latón macizo con arco de acero y 3 llaves."
+FER-005,Ferretería general,"Cerradura de pomo Yale para puerta de entrada",Yale,unidad,520.00,8,3,"Chapa de perilla con llave por fuera y botón por dentro, acabado níquel."
+FER-006,Ferretería general,"Bisagra de acero de 3-1/2 pulgadas, par",,par,60.00,50,12,"Bisagra para puertas de madera, con tornillos incluidos."
+FER-007,Ferretería general,"Cadena galvanizada de 3/16 pulgada, por metro",,metro,45.00,80,15,"Cadena de acero para portones, amarres y usos generales."
+FER-008,Ferretería general,"Sellador de silicón transparente Sika, 280 ml",Sika,unidad,120.00,25,6,"Silicón para sellar ventanas, lavamanos, baños y juntas."
+FER-009,Ferretería general,"Pegamento instantáneo Kola Loca, 2 g",Kola Loca,unidad,25.00,60,15,"Pega en segundos plástico, metal, madera y cerámica."
+FER-010,Ferretería general,"Lubricante en aerosol WD-40 de 11 oz",WD-40,unidad,165.00,20,5,"Afloja tornillos oxidados, lubrica y protege contra la humedad."
+FER-011,Ferretería general,"Cuerda de nylon trenzada de 1/4 pulgada, rollo de 50 m",,rollo,180.00,15,4,"Cuerda resistente para amarres, tendederos y carga."
+FER-012,Ferretería general,"Escalera de tijera de aluminio Truper de 6 escalones",Truper,unidad,2150.00,3,1,"Escalera liviana con peldaños antiderrapantes y bandeja para herramienta."
+FER-013,Ferretería general,"Linterna LED recargable Truper",Truper,unidad,210.00,14,4,"Linterna de luz blanca con batería recargable para la casa y el campo."
+FER-014,Ferretería general,"Remaches pop de aluminio de 1/8 pulgada, caja de 100",,caja,75.00,20,5,"Remaches para unir lámina, aluminio y piezas delgadas."
+SEG-001,Seguridad,"Guantes de carnaza Truper, par",Truper,par,85.00,40,10,"Guantes de cuero para trabajo pesado en obra, campo y taller."
+SEG-002,Seguridad,"Lentes de seguridad 3M transparentes",3M,unidad,75.00,30,8,"Protegen los ojos de polvo, astillas y partículas."
+SEG-003,Seguridad,"Casco de seguridad 3M blanco con ajuste de matraca",3M,unidad,280.00,12,4,"Casco para obra con suspensión de 4 puntos ajustable."
+SEG-004,Seguridad,"Mascarilla 3M N95 8210",3M,unidad,45.00,100,20,"Respirador desechable contra polvo y partículas."
+SEG-005,Seguridad,"Botas de hule negras de caña alta, par",,par,350.00,12,4,"Botas impermeables para lluvia, lodo y trabajo de campo."
+SEG-006,Seguridad,"Chaleco reflectivo Truper amarillo",Truper,unidad,95.00,20,5,"Chaleco de alta visibilidad con franjas reflectivas."
+SEG-007,Seguridad,"Tapones auditivos 3M 1100, par",3M,par,15.00,150,30,"Tapones de espuma para proteger el oído del ruido."
+SEG-008,Seguridad,"Extintor ABC Amerex de 10 libras",Amerex,unidad,1350.00,4,2,"Extintor de polvo químico para fuegos de sólidos, líquidos y equipo eléctrico."
+SEG-009,Seguridad,"Cono de seguridad naranja de 28 pulgadas",,unidad,220.00,10,3,"Cono de PVC con franja reflectiva para señalizar áreas de trabajo."
+SEG-010,Seguridad,"Cinta de precaución amarilla, rollo de 300 m",,rollo,180.00,10,3,"Cinta plástica para delimitar zonas de peligro."
+SEG-011,Seguridad,"Arnés de seguridad de cuerpo completo Truper",Truper,unidad,1200.00,3,1,"Arnés para trabajos en altura con anillo dorsal."
+SEG-012,Seguridad,"Careta protectora facial Truper transparente",Truper,unidad,120.00,10,3,"Protector de cara completa contra salpicaduras y partículas."
+SEG-013,Seguridad,"Guantes de hule industriales, par",,par,35.00,50,12,"Guantes de látex para limpieza, químicos y trabajo húmedo."
+SEG-014,Seguridad,"Botiquín de primeros auxilios básico",,unidad,450.00,6,2,"Estuche con vendas, gasas, esparadrapo, alcohol y curitas."

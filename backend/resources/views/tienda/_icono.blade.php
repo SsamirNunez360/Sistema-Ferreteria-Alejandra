@@ -19,6 +19,12 @@
         @case('agro-y-campo')
             <path d="M5 21c0-9 5-15 15-16-1 10-7 15-15 16z"/><path d="M5 21l8-8"/>
             @break
+        @case('ferreteria-general')
+            <path d="M8 3h8l-1 4H9z"/><path d="M10 7v12l2 2 2-2V7"/><path d="M10 11h4M10 15h4"/>
+            @break
+        @case('seguridad')
+            <path d="M4 15a8 8 0 0 1 16 0"/><path d="M2 15h20v2H2z"/><path d="M12 7v4M9 8l1 3M15 8l-1 3"/>
+            @break
         @default
             <path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/>
     @endswitch

@@ -22,19 +22,20 @@ class ProductoSeeder extends Seeder
         $categorias = Categoria::pluck('id', 'nombre');
 
         foreach (LectorCsv::filas(__DIR__.'/data/productos.csv') as $fila) {
-            if (Producto::withTrashed()->where('codigo', $fila['codigo'])->exists()) {
+            // Si ya existe y es de demostración, solo se actualizan los datos de catálogo
+            // (nombre, marca, descripción...). La existencia y el kárdex no se tocan.
+            $existente = Producto::withTrashed()->where('codigo', $fila['codigo'])->first();
+            if ($existente) {
+                if ($existente->es_demo) {
+                    $this->datosDeCatalogo($existente, $fila, $categorias)->saveQuietly();
+                    FotosDemo::asignar($existente);
+                }
+
                 continue;
             }
 
-            $producto = new Producto;
-            $producto->categoria_id = $categorias[$fila['categoria']];
+            $producto = $this->datosDeCatalogo(new Producto, $fila, $categorias);
             $producto->codigo = $fila['codigo'];
-            $producto->nombre = $fila['nombre'];
-            $producto->slug = Str::slug("{$fila['nombre']} {$fila['codigo']}");
-            $producto->marca = $fila['marca'] ?: null;
-            $producto->descripcion = $fila['descripcion'] ?: null;
-            $producto->unidad = $fila['unidad'];
-            $producto->precio = $fila['precio'];
             $producto->existencia = $fila['existencia'];
             $producto->existencia_minima = $fila['minima'];
             $producto->publicado = true;
@@ -55,5 +56,18 @@ class ProductoSeeder extends Seeder
                 $movimiento->save();
             }
         }
+    }
+
+    private function datosDeCatalogo(Producto $producto, array $fila, $categorias): Producto
+    {
+        $producto->categoria_id = $categorias[$fila['categoria']];
+        $producto->nombre = $fila['nombre'];
+        $producto->slug = Str::slug("{$fila['nombre']} {$fila['codigo']}");
+        $producto->marca = $fila['marca'] ?: null;
+        $producto->descripcion = $fila['descripcion'] ?: null;
+        $producto->unidad = $fila['unidad'];
+        $producto->precio = $fila['precio'];
+
+        return $producto;
     }
 }
