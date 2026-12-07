@@ -3,7 +3,10 @@
 <header class="encabezado">
     <div class="encabezado__contacto">
         <div class="contenedor encabezado__contacto-fila">
-            <span>{{ config('tienda.direccion') }}@if (config('tienda.horario')) · {{ config('tienda.horario') }}@endif</span>
+            <span class="encabezado__ubicacion">
+                <span>{{ config('tienda.direccion') }}</span>
+                @if (config('tienda.horario'))<span>{{ config('tienda.horario') }}</span>@endif
+            </span>
             <span class="encabezado__contacto-enlaces">
                 @if (config('tienda.telefono'))
                     <a href="tel:{{ preg_replace('/\D/', '', config('tienda.telefono')) }}">Tel. {{ config('tienda.telefono') }}</a>

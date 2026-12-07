@@ -52,12 +52,15 @@
         @endif
 
         <section class="seccion seccion--sin-arriba" aria-label="Productos" data-pestanas>
+            <div class="pestanas-barra">
             <div class="pestanas" role="tablist">
                 @foreach ($pestanas as $clave => [$titulo, $lista])
                     @continue($lista->isEmpty())
                     <button type="button" role="tab" id="pestana-{{ $clave }}" aria-controls="panel-{{ $clave }}"
                             aria-selected="{{ $loop->first ? 'true' : 'false' }}" @unless ($loop->first) tabindex="-1" @endunless>{{ $titulo }}</button>
                 @endforeach
+            </div>
+            <a class="pestanas-barra__enlace" href="{{ route('tienda.catalogo') }}">Ver todo el catálogo</a>
             </div>
             @foreach ($pestanas as $clave => [$titulo, $lista])
                 @continue($lista->isEmpty())
@@ -67,7 +70,6 @@
                     @endforeach
                 </div>
             @endforeach
-            <p class="centrada"><a class="btn btn--borde" href="{{ route('tienda.catalogo') }}">Ver todo el catálogo</a></p>
         </section>
 
         <section class="seccion seccion--sin-arriba" aria-labelledby="titulo-beneficios">

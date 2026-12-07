@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@hasSection('titulo')@yield('titulo') | @endif{{ config('tienda.nombre') }}</title>
     <meta name="description" content="@yield('descripcion', config('tienda.nombre').' — '.config('tienda.lema').'. '.config('tienda.direccion').'.')">
-    <meta name="theme-color" content="#0B2545">
+    <meta name="theme-color" content="#0B1F3A">
     <link rel="icon" href="{{ asset('favicon.ico') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
     <link rel="stylesheet" href="{{ asset('css/base.css') }}">
     <link rel="stylesheet" href="{{ asset('css/componentes.css') }}">
     <link rel="stylesheet" href="{{ asset('css/encabezado.css') }}">

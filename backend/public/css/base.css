@@ -1,24 +1,25 @@
 /* Guía de estilo de la ferretería: colores, tipografía y elementos base.
    Para otro cliente basta con cambiar las variables. */
 :root {
-  --marca: #1452A8;
-  --marca-oscura: #0E3D80;
-  --acento: #FFC107;
-  --acento-oscuro: #E0A800;
-  --acero: #0B2545;
+  --marca: #123F8C;
+  --marca-oscura: #0D2F6B;
+  --acento: #F5B800;
+  --acento-oscuro: #D9A200;
+  --acero: #0B1F3A;
   --acero-medio: #52606D;
-  --fondo: #F3F5F9;
-  --borde: #DDE1E8;
+  --fondo: #F2F4F7;
+  --borde: #D9DEE5;
   --texto: #323F4B;
-  --exito: #2F855A;
+  --exito: #1F7A4D;
   --aviso: #B7791F;
   --error: #C53030;
 
-  --radio: 10px;
+  --radio: 4px;
   --radio-pildora: 999px;
-  --sombra: 0 6px 18px rgba(11, 37, 69, 0.10);
+  --sombra: 0 1px 2px rgba(11, 31, 58, 0.08);
   --ancho-max: 1200px;
-  --fuente: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fuente: 'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fuente-titulos: 'Barlow Condensed', 'Barlow', system-ui, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -26,15 +27,16 @@
 html { scroll-behavior: smooth; }
 
 body {
-  margin: 0; font-family: var(--fuente); font-size: 1rem; line-height: 1.6;
+  margin: 0; font-family: var(--fuente); font-size: 1.02rem; line-height: 1.55;
   color: var(--texto); background: #fff;
   display: flex; flex-direction: column; min-height: 100vh;
 }
 .principal { flex: 1; }
 
-h1, h2, h3 { color: var(--acero); line-height: 1.25; margin: 0 0 0.75rem; }
-h1 { font-size: 2rem; font-weight: 700; }
-h2 { font-size: 1.5rem; font-weight: 700; }
+h1, h2, h3 { color: var(--acero); line-height: 1.15; margin: 0 0 0.75rem; }
+h1, h2 { font-family: var(--fuente-titulos); letter-spacing: 0.005em; }
+h1 { font-size: 2.25rem; font-weight: 700; }
+h2 { font-size: 1.6rem; font-weight: 700; }
 h3 { font-size: 1.2rem; font-weight: 600; }
 
 a { color: var(--marca); }

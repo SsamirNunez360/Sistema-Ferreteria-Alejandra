@@ -1,7 +1,7 @@
 @extends('layouts.sitio')
 
 @section('titulo', $producto->nombre)
-@section('descripcion', $producto->nombre.($producto->marca ? ' '.$producto->marca : '').' a L '.number_format((float) $producto->precio, 2).' en '.config('tienda.nombre').', '.config('tienda.direccion').'.')
+@section('descripcion', $producto->nombre.' a L '.number_format((float) $producto->precio, 2).' en '.config('tienda.nombre').', '.config('tienda.direccion').'.')
 
 @push('estilos')
     <link rel="stylesheet" href="{{ asset('css/tienda.css') }}">
@@ -45,13 +45,10 @@
             <div class="ficha__datos">
                 <span class="producto__codigo">Código {{ $producto->codigo }}</span>
                 <h1 class="ficha__nombre">{{ $producto->nombre }}</h1>
-                @if ($producto->marca)
-                    <p class="ficha__marca">Marca: <strong>{{ $producto->marca }}</strong></p>
-                @endif
 
                 <p class="ficha__precio">
                     <strong data-precio>@lempiras($producto->precio)</strong>
-                    <span>por {{ $unidad }}</span>
+                    <span>por {{ $unidad }}, ISV incluido</span>
                 </p>
 
                 <div class="ficha__existencia" data-ficha>
@@ -73,6 +70,9 @@
                 @endif
 
                 <dl class="ficha__detalles">
+                    @if ($producto->marca)
+                        <dt>Marca</dt><dd>{{ $producto->marca }}</dd>
+                    @endif
                     <dt>Categoría</dt><dd>{{ $producto->categoria->nombre }}</dd>
                     <dt>Se vende por</dt><dd>{{ $unidad }}</dd>
                     @if ($producto->codigo_barras)

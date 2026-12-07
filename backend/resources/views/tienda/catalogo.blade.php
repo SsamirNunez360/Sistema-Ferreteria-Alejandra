@@ -8,8 +8,7 @@
 
 {{-- Catálogo: búsqueda, categoría, solo con existencia y orden; los criterios viajan en la URL. --}}
 @section('contenido')
-    <x-banda-titulo :titulo="$categoria?->nombre ?? 'Productos'"
-        subtitulo="Precios en lempiras. La disponibilidad se actualiza sola mientras ve la página." />
+    <x-banda-titulo :titulo="$categoria?->nombre ?? 'Todos los productos'" />
 
     <div class="contenedor catalogo">
         <aside class="catalogo__lateral" aria-label="Categorías">
