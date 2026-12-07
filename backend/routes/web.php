@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Web\Auth\SesionController;
 use App\Http\Controllers\Web\Panel\CategoriaController;
+use App\Http\Controllers\Web\Panel\CotizacionController;
 use App\Http\Controllers\Web\Panel\InventarioController;
 use App\Http\Controllers\Web\Panel\PanelController;
 use App\Http\Controllers\Web\Panel\ProductoController;
@@ -54,5 +55,20 @@ Route::middleware('auth')->prefix('panel')->name('panel.')->group(function () {
         Route::get('productos', [ProductoController::class, 'index'])->name('productos.index');
         Route::get('productos/{producto}', [ProductoController::class, 'show'])->whereNumber('producto')->name('productos.show');
         Route::get('inventario', [InventarioController::class, 'index'])->name('inventario.index');
+
+        // Módulo 2 · Cotizaciones: administración y vendedores cotizan, imprimen y anulan.
+        Route::get('cotizaciones/{cotizacion}/imprimir', [CotizacionController::class, 'imprimir'])
+            ->whereNumber('cotizacion')->name('cotizaciones.imprimir');
+        Route::get('cotizaciones/{cotizacion}/pdf', [CotizacionController::class, 'pdf'])
+            ->whereNumber('cotizacion')->name('cotizaciones.pdf');
+        Route::resource('cotizaciones', CotizacionController::class)
+            ->parameters(['cotizaciones' => 'cotizacion'])->where(['cotizacion' => '[0-9]+']);
+    });
+
+    // Papelera de cotizaciones (anuladas): solo administración.
+    Route::middleware('rol:admin')->group(function () {
+        Route::get('cotizaciones/papelera', [CotizacionController::class, 'papelera'])->name('cotizaciones.papelera');
+        Route::post('cotizaciones/{id}/restaurar', [CotizacionController::class, 'restaurar'])
+            ->whereNumber('id')->name('cotizaciones.restaurar');
     });
 });

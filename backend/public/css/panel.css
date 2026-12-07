@@ -56,3 +56,22 @@
 .precio { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .texto-exito { color: var(--exito); font-weight: 600; }
 .texto-error { color: var(--error); font-weight: 600; }
+
+/* Cotizaciones: bloques del formulario, líneas de productos y totales */
+.bloque { border: 0; padding: 0; margin: 0 0 1.5rem; }
+.bloque legend { font-family: var(--fuente-titulos); font-size: 1.3rem; font-weight: 700; color: var(--acero); margin-bottom: 0.75rem; }
+.lineas .num { text-align: right; }
+.lineas__cantidad { width: 6.5rem; padding: 0.45rem 0.5rem; border: 1px solid var(--borde); border-radius: var(--radio); font: inherit; }
+.lineas__fila--sin-existencia .lineas__disponible { color: #8A5300; font-weight: 600; }
+.lineas__vacio { margin: 0; padding: 1.25rem; text-align: center; color: var(--acero-medio); }
+.lineas tfoot th, .lineas tfoot td { background: #fff; color: var(--texto); font-weight: 500; border-top: 1px solid var(--borde); }
+.lineas__isv th, .lineas__isv td { color: var(--acero-medio) !important; font-size: 0.88rem; }
+.lineas__total th, .lineas__total td { font-family: var(--fuente-titulos); font-size: 1.35rem; font-weight: 700; color: var(--acero) !important; }
+.cotizacion-pie { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(240px, 1fr); gap: 2rem; align-items: start; }
+.totales { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem 1rem; margin: 0; padding: 1.25rem; background: var(--fondo); border-radius: var(--radio); font-variant-numeric: tabular-nums; }
+.totales dt { color: var(--acero-medio); }
+.totales dd { margin: 0; text-align: right; }
+.totales .totales__total { padding-top: 0.6rem; border-top: 1px solid var(--borde); font-family: var(--fuente-titulos); font-size: 1.6rem; font-weight: 700; color: var(--acero); }
+@media (max-width: 760px) { .cotizacion-pie { grid-template-columns: 1fr; } }
+.datos--columnas { grid-template-columns: max-content 1fr max-content 1fr; }
+@media (max-width: 700px) { .datos--columnas { grid-template-columns: max-content 1fr; } }

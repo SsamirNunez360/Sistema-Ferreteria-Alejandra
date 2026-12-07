@@ -1,0 +1,30 @@
+/* Documentos imprimibles (cotización; luego comprobantes de venta). Tamaño carta. */
+.documento { background: var(--fondo); }
+.documento__barra { display: flex; gap: 0.75rem; justify-content: center; padding: 1rem; }
+.hoja { max-width: 816px; margin: 0 auto 2rem; padding: 48px 56px; background: #fff; border: 1px solid var(--borde); }
+.hoja__encabezado { display: flex; justify-content: space-between; gap: 2rem; padding-bottom: 1rem; border-bottom: 3px solid var(--marca); margin-bottom: 1.25rem; }
+.hoja__encabezado p { margin: 0.25rem 0 0; font-size: 0.92rem; color: var(--acero-medio); }
+.hoja__tienda { font-family: var(--fuente-titulos); font-size: 1.8rem; color: var(--acero); }
+.hoja__numero { text-align: right; }
+.hoja__numero h1 { margin: 0; font-size: 1.8rem; color: var(--marca); }
+.hoja__cliente { margin: 0 0 1rem; }
+.hoja__notas { margin-top: 1.25rem; font-size: 0.95rem; }
+.hoja__pie { margin-top: 2rem; padding-top: 0.75rem; border-top: 1px solid var(--borde); font-size: 0.82rem; color: var(--acero-medio); }
+.hoja__pie p { margin: 0.2rem 0; }
+
+.tabla { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.tabla th, .tabla td { padding: 0.55rem 0.6rem; text-align: left; }
+.tabla thead th { background: var(--fondo); color: var(--acero); border-bottom: 2px solid var(--acero); }
+.tabla tbody td { border-bottom: 1px solid var(--borde); }
+.lineas .num { text-align: right; }
+.lineas tfoot th, .lineas tfoot td { font-weight: 500; }
+.lineas__isv th, .lineas__isv td { color: var(--acero-medio); font-size: 0.85rem; }
+.lineas__total th, .lineas__total td { font-family: var(--fuente-titulos); font-size: 1.3rem; font-weight: 700; color: var(--acero); border-top: 2px solid var(--acero); }
+.precio { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+@page { size: letter; margin: 1.5cm; }
+@media print {
+  .no-imprimir { display: none !important; }
+  .documento { background: #fff; }
+  .hoja { border: 0; padding: 0; margin: 0; max-width: none; }
+}

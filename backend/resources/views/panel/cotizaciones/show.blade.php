@@ -1,0 +1,67 @@
+@extends('layouts.panel')
+
+@section('titulo', 'Cotización '.$cotizacion->numero)
+
+@section('panel')
+    @php
+        $cliente = $cotizacion->nombreCliente();
+        $telefono = preg_replace('/\D/', '', (string) $cotizacion->cliente?->telefono);
+        $lineasTexto = $cotizacion->detalles->map(fn ($d) => '- '.rtrim(rtrim(number_format((float) $d->cantidad, 2), '0'), '.').' x '.$d->producto?->nombre.': L '.number_format((float) $d->subtotal, 2))->implode("\n");
+        $mensaje = "Cotización {$cotizacion->numero} de ".config('tienda.nombre')."\nCliente: {$cliente}\n\n{$lineasTexto}\n\nTotal: L ".number_format((float) $cotizacion->total, 2).' (ISV incluido)'
+            ."\nVálida hasta el ".$cotizacion->vence_el->format('d/m/Y').'. Precios sujetos a existencia.';
+    @endphp
+
+    <div class="cabecera">
+        <div>
+            <h2>Cotización {{ $cotizacion->numero }}</h2>
+            <span class="ayuda">{{ $cliente }}</span>
+        </div>
+        <div class="cabecera__acciones">
+            <a href="{{ route('panel.cotizaciones.index') }}" class="btn btn--borde">← Volver</a>
+            <a href="{{ route('panel.cotizaciones.pdf', $cotizacion) }}" class="btn btn--borde">Descargar PDF</a>
+            <a href="{{ route('panel.cotizaciones.imprimir', $cotizacion) }}" class="btn btn--borde" target="_blank" rel="noopener">Imprimir</a>
+            <a href="https://wa.me/{{ $telefono ? '504'.$telefono : '' }}?text={{ rawurlencode($mensaje) }}" class="btn btn--whatsapp" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+            @if ($cotizacion->editable())
+                <a href="{{ route('panel.cotizaciones.edit', $cotizacion) }}" class="btn btn--primario">Editar</a>
+            @endif
+            @if ($cotizacion->estado !== 'aceptada')
+                <form method="POST" action="{{ route('panel.cotizaciones.destroy', $cotizacion) }}" data-confirmar="¿Anular la cotización {{ $cotizacion->numero }}? Un administrador puede restaurarla desde Anuladas.">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="btn btn--peligro">Anular</button>
+                </form>
+            @endif
+        </div>
+    </div>
+
+    @if ($cotizacion->estado === 'vencida')
+        <div class="alerta alerta--aviso" role="status">Venció el {{ $cotizacion->vence_el->format('d/m/Y') }}. Para cotizar de nuevo con los precios de hoy, haga una cotización nueva.</div>
+    @endif
+
+    <div class="tarjeta">
+        <dl class="datos datos--columnas">
+            <dt>Estado</dt><dd>@include('panel.cotizaciones._estado')</dd>
+            <dt>Fecha</dt><dd>{{ $cotizacion->fecha->format('d/m/Y') }}</dd>
+            <dt>Válida hasta</dt><dd>{{ $cotizacion->vence_el->format('d/m/Y') }} ({{ $cotizacion->vigencia_dias }} días)</dd>
+            <dt>Cliente</dt><dd>{{ $cliente }}@if ($cotizacion->cliente) <span class="ayuda">(registrado)</span>@endif</dd>
+        </dl>
+    </div>
+
+    <div class="tabla-contenedor" style="margin-top: 1.25rem">
+        @include('panel.cotizaciones._detalle')
+    </div>
+
+    @if ($cotizacion->notas)
+        <div class="tarjeta" style="margin-top: 1.25rem">
+            <h3>Notas</h3>
+            <p>{!! nl2br(e($cotizacion->notas)) !!}</p>
+        </div>
+    @endif
+
+    <p class="auditoria">
+        Hecha por {{ $cotizacion->creador?->name ?? '—' }} el {{ $cotizacion->created_at?->format('d/m/Y H:i') }}
+        @if ($cotizacion->updated_by)
+            <br>Última edición por {{ $cotizacion->editor?->name }} el {{ $cotizacion->updated_at?->format('d/m/Y H:i') }}
+        @endif
+    </p>
+@endsection

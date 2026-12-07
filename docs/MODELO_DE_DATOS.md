@@ -10,6 +10,7 @@
 | **Responsables** | `created_by`, `updated_by` y `deleted_by` (FK a `users`) los llena `ModelBase` con el usuario autenticado. No están en `$fillable`. |
 | **Historial** | `bitacoras` guarda cada acción con valores antes y después; `movimientos_inventario` (kárdex) guarda cada cambio de existencia. |
 | **Dinero y cantidades** | `decimal(10,2)`. Las cantidades admiten decimales (metros, libras, galones). |
+| **ISV** | Los precios de los productos **incluyen** el ISV (tasa general 15 %, `TIENDA_ISV`). Cotizaciones y ventas guardan el desglose: `importe_gravado = total / (1 + tasa)` e `isv = total − importe_gravado`, con la `tasa_isv` del momento. |
 | **Inventario en tiempo real** | Toda operación que toca existencia corre en `DB::transaction` con `lockForUpdate` sobre los productos (y el cliente si hay crédito), y la clase `Services/Inventario` es la única que cambia `existencia` y `existencia_reservada`, escribiendo el kárdex. |
 
 **Sin borrado lógico:** `bitacoras`, `personal_access_tokens`, `movimientos_inventario` (el kárdex no se edita: un error se corrige con un ajuste) y las tablas de detalle, que dependen de su registro padre.
@@ -69,7 +70,7 @@ Las relaciones de origen van en un solo sentido: la venta guarda de qué pedido 
 La reserva de pedidos no cambia `existencia`, solo `existencia_reservada`, por eso no va al kárdex.
 
 ### Módulo 2 · Cotizaciones
-**`cotizaciones`**: `numero` único ("C-000123"), `fecha`, `cliente_id` nullable, `cliente_nombre` (si no está registrado), `vigencia_dias` (def. 15), `vence_el` (date), `subtotal`, `descuento`, `total`, `estado` enum (`vigente`, `aceptada`, `vencida`, `anulada`), `notas`, `es_demo`. La venta que la acepta se guarda en `ventas.cotizacion_id`.
+**`cotizaciones`**: `numero` único ("C-000123"), `fecha`, `cliente_id` nullable, `cliente_nombre` (si no está registrado), `vigencia_dias` (def. 15), `vence_el` (date), `subtotal`, `descuento`, `tasa_isv`, `importe_gravado`, `isv`, `total`, `estado` enum (`vigente`, `aceptada`, `vencida`, `anulada`), `notas`, `es_demo`. La venta que la acepta se guarda en `ventas.cotizacion_id`.
 **`cotizacion_detalles`**: `cotizacion_id`, `producto_id`, `cantidad`, `precio_unitario`, `subtotal`.
 
 - No toca la existencia. Solo se edita mientras está `vigente`.
@@ -95,7 +96,7 @@ La reserva de pedidos no cambia `existencia`, solo `existencia_reservada`, por e
 - No se envía a la papelera si tiene saldo pendiente (409).
 
 ### Módulo 5 · Ventas (POS)
-**`ventas`**: `numero` único ("V-000123"), `fecha`, `cliente_id` nullable (nulo = consumidor final, solo contado), `forma_pago` enum (`contado`, `credito`), `subtotal`, `descuento`, `total`, `efectivo_recibido` nullable, `cambio` nullable, `pagado`, `estado` enum (`pagada`, `pendiente`), `pedido_id` nullable único, `cotizacion_id` nullable único, `es_demo`. El vendedor es `created_by`.
+**`ventas`**: `numero` único ("V-000123"), `fecha`, `cliente_id` nullable (nulo = consumidor final, solo contado), `forma_pago` enum (`contado`, `credito`), `subtotal`, `descuento`, `tasa_isv`, `importe_gravado`, `isv`, `total`, `efectivo_recibido` nullable, `cambio` nullable, `pagado`, `estado` enum (`pagada`, `pendiente`), `pedido_id` nullable único, `cotizacion_id` nullable único, `es_demo`. El vendedor es `created_by`.
 **`venta_detalles`**: `venta_id`, `producto_id`, `cantidad`, `precio_unitario`, `subtotal`.
 
 1. Cada producto debe tener **disponible** suficiente.

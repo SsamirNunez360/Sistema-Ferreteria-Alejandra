@@ -15,15 +15,20 @@ return [
     'horario' => env('TIENDA_HORARIO'),
     'facebook' => env('TIENDA_FACEBOOK'),
 
+    // Impuesto Sobre Ventas (%). Los precios de los productos ya lo incluyen;
+    // cotizaciones y ventas lo desglosan (importe gravado + ISV = total).
+    'isv' => (float) env('TIENDA_ISV', 15),
+
     // Menú del panel: nombre de ruta => texto y roles que lo ven.
     // Cada módulo se agrega aquí en su commit.
     'modulos' => [
         'panel.inicio' => ['texto' => 'Inicio', 'roles' => ['admin', 'vendedor']],
         'panel.productos.index' => ['texto' => 'Productos e inventario', 'roles' => ['admin', 'vendedor']],
+        'panel.cotizaciones.index' => ['texto' => 'Cotizaciones', 'roles' => ['admin', 'vendedor']],
     ],
 
     // Módulos que aún no están construidos (se muestran como "Próximamente").
-    'pendientes' => ['Cotizaciones', 'Pedidos en línea', 'Clientes y crédito', 'Ventas (POS)'],
+    'pendientes' => ['Pedidos en línea', 'Clientes y crédito', 'Ventas (POS)'],
 
     'roles' => [
         'admin' => 'Administrador',
