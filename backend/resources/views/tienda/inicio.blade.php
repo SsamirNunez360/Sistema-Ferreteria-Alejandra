@@ -21,7 +21,7 @@
                 <div class="banner__acciones">
                     <a class="btn btn--acento" href="{{ route('tienda.catalogo') }}">Ver productos</a>
                     @if (config('tienda.whatsapp'))
-                        <a class="btn btn--borde-claro" href="https://wa.me/{{ config('tienda.whatsapp') }}" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+                        <a class="btn btn--borde-claro banner__whatsapp" href="https://wa.me/{{ config('tienda.whatsapp') }}" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
                     @endif
                 </div>
             </div>
@@ -35,7 +35,7 @@
         </section>
 
         @if ($categorias->where('productos_count', '>', 0)->isNotEmpty())
-            <section class="seccion" aria-labelledby="titulo-categorias">
+            <section class="seccion categorias-portada" aria-labelledby="titulo-categorias">
                 <h2 id="titulo-categorias" class="titulo-seccion">Compre por categoría</h2>
                 <ul class="categorias">
                     @foreach ($categorias->where('productos_count', '>', 0) as $categoria)
@@ -60,7 +60,9 @@
                             aria-selected="{{ $loop->first ? 'true' : 'false' }}" @unless ($loop->first) tabindex="-1" @endunless>{{ $titulo }}</button>
                 @endforeach
             </div>
-            <a class="pestanas-barra__enlace" href="{{ route('tienda.catalogo') }}">Ver todo el catálogo</a>
+            <a class="btn pestanas-barra__catalogo" href="{{ route('tienda.catalogo') }}">
+                Ver todo el catálogo <span aria-hidden="true">→</span>
+            </a>
             </div>
             @foreach ($pestanas as $clave => [$titulo, $lista])
                 @continue($lista->isEmpty())

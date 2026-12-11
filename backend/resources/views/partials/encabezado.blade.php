@@ -10,7 +10,7 @@
             <span class="encabezado__contacto-enlaces">
                 <a href="{{ route('tienda.consultar') }}">Consultar mi pedido</a>
                 @if (config('tienda.telefono'))
-                    <a href="tel:{{ preg_replace('/\D/', '', config('tienda.telefono')) }}">Tel. {{ config('tienda.telefono') }}</a>
+                    <a class="encabezado__telefono" href="tel:{{ preg_replace('/\D/', '', config('tienda.telefono')) }}">Tel. {{ config('tienda.telefono') }}</a>
                 @endif
                 @auth
                     <a href="{{ route('panel.inicio') }}">Panel</a>
@@ -46,13 +46,13 @@
     @if ($enTienda)
         <nav class="franja" aria-label="Categorías">
             <div class="contenedor">
-                <ul class="franja__lista">
-                    <li><a href="{{ route('inicio') }}" @if (request()->routeIs('inicio')) aria-current="page" @endif>Inicio</a></li>
-                    <li><a href="{{ route('tienda.catalogo') }}" @if (request()->routeIs('tienda.catalogo') && ! request('categoria')) aria-current="page" @endif>Todos los productos</a></li>
-                    @foreach ($categoriasMenu as $c)
-                        <li><a href="{{ route('tienda.catalogo', ['categoria' => $c->slug]) }}" @if (request('categoria') === $c->slug) aria-current="page" @endif>{{ $c->nombre }}</a></li>
-                    @endforeach
-                </ul>
+                <div class="franja__escritorio">
+                    @include('partials.categorias-menu')
+                </div>
+                <details class="franja__movil" data-menu-categorias>
+                    <summary>Categorías</summary>
+                    @include('partials.categorias-menu', ['movil' => true])
+                </details>
             </div>
         </nav>
     @endif
