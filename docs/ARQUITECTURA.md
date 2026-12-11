@@ -4,12 +4,12 @@
 
 | Capa | Tecnología |
 |---|---|
-| Aplicación | Laravel 13 (PHP 8.3+) con vistas **Blade** renderizadas en el servidor |
+| Aplicación | Laravel 13 (PHP 8.4.1+ según las dependencias bloqueadas) con vistas **Blade** renderizadas en el servidor |
 | Base de datos | MySQL / MariaDB (XAMPP en desarrollo) |
 | API | REST con **Laravel Sanctum** (tokens Bearer, 2 h) |
 | Tiempo real | La ficha del producto y el POS consultan `GET /api/productos/{id}/disponible` y el catálogo `GET /api/tienda/disponibilidad?ids=…` con `fetch` cada 15 s (sondeo corto, pausado si la pestaña no está a la vista) para refrescar la existencia sin recargar |
 | Estilos | CSS propio en `public/css`, sin herramientas de compilación |
-| Pruebas de la API | Colección de Postman en `postman/` |
+| Pruebas de la API | [Colección de Postman](../postman/ferreteria-alejandra.postman_collection.json) |
 
 ## Organización
 
