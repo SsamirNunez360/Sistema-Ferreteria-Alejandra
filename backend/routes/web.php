@@ -8,6 +8,7 @@ use App\Http\Controllers\Web\Panel\InventarioController;
 use App\Http\Controllers\Web\Panel\PanelController;
 use App\Http\Controllers\Web\Panel\PedidoController;
 use App\Http\Controllers\Web\Panel\ProductoController;
+use App\Http\Controllers\Web\Panel\VentaController;
 use App\Http\Controllers\Web\Tienda\CarritoController;
 use App\Http\Controllers\Web\Tienda\PedidoController as TiendaPedidoController;
 use App\Http\Controllers\Web\Tienda\TiendaController;
@@ -80,6 +81,11 @@ Route::middleware('auth')->prefix('panel')->name('panel.')->group(function () {
         // Módulo 3 · Pedidos en línea: confirmar, marcar listos, cancelar y enviar a la papelera.
         Route::patch('pedidos/{pedido}/estado', [PedidoController::class, 'estado'])->whereNumber('pedido')->name('pedidos.estado');
         Route::resource('pedidos', PedidoController::class)->only(['index', 'show', 'destroy'])->where(['pedido' => '[0-9]+']);
+
+        Route::get('ventas/{venta}/imprimir', [VentaController::class, 'imprimir'])
+            ->whereNumber('venta')->name('ventas.imprimir');
+        Route::resource('ventas', VentaController::class)->only(['index', 'create', 'store', 'show'])
+            ->parameters(['ventas' => 'venta'])->where(['venta' => '[0-9]+']);
 
         // Módulo 4 · Clientes y crédito: registrar, editar, ver estado de cuenta y recibir abonos.
         Route::post('clientes/{cliente}/abonos', [ClienteController::class, 'abonar'])->whereNumber('cliente')->name('clientes.abonar');

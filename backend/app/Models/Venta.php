@@ -62,7 +62,7 @@ class Venta extends ModelBase
 
     public function nombreCliente(): string
     {
-        return $this->cliente?->nombre ?? 'Consumidor final';
+        return $this->cliente?->nombre ?? $this->pedido?->cliente_nombre ?? $this->cotizacion?->cliente_nombre ?? 'Consumidor final';
     }
 
     public function etiquetaBitacora(): string

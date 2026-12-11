@@ -22,6 +22,7 @@
             <a href="{{ route('panel.cotizaciones.imprimir', $cotizacion) }}" class="btn btn--borde" target="_blank" rel="noopener">Imprimir</a>
             <a href="https://wa.me/{{ $telefono ? '504'.$telefono : '' }}?text={{ rawurlencode($mensaje) }}" class="btn btn--whatsapp" target="_blank" rel="noopener">Enviar por WhatsApp</a>
             @if ($cotizacion->editable())
+                <a href="{{ route('panel.ventas.create', ['cotizacion_id' => $cotizacion->id]) }}" class="btn btn--primario">Cobrar cotización</a>
                 <a href="{{ route('panel.cotizaciones.edit', $cotizacion) }}" class="btn btn--primario">Editar</a>
             @endif
             @if ($cotizacion->estado !== 'aceptada')

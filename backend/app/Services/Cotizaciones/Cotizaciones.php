@@ -22,11 +22,13 @@ class Cotizaciones
      */
     public function guardar(Cotizacion $cotizacion, array $datos): Cotizacion
     {
-        if ($cotizacion->exists && ! $cotizacion->editable()) {
-            throw ValidationException::withMessages(['estado' => 'Solo se puede editar una cotización vigente.']);
-        }
-
         return DB::transaction(function () use ($cotizacion, $datos) {
+            if ($cotizacion->exists) {
+                $cotizacion = Cotizacion::lockForUpdate()->findOrFail($cotizacion->id);
+                if (! $cotizacion->editable() || $cotizacion->vence_el->lt(today())) {
+                    throw ValidationException::withMessages(['estado' => 'Solo se puede editar una cotización vigente.']);
+                }
+            }
             $lineas = $this->lineas($datos['productos']);
             $subtotal = round(array_sum(array_column($lineas, 'subtotal')), 2);
             $descuento = round((float) ($datos['descuento'] ?? 0), 2);

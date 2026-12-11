@@ -39,12 +39,15 @@
                     @switch($pedido->estado)
                         @case('recibido') Llame o escriba al cliente para confirmar que pasará a recoger. @break
                         @case('confirmado') Prepare los productos y márquelo como listo. @break
-                        @case('listo') El cliente paga al recogerlo: la entrega se registra como venta en el módulo Ventas (próximamente). @break
+                        @case('listo') Registre el cobro para entregar el pedido y descontar la existencia. @break
                     @endswitch
                     La existencia sigue apartada mientras el pedido esté abierto.
                 </p>
             </div>
             <div class="cabecera__acciones">
+                @if ($pedido->estado === 'listo')
+                    <a href="{{ route('panel.ventas.create', ['pedido_id' => $pedido->id]) }}" class="btn btn--primario">Cobrar y entregar</a>
+                @endif
                 @foreach ($pedido->siguientes() as $siguiente)
                     @php([$texto, $clase, $confirmar] = $acciones[$siguiente])
                     <form method="POST" action="{{ route('panel.pedidos.estado', $pedido) }}" @if ($confirmar) data-confirmar="{{ $confirmar }}" @endif>

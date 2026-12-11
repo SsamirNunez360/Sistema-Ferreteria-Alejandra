@@ -20,4 +20,5 @@ require __DIR__.'/api/inventario.php';
 require __DIR__.'/api/cotizaciones.php';
 require __DIR__.'/api/pedidos.php';
 require __DIR__.'/api/clientes.php';
+require __DIR__.'/api/ventas.php';
 require __DIR__.'/api/tienda.php';
