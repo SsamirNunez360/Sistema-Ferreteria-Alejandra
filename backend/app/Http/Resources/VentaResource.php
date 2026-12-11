@@ -17,6 +17,8 @@ class VentaResource extends JsonResource
                 'efectivo_recibido', 'cambio', 'pagado', 'created_by',
             ]),
             'cliente_nombre' => $this->nombreCliente(),
+            'anulada_en' => $this->when($this->resource->trashed(), $this->deleted_at),
+            'anulada_por' => $this->whenLoaded('eliminador', fn () => $this->eliminador?->name),
             'pendiente' => $this->pendiente(),
             'productos' => $this->whenLoaded('detalles', fn () => $this->detalles->map(fn (VentaDetalle $linea) => [
                 ...$linea->only(['producto_id', 'cantidad', 'precio_unitario', 'subtotal']),

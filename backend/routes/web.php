@@ -93,8 +93,12 @@ Route::middleware('auth')->prefix('panel')->name('panel.')->group(function () {
         Route::resource('clientes', ClienteController::class)->except(['destroy'])->where(['cliente' => '[0-9]+']);
     });
 
-    // Papelera de cotizaciones (anuladas): solo administración.
+    // Anulación y papelera: administración.
     Route::middleware('rol:admin')->group(function () {
+        Route::get('ventas/papelera', [VentaController::class, 'papelera'])->name('ventas.papelera');
+        Route::delete('ventas/{venta}', [VentaController::class, 'destroy'])->whereNumber('venta')->name('ventas.destroy');
+        Route::post('ventas/{id}/restaurar', [VentaController::class, 'restaurar'])->whereNumber('id')->name('ventas.restaurar');
+
         Route::get('cotizaciones/papelera', [CotizacionController::class, 'papelera'])->name('cotizaciones.papelera');
         Route::post('cotizaciones/{id}/restaurar', [CotizacionController::class, 'restaurar'])
             ->whereNumber('id')->name('cotizaciones.restaurar');

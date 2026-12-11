@@ -9,6 +9,7 @@ use App\Models\Producto;
 use App\Models\Role;
 use App\Models\User;
 use App\Models\Venta;
+use App\Services\Clientes\Abonos;
 use App\Services\Cotizaciones\Cotizaciones;
 use App\Services\Pedidos\Pedidos;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -117,6 +118,71 @@ class VentasTest extends TestCase
         $this->getJson('/api/ventas?buscar=crédito&forma_pago=credito')->assertOk()->assertJsonCount(1, 'data');
         $this->assertSame('215.00', $cliente->fresh()->saldo);
         $this->assertSame('aceptada', $cotizacion->fresh()->estado);
+    }
+
+    public function test_solo_administracion_anula_y_restaura_con_existencia_disponible(): void
+    {
+        $this->actingAs($this->vendedor)->post(route('panel.ventas.store'), $this->datosVenta())->assertRedirect();
+        $venta = Venta::sole();
+        $this->deleteJson("/api/ventas/{$venta->id}")->assertForbidden();
+
+        $admin = $this->administrador();
+        $this->actingAs($admin, 'web')->delete(route('panel.ventas.destroy', $venta))
+            ->assertRedirect(route('panel.ventas.papelera'));
+        $this->get(route('panel.ventas.papelera', ['buscar' => $venta->numero]))->assertOk()->assertSee($venta->numero);
+        $this->get(route('panel.ventas.show', $venta))->assertNotFound();
+        $this->assertDatabaseHas('ventas', ['id' => $venta->id, 'deleted_by' => $admin->id]);
+        $this->assertDatabaseHas('movimientos_inventario', ['tipo' => 'anulacion_venta', 'cantidad' => 2, 'origen_id' => $venta->id]);
+        $this->assertSame('3.00', $this->producto->fresh()->existencia);
+
+        $pedidos = app(Pedidos::class);
+        $pedido = $pedidos->crear(['cliente_nombre' => 'Ana', 'cliente_telefono' => '99999999'], [$this->producto->id => 2]);
+        $ruta = route('panel.ventas.restaurar', $venta->id);
+        $this->from(route('panel.ventas.papelera'))->post($ruta)->assertSessionHasErrors('productos');
+        $this->assertSoftDeleted('ventas', ['id' => $venta->id]);
+        $this->assertDatabaseCount('movimientos_inventario', 2);
+
+        $pedidos->cambiarEstado($pedido, 'cancelado');
+        $this->post($ruta)->assertRedirect(route('panel.ventas.show', $venta));
+        $this->post($ruta)->assertNotFound();
+        $this->assertSame('1.00', $this->producto->fresh()->existencia);
+        $this->assertDatabaseHas('ventas', ['id' => $venta->id, 'deleted_at' => null, 'deleted_by' => null, 'updated_by' => $admin->id]);
+    }
+
+    public function test_anulacion_al_credito_conserva_abonos_y_restaurar_valida_el_saldo(): void
+    {
+        $cliente = new Cliente;
+        $cliente->forceFill(['nombre' => 'Cliente de crédito', 'limite_credito' => 300, 'activo' => true])->save();
+        $this->actingAs($this->administrador(), 'web');
+        $datos = $this->datosVenta();
+        $datos['forma_pago'] = 'credito';
+        $datos['cliente_id'] = $cliente->id;
+
+        $id = $this->postJson('/api/ventas', $datos)->assertCreated()->json('data.id');
+        app(Abonos::class)->abonarCuenta($cliente, 50);
+        $this->deleteJson("/api/ventas/{$id}")->assertNoContent();
+        $this->getJson('/api/ventas/papelera?forma_pago=credito')->assertOk()
+            ->assertJsonPath('data.0.id', $id)->assertJsonPath('data.0.pagado', '50.00')
+            ->assertJsonStructure(['data' => [['anulada_en', 'anulada_por']]]);
+        $this->assertSame('0.00', $cliente->fresh()->saldo);
+        $this->assertDatabaseCount('abonos', 1);
+
+        $cliente->refresh()->limite_credito = 100;
+        $cliente->save();
+        $this->postJson("/api/ventas/{$id}/restaurar")->assertUnprocessable()->assertJsonValidationErrors('cliente');
+        $this->assertSame('3.00', $this->producto->fresh()->existencia);
+
+        $cliente->limite_credito = 200;
+        $cliente->save();
+        $this->postJson("/api/ventas/{$id}/restaurar")->assertOk()->assertJsonPath('data.pagado', '50.00');
+        $this->assertSame('180.00', $cliente->fresh()->saldo);
+    }
+
+    private function administrador(): User
+    {
+        $rol = Role::create(['nombre' => Role::ADMIN, 'descripcion' => 'Administrador de pruebas']);
+
+        return User::factory()->create(['role_id' => $rol->id, 'username' => 'admin-pruebas']);
     }
 
     private function autorizarApi(): void

@@ -6,11 +6,22 @@
     @if (session('estado'))
         <p class="alerta alerta--exito" role="status">{{ session('estado') }}</p>
     @endif
+    @if ($errors->any())
+        <p class="alerta alerta--error" role="alert">{{ $errors->first() }}</p>
+    @endif
     <div class="cabecera">
         <h2>Venta {{ $venta->numero }}</h2>
         <div class="cabecera__acciones">
             <a href="{{ route('panel.ventas.index') }}" class="btn btn--borde">Ver ventas</a>
             <a href="{{ route('panel.ventas.imprimir', $venta) }}" class="btn btn--primario">Imprimir comprobante</a>
+            @if (auth()->user()->tieneRol('admin'))
+                <form method="POST" action="{{ route('panel.ventas.destroy', $venta) }}"
+                      data-confirmar="¿Anular {{ $venta->numero }}? Las unidades volverán al inventario y se retirará el saldo pendiente, si corresponde.">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="btn btn--peligro">Anular venta</button>
+                </form>
+            @endif
         </div>
     </div>
 

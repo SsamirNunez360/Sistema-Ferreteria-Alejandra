@@ -9,6 +9,7 @@ use App\Models\Cotizacion;
 use App\Models\Pedido;
 use App\Models\Producto;
 use App\Models\Venta;
+use App\Services\Ventas\Anulaciones;
 use App\Services\Ventas\HistorialVentas;
 use App\Services\Ventas\Ventas;
 use Illuminate\Http\RedirectResponse;
@@ -22,6 +23,28 @@ class VentaController extends Controller
         $ventas = $historial->consultar($request, $this->porPagina($request));
 
         return view($request->ajax() ? 'panel.ventas._tabla' : 'panel.ventas.index', compact('ventas'));
+    }
+
+    public function papelera(Request $request, HistorialVentas $historial): View
+    {
+        $ventas = $historial->consultar($request, $this->porPagina($request), anuladas: true);
+        $anuladas = true;
+
+        return view($request->ajax() ? 'panel.ventas._tabla' : 'panel.ventas.index', compact('ventas', 'anuladas'));
+    }
+
+    public function destroy(Venta $venta, Anulaciones $anulaciones): RedirectResponse
+    {
+        $anulaciones->anular($venta);
+
+        return to_route('panel.ventas.papelera')->with('estado', "Se anuló la venta {$venta->numero}.");
+    }
+
+    public function restaurar(int $id, Anulaciones $anulaciones): RedirectResponse
+    {
+        $venta = $anulaciones->restaurar(Venta::onlyTrashed()->findOrFail($id));
+
+        return to_route('panel.ventas.show', $venta)->with('estado', "Se restauró la venta {$venta->numero}.");
     }
 
     public function create(Request $request): View

@@ -286,6 +286,53 @@
               }
             }
           }
+        },
+        {
+          "name": "Anulación y restauración (administrador)",
+          "item": [
+            {
+              "name": "Consultar ventas anuladas",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/ventas/papelera?page=1&per_page=10",
+                "description": "Acepta buscar por número o cliente, forma_pago, estado y desde/hasta por fecha de anulación."
+              }
+            },
+            {
+              "name": "Anular venta",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/ventas/{{venta_id}}",
+                "description": "Devuelve 204 y revierte la existencia y el saldo pendiente asociado a la venta."
+              }
+            },
+            {
+              "name": "Restaurar venta",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{base_url}}/api/ventas/{{venta_id}}/restaurar",
+                "description": "Devuelve 200 si hay existencia y crédito disponible cuando corresponda. Si faltan, devuelve 422."
+              }
+            }
+          ]
         }
       ]
     }

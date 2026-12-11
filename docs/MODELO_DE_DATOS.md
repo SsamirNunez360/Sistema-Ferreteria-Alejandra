@@ -109,7 +109,7 @@ La reserva de pedidos no cambia `existencia`, solo `existencia_reservada`, por e
 2. Contado: `efectivo_recibido ≥ total`, `cambio = efectivo − total`.
 3. Crédito: requiere cliente activo y `saldo + total ≤ limite_credito`.
 4. Al guardar: baja la existencia (kárdex `venta`) y, si es crédito, sube el saldo.
-5. **Eliminar = anular:** devuelve la existencia (`anulacion_venta`) y descuenta del saldo lo pendiente. Restaurar vuelve a aplicarla si hay disponible.
+5. **Anular (administrador):** devuelve la existencia (`anulacion_venta`) y retira del saldo lo pendiente. Los abonos, el pedido o la cotización quedan asociados a la misma venta. Al restaurarla, se vuelve a descontar la existencia disponible y se repone el saldo pendiente si el límite de crédito lo permite.
 6. **Comprobante** imprimible (no fiscal) y **corte de caja**: totales del día por vendedor y forma de pago y abonos recibidos.
 
 **`cortes_caja`** (cierre del vendedor al final del turno): `fecha`, `efectivo_esperado` (ventas al contado + abonos en efectivo del turno), `efectivo_contado` (lo que cuenta el vendedor), `diferencia` (contado − esperado), `resultado` enum (`cuadrado`, `faltante`, `sobrante`), `nota`, `created_by` (vendedor), timestamps, softDeletes.
