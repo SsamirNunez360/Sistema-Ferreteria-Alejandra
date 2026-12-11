@@ -5,6 +5,7 @@ namespace App\Services\Ventas;
 use App\Models\Cliente;
 use App\Models\Producto;
 use App\Models\Venta;
+use App\Services\Caja\BloqueoCaja;
 use App\Services\Inventario\Inventario;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -27,6 +28,7 @@ class Anulaciones
     private function cambiar(Venta $venta, bool $restaurar): Venta
     {
         return DB::transaction(function () use ($venta, $restaurar) {
+            BloqueoCaja::tomar($venta->created_by);
             // Abonos también bloquea primero al cliente y luego la venta.
             $cliente = $venta->forma_pago === 'credito'
                 ? Cliente::withTrashed()->lockForUpdate()->find($venta->cliente_id)

@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "Ferretería Alejandra · Ventas",
+    "name": "Ferretería Alejandra · Ventas y caja",
     "description": "Inicie sesión como administrador o vendedor. Use identificadores de su base de pruebas. Las ventas modifican inventario y, si corresponde, crédito y pedidos. Sin sesión la API devuelve 401, sin permiso devuelve 403. Un cobro inválido devuelve 422 sin modificar existencias.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
@@ -49,6 +49,10 @@
     },
     {
       "key": "cotizacion_id",
+      "value": ""
+    },
+    {
+      "key": "corte_id",
       "value": ""
     }
   ],
@@ -333,6 +337,80 @@
               }
             }
           ]
+        }
+      ]
+    },
+    {
+      "name": "Corte de caja",
+      "item": [
+        {
+          "name": "Consultar el resumen de mi caja",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/cortes-caja/resumen",
+            "description": "Devuelve los totales de ventas al contado, ventas al crédito y abonos recibidos. Si el corte del día ya se registró, el resumen muestra los movimientos para el próximo corte."
+          }
+        },
+        {
+          "name": "Registrar mi corte",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/cortes-caja",
+            "description": "Consulte primero el efectivo esperado. Envíe el efectivo contado y una nota si hay diferencia. Devuelve 201. Si el día está cerrado o falta la nota, responde 422.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"efectivo_contado\":500,\"nota\":\"Ejemplo para el entorno de pruebas; ajuste el conteo y explique cualquier diferencia.\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Listar cortes de caja",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/cortes-caja?resultado=cuadrado&page=1&per_page=10",
+            "description": "Los vendedores ven sus cortes. Administración puede consultar todos. También admite buscar y desde/hasta."
+          }
+        },
+        {
+          "name": "Ver detalle del corte",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/cortes-caja/{{corte_id}}",
+            "description": "El vendedor solo puede ver cortes propios. Los administradores pueden abrir el detalle de cualquier corte."
+          }
         }
       ]
     }

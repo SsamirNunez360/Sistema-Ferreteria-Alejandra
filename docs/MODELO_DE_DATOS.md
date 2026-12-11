@@ -114,9 +114,10 @@ La reserva de pedidos no cambia `existencia`, solo `existencia_reservada`, por e
 
 **`cortes_caja`** (cierre del vendedor al final del turno): `fecha`, `efectivo_esperado` (ventas al contado + abonos en efectivo del turno), `efectivo_contado` (lo que cuenta el vendedor), `diferencia` (contado − esperado), `resultado` enum (`cuadrado`, `faltante`, `sobrante`), `nota`, `created_by` (vendedor), timestamps, softDeletes.
 
-- El esperado lo calcula el sistema; el vendedor solo escribe lo contado.
-- Un corte por vendedor y día; las ventas posteriores al corte pasan al día siguiente.
-- La nota es obligatoria si hay faltante o sobrante.
+- El esperado suma las ventas al contado vigentes y los abonos recibidos por el vendedor. Las ventas al crédito se muestran en el resumen, fuera del cálculo de efectivo.
+- Cada vendedor registra un corte propio por día. El primer corte cuenta desde el inicio de ese día. Los movimientos posteriores a cada cierre se acumulan para el próximo corte, aunque se hayan registrado en la misma fecha.
+- La nota es obligatoria si hay faltante o sobrante. El corte conserva los importes del momento del cierre.
+- El vendedor consulta sus cortes. Administración puede consultar el historial de todos los vendedores.
 
 ## 4. Configuración del negocio (vendible)
 

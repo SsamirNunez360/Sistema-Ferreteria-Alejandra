@@ -7,8 +7,10 @@ use App\Models\Cotizacion;
 use App\Models\Pedido;
 use App\Models\Producto;
 use App\Models\Venta;
+use App\Services\Caja\BloqueoCaja;
 use App\Services\Inventario\Inventario;
 use App\Support\Isv;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -19,6 +21,7 @@ class Ventas
     public function cobrar(array $datos): Venta
     {
         return DB::transaction(function () use ($datos) {
+            BloqueoCaja::tomar(Auth::id());
             $pedido = isset($datos['pedido_id']) ? Pedido::lockForUpdate()->find($datos['pedido_id']) : null;
             $cotizacion = isset($datos['cotizacion_id']) ? Cotizacion::lockForUpdate()->find($datos['cotizacion_id']) : null;
             if (isset($datos['pedido_id']) && $pedido?->estado !== 'listo') {

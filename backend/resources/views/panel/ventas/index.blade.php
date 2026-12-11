@@ -15,6 +15,7 @@
             @if ($anuladas)
                 <a href="{{ route('panel.ventas.index') }}" class="btn btn--borde">Volver a ventas</a>
             @else
+                <a href="{{ route('panel.cortes-caja.index') }}" class="btn btn--borde">Corte de caja</a>
                 @if (auth()->user()->tieneRol('admin'))
                     <a href="{{ route('panel.ventas.papelera') }}" class="btn btn--borde">Ventas anuladas</a>
                 @endif
@@ -28,7 +29,7 @@
     @if ($errors->any())
         <p class="alerta alerta--error" role="alert">{{ $errors->first() }}</p>
     @endif
-    <form action="{{ route($rutaVentas) }}" method="GET" class="filtros" data-filtros-ventas>
+    <form action="{{ route($rutaVentas) }}" method="GET" class="filtros" data-filtros-historial>
         <div class="campo">
             <label for="buscar">Buscar</label>
             <input id="buscar" name="buscar" type="search" value="{{ request('buscar') }}" maxlength="80" placeholder="Número o cliente">
@@ -62,10 +63,10 @@
         <button class="btn btn--primario">Filtrar</button>
         <a href="{{ route($rutaVentas) }}" class="btn btn--borde">Limpiar</a>
     </form>
-    <p id="estado-historial-ventas" class="ayuda" role="status"></p>
-    <div id="historial-ventas">@include('panel.ventas._tabla')</div>
+    <p id="estado-historial" class="ayuda" role="status"></p>
+    <div id="resultados-historial">@include('panel.ventas._tabla')</div>
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('js/historial-ventas.js') }}" defer></script>
+    <script src="{{ asset('js/historial-panel.js') }}" defer></script>
 @endpush

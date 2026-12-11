@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Web\Auth\SesionController;
 use App\Http\Controllers\Web\Panel\CategoriaController;
+use App\Http\Controllers\Web\Panel\CorteCajaController;
 use App\Http\Controllers\Web\Panel\ClienteController;
 use App\Http\Controllers\Web\Panel\CotizacionController;
 use App\Http\Controllers\Web\Panel\InventarioController;
@@ -86,6 +87,10 @@ Route::middleware('auth')->prefix('panel')->name('panel.')->group(function () {
             ->whereNumber('venta')->name('ventas.imprimir');
         Route::resource('ventas', VentaController::class)->only(['index', 'create', 'store', 'show'])
             ->parameters(['ventas' => 'venta'])->where(['venta' => '[0-9]+']);
+
+        Route::get('cortes-caja', [CorteCajaController::class, 'index'])->name('cortes-caja.index');
+        Route::post('cortes-caja', [CorteCajaController::class, 'store'])->name('cortes-caja.store');
+        Route::get('cortes-caja/{id}', [CorteCajaController::class, 'show'])->whereNumber('id')->name('cortes-caja.show');
 
         // Módulo 4 · Clientes y crédito: registrar, editar, ver estado de cuenta y recibir abonos.
         Route::post('clientes/{cliente}/abonos', [ClienteController::class, 'abonar'])->whereNumber('cliente')->name('clientes.abonar');

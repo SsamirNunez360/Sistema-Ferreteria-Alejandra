@@ -1,10 +1,10 @@
-const filtrosVentas = document.querySelector('[data-filtros-ventas]');
+const filtrosHistorial = document.querySelector('[data-filtros-historial]');
 
-if (filtrosVentas) iniciarHistorial(filtrosVentas);
+if (filtrosHistorial) iniciarHistorial(filtrosHistorial);
 
 function iniciarHistorial(form) {
-    const region = document.getElementById('historial-ventas');
-    const estado = document.getElementById('estado-historial-ventas');
+    const region = document.getElementById('resultados-historial');
+    const estado = document.getElementById('estado-historial');
     let controlador;
     let espera;
     let version = 0;
@@ -28,7 +28,7 @@ function iniciarHistorial(form) {
         const actual = version;
         controlador = new AbortController();
         region.setAttribute('aria-busy', 'true');
-        estado.textContent = 'Buscando ventas…';
+        estado.textContent = 'Buscando registros…';
 
         try {
             const respuesta = await fetch(url, {

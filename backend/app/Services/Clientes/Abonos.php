@@ -5,6 +5,7 @@ namespace App\Services\Clientes;
 use App\Models\Abono;
 use App\Models\Cliente;
 use App\Models\Venta;
+use App\Services\Caja\BloqueoCaja;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -25,6 +26,7 @@ class Abonos
     public function abonarCuenta(Cliente $cliente, float $monto, ?string $nota = null): Collection
     {
         return DB::transaction(function () use ($cliente, $monto, $nota) {
+            BloqueoCaja::tomar(Auth::id());
             $cliente = Cliente::lockForUpdate()->findOrFail($cliente->id);
             $monto = round($monto, 2);
             $this->validarMonto($monto, (float) $cliente->saldo, 'El cliente no tiene saldo pendiente.');
@@ -46,13 +48,14 @@ class Abonos
             $this->bajarSaldo($cliente, $monto - $restante);
 
             return $abonos;
-        });
+        }, 3);
     }
 
     /** Abono a una venta en particular (desde la ficha de la venta). */
     public function abonarVenta(Venta $venta, float $monto, ?string $nota = null): Abono
     {
         return DB::transaction(function () use ($venta, $monto, $nota) {
+            BloqueoCaja::tomar(Auth::id());
             $cliente = Cliente::lockForUpdate()->findOrFail($venta->cliente_id);
             $venta = Venta::lockForUpdate()->findOrFail($venta->id);
 
@@ -66,7 +69,7 @@ class Abonos
             $this->bajarSaldo($cliente, $monto);
 
             return $abono;
-        });
+        }, 3);
     }
 
     private function aplicar(Venta $venta, float $monto, ?string $nota): Abono
