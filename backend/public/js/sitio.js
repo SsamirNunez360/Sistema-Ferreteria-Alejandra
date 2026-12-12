@@ -33,17 +33,41 @@ if (menuCategorias) {
   });
 }
 
-const botonContrasena = document.querySelector('[data-alternar-contrasena]');
-const campoContrasena = botonContrasena && document.getElementById(botonContrasena.getAttribute('aria-controls'));
+for (const boton of document.querySelectorAll('[data-alternar-contrasena]')) {
+  const campo = document.getElementById(boton.getAttribute('aria-controls'));
+  if (!campo) continue;
 
-if (campoContrasena) {
-  botonContrasena.hidden = false;
-  botonContrasena.addEventListener('click', () => {
-    const mostrar = campoContrasena.type === 'password';
-    const accion = mostrar ? 'Ocultar contraseña' : 'Mostrar contraseña';
+  boton.hidden = false;
+  boton.addEventListener('click', () => {
+    const mostrar = campo.type === 'password';
+    const accion = mostrar ? 'Ocultar' : 'Mostrar';
+    const etiqueta = `${accion} ${boton.dataset.alternarContrasena}`;
 
-    campoContrasena.type = mostrar ? 'text' : 'password';
-    botonContrasena.setAttribute('aria-label', accion);
-    botonContrasena.title = accion;
+    campo.type = mostrar ? 'text' : 'password';
+    boton.setAttribute('aria-label', etiqueta);
+    boton.title = etiqueta;
   });
+}
+
+const confirmacion = document.querySelector('[data-confirmar-contrasena]');
+
+if (confirmacion) {
+  const contrasena = document.getElementById(confirmacion.dataset.confirmarContrasena);
+  const estado = document.getElementById(confirmacion.getAttribute('aria-describedby'));
+
+  const comprobarCoincidencia = () => {
+    const confirmando = confirmacion.value !== '';
+    const coinciden = contrasena.value === confirmacion.value;
+    const mensajeError = confirmando && !coinciden ? 'Las contraseñas no coinciden.' : '';
+    const mensaje = confirmando && coinciden ? 'Las contraseñas coinciden.' : mensajeError;
+
+    confirmacion.setCustomValidity(mensajeError);
+    confirmacion.setAttribute('aria-invalid', mensajeError ? 'true' : 'false');
+    estado.dataset.coincide = confirmando ? String(coinciden) : '';
+    if (estado.textContent !== mensaje) estado.textContent = mensaje;
+  };
+
+  contrasena.addEventListener('input', comprobarCoincidencia);
+  confirmacion.addEventListener('input', comprobarCoincidencia);
+  comprobarCoincidencia();
 }

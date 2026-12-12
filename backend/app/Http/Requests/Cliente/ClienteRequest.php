@@ -29,14 +29,12 @@ class ClienteRequest extends FormRequest
         return $valor instanceof Cliente ? $valor->id : ($valor ? (int) $valor : null);
     }
 
-    /** Identidad y teléfono se guardan solo con dígitos: 0801-1990-12345 → 0801199012345. */
+    /** Normaliza el teléfono antes de validarlo. */
     protected function prepareForValidation(): void
     {
-        foreach (['identidad', 'telefono'] as $campo) {
-            if ($this->has($campo)) {
-                $digitos = preg_replace('/\D/', '', (string) $this->input($campo));
-                $this->merge([$campo => $digitos === '' ? null : $digitos]);
-            }
+        if ($this->has('telefono')) {
+            $digitos = preg_replace('/\D/', '', (string) $this->input('telefono'));
+            $this->merge(['telefono' => $digitos === '' ? null : $digitos]);
         }
     }
 
@@ -47,7 +45,7 @@ class ClienteRequest extends FormRequest
         return [
             'nombre' => [$parcial, 'string', 'min:3', 'max:120'],
             // DNI de 13 dígitos o RTN de 14.
-            'identidad' => ['nullable', 'regex:/^(\d{13}|\d{14})$/', Rule::unique('clientes', 'identidad')->ignore($this->idActual())],
+            'identidad' => ['bail', 'nullable', 'regex:/\A[0-9]{13,14}\z/', Rule::unique('clientes', 'identidad')->ignore($this->idActual())],
             'telefono' => ['nullable', 'regex:/^[23789]\d{7}$/'],
             'direccion' => ['nullable', 'string', 'max:200'],
             'limite_credito' => ['nullable', 'numeric', 'min:0', 'max:9999999'],
@@ -77,7 +75,7 @@ class ClienteRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'identidad.regex' => 'Escriba el DNI (13 dígitos) o el RTN (14 dígitos).',
+            'identidad.regex' => 'Escriba el DNI de 13 dígitos o el RTN de 14, sin guiones.',
             'identidad.unique' => 'Ya hay un cliente con ese DNI o RTN.',
             'telefono.regex' => 'Escriba un teléfono de Honduras de 8 dígitos, por ejemplo 9876-5432.',
         ];

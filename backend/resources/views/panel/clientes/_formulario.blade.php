@@ -11,9 +11,9 @@
     </div>
     <div class="campo">
         <label for="identidad">DNI o RTN</label>
-        <input id="identidad" name="identidad" value="{{ old('identidad', $cliente->identidadLegible()) }}" maxlength="17" inputmode="numeric" placeholder="0801-1990-12345" @error('identidad') aria-invalid="true" @enderror>
-        <span class="ayuda">DNI de 13 dígitos o RTN de 14. Con o sin guiones.</span>
-        @error('identidad') <span class="campo__error">{{ $message }}</span> @enderror
+        <input id="identidad" name="identidad" value="{{ old('identidad', $cliente->identidad) }}" inputmode="numeric" pattern="[0-9]{13,14}" placeholder="0801199012345" aria-describedby="identidad-ayuda{{ $errors->has('identidad') ? ' identidad-error' : '' }}" @error('identidad') aria-invalid="true" @enderror>
+        <span id="identidad-ayuda" class="ayuda">Escriba el DNI de 13 dígitos o el RTN de 14, sin guiones.</span>
+        @error('identidad') <span id="identidad-error" class="campo__error">{{ $message }}</span> @enderror
     </div>
 </div>
 

@@ -92,6 +92,8 @@ Route::middleware('auth')->prefix('panel')->name('panel.')->group(function () {
 
         Route::get('ventas/{venta}/imprimir', [VentaController::class, 'imprimir'])
             ->whereNumber('venta')->name('ventas.imprimir');
+        Route::get('ventas/{venta}/pdf', [VentaController::class, 'pdf'])
+            ->whereNumber('venta')->name('ventas.pdf');
         Route::resource('ventas', VentaController::class)->only(['index', 'create', 'store', 'show'])
             ->parameters(['ventas' => 'venta'])->where(['venta' => '[0-9]+']);
 

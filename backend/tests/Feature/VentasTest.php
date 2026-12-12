@@ -53,8 +53,16 @@ class VentasTest extends TestCase
         $this->assertSame($this->vendedor->id, $venta->created_by);
         $this->assertDatabaseHas('movimientos_inventario', ['tipo' => 'venta', 'cantidad' => -2, 'origen_id' => $venta->id]);
         $this->get(route('panel.ventas.index'))->assertOk()->assertSee($venta->numero);
-        $this->get(route('panel.ventas.show', $venta))->assertOk()->assertSee('Martillo');
+        $rutaPdf = route('panel.ventas.pdf', $venta);
+        $this->get(route('panel.ventas.show', $venta))->assertOk()
+            ->assertSee('Martillo')->assertSee($rutaPdf);
         $this->get(route('panel.ventas.imprimir', $venta))->assertOk()->assertSee('Comprobante de venta');
+        $respuestaPdf = $this->get($rutaPdf)->assertOk()->assertHeader('Content-Type', 'application/pdf')
+            ->assertDownload("Comprobante-{$venta->numero}.pdf");
+        $this->assertStringStartsWith('%PDF-', $respuestaPdf->getContent());
+
+        $this->post(route('logout'))->assertRedirect();
+        $this->get($rutaPdf)->assertRedirect(route('login'));
     }
 
     public function test_sanctum_protege_el_cobro_y_el_stock_reservado(): void

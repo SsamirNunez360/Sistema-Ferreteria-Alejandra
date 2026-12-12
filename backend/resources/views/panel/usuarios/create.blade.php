@@ -42,16 +42,18 @@
             </div>
             <div class="campo">
                 <label for="password">Contraseña inicial</label>
-                <input id="password" name="password" type="password" required minlength="8" autocomplete="new-password"
-                    @error('password') aria-invalid="true" aria-describedby="password-ayuda password-error"
-                    @else aria-describedby="password-ayuda" @enderror>
+                <x-campo-contrasena id="password" texto-control="contraseña inicial" required minlength="8"
+                    autocomplete="new-password" :aria-invalid="$errors->has('password') ? 'true' : null"
+                    :aria-describedby="$errors->has('password') ? 'password-ayuda password-error' : 'password-ayuda'" />
                 <span id="password-ayuda" class="ayuda">Al menos 8 caracteres, con letras y números.</span>
                 @error('password') <span id="password-error" class="campo__error">{{ $message }}</span> @enderror
             </div>
             <div class="campo">
                 <label for="password_confirmation">Confirmar contraseña</label>
-                <input id="password_confirmation" name="password_confirmation" type="password" required
-                    minlength="8" autocomplete="new-password">
+                <x-campo-contrasena id="password_confirmation" texto-control="confirmación de contraseña" required
+                    minlength="8" autocomplete="new-password" data-confirmar-contrasena="password"
+                    aria-describedby="password-confirmacion-estado" />
+                <span id="password-confirmacion-estado" class="campo__coincidencia" role="status"></span>
             </div>
         </div>
 

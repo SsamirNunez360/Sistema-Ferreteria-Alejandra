@@ -12,8 +12,10 @@ use App\Models\Venta;
 use App\Services\Ventas\Anulaciones;
 use App\Services\Ventas\HistorialVentas;
 use App\Services\Ventas\Ventas;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\View\View;
 
 class VentaController extends Controller
@@ -91,5 +93,13 @@ class VentaController extends Controller
         $venta->load(['cliente', 'detalles.producto', 'creador', 'pedido', 'cotizacion']);
 
         return view('panel.ventas.imprimir', compact('venta'));
+    }
+
+    public function pdf(Venta $venta): Response
+    {
+        $venta->load(['cliente', 'detalles.producto', 'creador', 'pedido', 'cotizacion']);
+
+        return Pdf::loadView('panel.ventas.imprimir', ['venta' => $venta, 'esPdf' => true])
+            ->setPaper('letter')->download("Comprobante-{$venta->numero}.pdf");
     }
 }

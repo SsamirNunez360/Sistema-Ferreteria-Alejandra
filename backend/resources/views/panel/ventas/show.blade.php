@@ -14,6 +14,7 @@
         <div class="cabecera__acciones">
             <a href="{{ route('panel.ventas.index') }}" class="btn btn--borde">Ver ventas</a>
             <a href="{{ route('panel.ventas.imprimir', $venta) }}" class="btn btn--primario">Imprimir comprobante</a>
+            <a href="{{ route('panel.ventas.pdf', $venta) }}" class="btn btn--borde">Descargar PDF</a>
             @if (auth()->user()->tieneRol('admin'))
                 <form method="POST" action="{{ route('panel.ventas.destroy', $venta) }}"
                       data-confirmar="¿Anular {{ $venta->numero }}? Las unidades volverán al inventario y se retirará el saldo pendiente, si corresponde.">
