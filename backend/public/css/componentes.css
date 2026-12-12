@@ -43,6 +43,16 @@
 .acceso__tarjeta { width: 100%; max-width: 420px; }
 .acceso__titulo { text-align: center; font-size: 1.6rem; }
 .acceso__ayuda { text-align: center; margin: 0 0 1.5rem; font-size: 0.95rem; color: var(--acero-medio); }
+.acceso__contrasena { position: relative; }
+.acceso__contrasena input { width: 100%; min-height: 44px; padding-inline-end: 3rem; }
+.acceso__alternar {
+  position: absolute; inset-block: 0; inset-inline-end: 0; width: 44px;
+  display: grid; place-items: center; padding: 0; border: 0; border-radius: var(--radio);
+  background: transparent; color: var(--acero-medio); cursor: pointer;
+}
+.acceso__alternar:hover { color: var(--marca); }
+.acceso__alternar:focus-visible { outline-offset: -4px; }
+.acceso__contrasena input[type='password'] + button .acceso__ojo-tachado { display: none; }
 .recordar { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem; font-size: 0.95rem; }
 
 @media (max-width: 576px) { .banda__titulo { font-size: 1.6rem; } }

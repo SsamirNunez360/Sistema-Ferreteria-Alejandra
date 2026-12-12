@@ -38,7 +38,6 @@ class TiendaController extends Controller
                 'economicos' => ['Precios bajos', $base()->whereRaw($hayExistencia)->orderBy('precio')->take(8)->get()],
                 'ultimas' => ['Últimas unidades', $base()->conExistencia('bajo')->orderByRaw('(existencia - existencia_reservada)')->take(8)->get()],
             ],
-            'totalProductos' => Producto::enTienda()->count(),
         ]);
     }
 

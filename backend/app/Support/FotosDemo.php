@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 
 /**
- * Fotos de los productos de demostración (config/fotos_demo.php, Wikimedia Commons).
+ * Fotos de los productos de demostración registradas en config/fotos_demo.php.
  * Original versionado:  database/seeders/fotos/<CODIGO>.jpg
  * Copia pública:        storage/app/public/productos/demo/<CODIGO>.jpg
  */
@@ -26,14 +26,14 @@ class FotosDemo
     /** Descarga el original desde Commons si no está en el repositorio. Devuelve true si lo descargó. */
     public static function descargar(string $codigo, bool $forzar = false): bool
     {
-        $datos = config("fotos_demo.{$codigo}");
-        if (! $datos || (! $forzar && is_file(self::original($codigo)))) {
+        $url = config("fotos_demo.{$codigo}.url");
+        if (! $url || (! $forzar && is_file(self::original($codigo)))) {
             return false;
         }
 
         // Wikimedia exige un User-Agent que identifique el programa.
         $respuesta = Http::withHeaders(['User-Agent' => 'FerreteriaAlejandra/1.0 (proyecto academico UNAH ISC-305)'])
-            ->timeout(30)->retry(2, 1500)->get($datos['url'])->throw();
+            ->timeout(30)->retry(2, 1500)->get($url)->throw();
 
         file_put_contents(self::original($codigo), $respuesta->body());
 
@@ -57,9 +57,11 @@ class FotosDemo
         return true;
     }
 
-    /** Crédito de la foto si el producto usa la foto de demostración; null si es una foto propia. */
+    /** Crédito para las fotos de Wikimedia Commons asignadas por el catálogo de demostración. */
     public static function credito(Producto $producto): ?array
     {
-        return $producto->foto === self::rutaPublica($producto->codigo) ? config("fotos_demo.{$producto->codigo}") : null;
+        $credito = config("fotos_demo.{$producto->codigo}");
+
+        return isset($credito['pagina']) && $producto->foto === self::rutaPublica($producto->codigo) ? $credito : null;
     }
 }

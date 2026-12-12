@@ -32,6 +32,7 @@ return [
         'panel.pedidos.index' => ['texto' => 'Pedidos en línea', 'roles' => ['admin', 'vendedor']],
         'panel.clientes.index' => ['texto' => 'Clientes y crédito', 'roles' => ['admin', 'vendedor']],
         'panel.ventas.index' => ['texto' => 'Ventas (POS)', 'roles' => ['admin', 'vendedor']],
+        'panel.usuarios.index' => ['texto' => 'Personal', 'roles' => ['admin']],
     ],
 
     'pendientes' => [],

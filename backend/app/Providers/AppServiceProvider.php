@@ -3,10 +3,13 @@
 namespace App\Providers;
 
 use App\Models\Categoria;
+use App\Models\Role;
+use App\Models\User;
 use App\Support\Carrito;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
@@ -22,6 +25,7 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->configurarLimites();
         $this->configurarFormatos();
+        Gate::define('administrar-personal', fn (User $usuario): bool => $usuario->activo && $usuario->tieneRol(Role::ADMIN));
 
         // Categorías del menú y del pie de la tienda: una sola consulta por petición.
         View::composer(['partials.encabezado', 'partials.pie'], fn ($vista) => $vista->with('categoriasMenu', once(
@@ -35,6 +39,7 @@ class AppServiceProvider extends ServiceProvider
 
     /**
      * @lempiras($monto)   → L 1,250.00
+     *
      * @cantidad($numero)  → 12 · 2.5 (sin ceros de más)
      */
     private function configurarFormatos(): void

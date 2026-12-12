@@ -1,11 +1,12 @@
 <?php
 
 /*
-| Fotos de los productos de demostración (es_demo), tomadas de Wikimedia Commons
-| con licencias libres. Las licencias CC BY y CC BY-SA piden dar crédito al autor:
+| Fotos de los productos de demostración (es_demo). Las que vienen de Wikimedia
+| Commons tienen licencias libres. CC BY y CC BY-SA piden dar crédito al autor:
 | se muestra en la ficha del producto y en /creditos. Las descarga una sola vez
 | `php artisan tienda:fotos-demo` a database/seeders/fotos/ (se versionan) y el
-| seeder las copia al disco public. Las fotos reales de la ferretería se suben desde el panel.
+| seeder las copia al disco public. Una URL nula indica una foto aportada al
+| proyecto que se toma del archivo local versionado.
 */
 
 return [
@@ -370,9 +371,9 @@ return [
         'licencia_url' => 'https://creativecommons.org/licenses/by-sa/4.0',
     ],
     'ELE-006' => [
-        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Square_D_20-Amp_Single-Pole_Breaker_%282%29.JPG/960px-Square_D_20-Amp_Single-Pole_Breaker_%282%29.JPG',
-        'pagina' => 'https://commons.wikimedia.org/wiki/File:Square_D_20-Amp_Single-Pole_Breaker_(2).JPG',
-        'titulo' => 'Square D 20-Amp Single-Pole Breaker (2).JPG',
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Square_D_20-Amp_Single-Pole_Breaker.JPG/960px-Square_D_20-Amp_Single-Pole_Breaker.JPG',
+        'pagina' => 'https://commons.wikimedia.org/wiki/File:Square_D_20-Amp_Single-Pole_Breaker.JPG',
+        'titulo' => 'Square D 20-Amp Single-Pole Breaker.JPG',
         'autor' => 'CyberXRef',
         'licencia' => 'CC BY-SA 3.0',
         'licencia_url' => 'https://creativecommons.org/licenses/by-sa/3.0',
@@ -466,12 +467,7 @@ return [
         'licencia_url' => null,
     ],
     'FER-006' => [
-        'url' => 'https://upload.wikimedia.org/wikipedia/commons/5/5b/Stainless_Steel_Butt-Hinges_5%22_long_Tni.png',
-        'pagina' => 'https://commons.wikimedia.org/wiki/File:Stainless_Steel_Butt-Hinges_5%22_long_Tni.png',
-        'titulo' => 'Stainless Steel Butt-Hinges 5" long Tni.png',
-        'autor' => 'Ronak45',
-        'licencia' => 'CC0',
-        'licencia_url' => 'https://creativecommons.org/publicdomain/zero/1.0',
+        'url' => null,
     ],
     'FER-007' => [
         'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/D%C3%BClmen%2C_Kirchspiel%2C_ehem._Munitionslager_Visbeck%2C_Bunker_--_2020_--_8874_%28bw%29.jpg/960px-D%C3%BClmen%2C_Kirchspiel%2C_ehem._Munitionslager_Visbeck%2C_Bunker_--_2020_--_8874_%28bw%29.jpg',
@@ -490,18 +486,13 @@ return [
         'licencia_url' => 'https://creativecommons.org/licenses/by-sa/4.0',
     ],
     'FER-009' => [
-        'url' => 'https://upload.wikimedia.org/wikipedia/commons/e/ec/2g_ACE_All-Purpose_Super_Glue_tube.png',
-        'pagina' => 'https://commons.wikimedia.org/wiki/File:2g_ACE_All-Purpose_Super_Glue_tube.png',
-        'titulo' => '2g ACE All-Purpose Super Glue tube.png',
-        'autor' => 'JayCubby',
-        'licencia' => 'CC BY-SA 4.0',
-        'licencia_url' => 'https://creativecommons.org/licenses/by-sa/4.0',
+        'url' => null,
     ],
     'FER-010' => [
-        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Can_of_WD-40_%28100ml%29_%2853753418908%29.jpg/960px-Can_of_WD-40_%28100ml%29_%2853753418908%29.jpg',
-        'pagina' => 'https://commons.wikimedia.org/wiki/File:Can_of_WD-40_(100ml)_(53753418908).jpg',
-        'titulo' => 'Can of WD-40 (100ml) (53753418908).jpg',
-        'autor' => 'qulolup',
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/7/7c/WD-40_%2832233341176%29.jpg',
+        'pagina' => 'https://commons.wikimedia.org/wiki/File:WD-40_(32233341176).jpg',
+        'titulo' => 'WD-40 (32233341176).jpg',
+        'autor' => 'Dennis Sylvester Hurd',
         'licencia' => 'CC0',
         'licencia_url' => 'https://creativecommons.org/publicdomain/zero/1.0',
     ],
@@ -586,12 +577,7 @@ return [
         'licencia_url' => 'https://creativecommons.org/licenses/by-sa/2.0',
     ],
     'PIN-005' => [
-        'url' => 'https://upload.wikimedia.org/wikipedia/commons/6/67/Spray_Paint_Can.png',
-        'pagina' => 'https://commons.wikimedia.org/wiki/File:Spray_Paint_Can.png',
-        'titulo' => 'Spray Paint Can.png',
-        'autor' => 'Sustainableuog',
-        'licencia' => 'CC BY-SA 3.0',
-        'licencia_url' => 'https://creativecommons.org/licenses/by-sa/3.0',
+        'url' => null,
     ],
     'PIN-006' => [
         'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Beckers_A_distilled_turpentine%2C_front.jpg/960px-Beckers_A_distilled_turpentine%2C_front.jpg',
@@ -722,12 +708,12 @@ return [
         'licencia_url' => 'https://creativecommons.org/licenses/by-sa/4.0',
     ],
     'SEG-004' => [
-        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/N95mask.jpg/960px-N95mask.jpg',
-        'pagina' => 'https://commons.wikimedia.org/wiki/File:N95mask.jpg',
-        'titulo' => 'N95mask.jpg',
-        'autor' => 'Hanabishi',
-        'licencia' => 'CC0',
-        'licencia_url' => 'https://creativecommons.org/publicdomain/zero/1.0',
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/1/1d/%D0%A4%D0%B8%D0%BB%D1%8C%D1%82%D1%80%D1%83%D1%8E%D1%89%D0%B0%D1%8F_%D0%BF%D0%BE%D0%BB%D1%83%D0%BC%D0%B0%D1%81%D0%BA%D0%B0_3%D0%9C_8210.jpg',
+        'pagina' => 'https://commons.wikimedia.org/wiki/File:Фильтрующая_полумаска_3М_8210.jpg',
+        'titulo' => 'Фильтрующая полумаска 3М 8210.jpg',
+        'autor' => 'Occupational Safety and Health Administration (OSHA)',
+        'licencia' => 'Dominio público',
+        'licencia_url' => 'https://creativecommons.org/publicdomain/mark/1.0/',
     ],
     'SEG-005' => [
         'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Barbour_black_rubber_boots.jpg/960px-Barbour_black_rubber_boots.jpg',

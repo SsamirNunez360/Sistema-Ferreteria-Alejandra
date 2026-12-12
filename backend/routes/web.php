@@ -2,13 +2,14 @@
 
 use App\Http\Controllers\Web\Auth\SesionController;
 use App\Http\Controllers\Web\Panel\CategoriaController;
-use App\Http\Controllers\Web\Panel\CorteCajaController;
 use App\Http\Controllers\Web\Panel\ClienteController;
+use App\Http\Controllers\Web\Panel\CorteCajaController;
 use App\Http\Controllers\Web\Panel\CotizacionController;
 use App\Http\Controllers\Web\Panel\InventarioController;
 use App\Http\Controllers\Web\Panel\PanelController;
 use App\Http\Controllers\Web\Panel\PedidoController;
 use App\Http\Controllers\Web\Panel\ProductoController;
+use App\Http\Controllers\Web\Panel\UsuarioController;
 use App\Http\Controllers\Web\Panel\VentaController;
 use App\Http\Controllers\Web\Tienda\CarritoController;
 use App\Http\Controllers\Web\Tienda\PedidoController as TiendaPedidoController;
@@ -46,6 +47,9 @@ Route::post('logout', [SesionController::class, 'destroy'])->middleware('auth')-
  */
 Route::middleware('auth')->prefix('panel')->name('panel.')->group(function () {
     Route::get('/', PanelController::class)->name('inicio');
+
+    Route::resource('usuarios', UsuarioController::class)->only(['index', 'create', 'store'])
+        ->middleware('can:administrar-personal');
 
     // Módulo 1 · Productos e inventario. Solo administración: crear, editar, eliminar, entradas y ajustes.
     Route::middleware('rol:admin')->group(function () {

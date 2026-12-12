@@ -6,7 +6,7 @@
     <title>@hasSection('titulo')@yield('titulo') | @endif{{ config('tienda.nombre') }}</title>
     <meta name="description" content="@yield('descripcion', config('tienda.nombre').' — '.config('tienda.lema').'. '.config('tienda.direccion').'.')">
     <meta name="theme-color" content="#0B1F3A">
-    <link rel="icon" href="{{ asset('favicon.ico') }}">
+    <link rel="icon" href="{{ asset('favicon.ico') }}?v=2" type="image/vnd.microsoft.icon" sizes="16x16 32x32 48x48">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">

@@ -12,11 +12,7 @@
                 <p class="banner__etiqueta">{{ config('tienda.direccion') }}</p>
                 <h1 id="titulo-banner" class="banner__titulo">{{ config('tienda.lema') }}</h1>
                 <p class="banner__descripcion">
-                    @if ($totalProductos > 0)
-                        Vea el precio y la existencia en tienda de {{ $totalProductos }} productos antes de viajar.
-                    @else
-                        Herramientas, construcción, eléctrico, plomería, pinturas e insumos para el campo.
-                    @endif
+                    Consulte precios y disponibilidad. Haga su pedido en línea y recójalo en la ferretería.
                 </p>
                 <div class="banner__acciones">
                     <a class="btn btn--acento" href="{{ route('tienda.catalogo') }}">Ver productos</a>

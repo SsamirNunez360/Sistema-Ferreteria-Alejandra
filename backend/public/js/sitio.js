@@ -32,3 +32,18 @@ if (menuCategorias) {
     if (evento.relatedTarget && !menuCategorias.contains(evento.relatedTarget)) menuCategorias.open = false;
   });
 }
+
+const botonContrasena = document.querySelector('[data-alternar-contrasena]');
+const campoContrasena = botonContrasena && document.getElementById(botonContrasena.getAttribute('aria-controls'));
+
+if (campoContrasena) {
+  botonContrasena.hidden = false;
+  botonContrasena.addEventListener('click', () => {
+    const mostrar = campoContrasena.type === 'password';
+    const accion = mostrar ? 'Ocultar contraseña' : 'Mostrar contraseña';
+
+    campoContrasena.type = mostrar ? 'text' : 'password';
+    botonContrasena.setAttribute('aria-label', accion);
+    botonContrasena.title = accion;
+  });
+}
