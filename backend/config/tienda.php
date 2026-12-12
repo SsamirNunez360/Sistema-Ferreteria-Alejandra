@@ -11,7 +11,7 @@ return [
     'telefono' => env('TIENDA_TELEFONO'),
     // Solo dígitos con código de país, por ejemplo 50499999999.
     'whatsapp' => env('TIENDA_WHATSAPP'),
-    'direccion' => env('TIENDA_DIRECCION', 'Orocuina, Choluteca'),
+    'direccion' => env('TIENDA_DIRECCION', 'Barrio la estación, Orocuina, Choluteca'),
     'horario' => env('TIENDA_HORARIO'),
     'facebook' => env('TIENDA_FACEBOOK'),
 

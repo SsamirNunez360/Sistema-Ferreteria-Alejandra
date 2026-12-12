@@ -18,9 +18,12 @@
 
     <main class="hoja">
         <header class="hoja__encabezado">
-            <div>
-                <strong class="hoja__tienda">{{ config('tienda.nombre') }}</strong>
-                <p>{{ config('tienda.direccion') }}@if (config('tienda.telefono'))<br>Tel. {{ config('tienda.telefono') }}@endif</p>
+            <div class="hoja__marca">
+                <x-logo-documento />
+                <div>
+                    <strong class="hoja__tienda">{{ config('tienda.nombre') }}</strong>
+                    <p>{{ config('tienda.direccion') }}@if (config('tienda.telefono'))<br>Tel. {{ config('tienda.telefono') }}@endif</p>
+                </div>
             </div>
             <div class="hoja__numero">
                 <h1>Cotización</h1>

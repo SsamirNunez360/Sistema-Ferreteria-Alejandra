@@ -10,6 +10,9 @@
             body { font-family: 'DejaVu Sans', sans-serif; font-size: 10pt; color: #323F4B; }
             .hoja__encabezado { border-bottom: 2pt solid #123F8C; padding-bottom: 10pt; margin-bottom: 14pt; }
             .hoja__encabezado p { margin: 3pt 0; }
+            .hoja__marca { position: relative; min-height: 41pt; }
+            .hoja__marca img { position: absolute; top: 0; left: 0; }
+            .hoja__marca div { margin-left: 51pt; }
             .hoja__tienda { font-size: 15pt; color: #0B1F3A; }
             .hoja__numero h1 { font-size: 19pt; margin: 10pt 0 3pt; color: #123F8C; }
             .tabla { width: 100%; border-collapse: collapse; }
@@ -39,9 +42,12 @@
     @endunless
     <main class="hoja">
         <header class="hoja__encabezado">
-            <div>
-                <strong class="hoja__tienda">{{ config('tienda.nombre') }}</strong>
-                <p>{{ config('tienda.direccion') }}</p>
+            <div class="hoja__marca">
+                <x-logo-documento :pdf="$esPdf ?? false" />
+                <div>
+                    <strong class="hoja__tienda">{{ config('tienda.nombre') }}</strong>
+                    <p>{{ config('tienda.direccion') }}</p>
+                </div>
             </div>
             <div class="hoja__numero">
                 <h1>Comprobante de venta</h1>

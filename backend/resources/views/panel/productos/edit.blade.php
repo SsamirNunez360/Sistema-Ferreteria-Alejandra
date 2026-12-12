@@ -3,7 +3,12 @@
 @section('titulo', 'Editar producto')
 
 @section('panel')
-    <div class="cabecera"><h2>Editar {{ $producto->nombre }}</h2></div>
+    <div class="cabecera">
+        <div>
+            <h2>Editar producto</h2>
+            <span class="ayuda">{{ $producto->nombre }}</span>
+        </div>
+    </div>
     <form method="POST" action="{{ route('panel.productos.update', $producto) }}" enctype="multipart/form-data" class="tarjeta formulario" novalidate>
         @csrf
         @method('PUT')

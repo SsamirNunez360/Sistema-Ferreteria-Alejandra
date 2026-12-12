@@ -6,9 +6,7 @@
     @php
         $cliente = $cotizacion->nombreCliente();
         $telefono = preg_replace('/\D/', '', (string) $cotizacion->cliente?->telefono);
-        $lineasTexto = $cotizacion->detalles->map(fn ($d) => '- '.rtrim(rtrim(number_format((float) $d->cantidad, 2), '0'), '.').' x '.$d->producto?->nombre.': L '.number_format((float) $d->subtotal, 2))->implode("\n");
-        $mensaje = "Cotización {$cotizacion->numero} de ".config('tienda.nombre')."\nCliente: {$cliente}\n\n{$lineasTexto}\n\nTotal: L ".number_format((float) $cotizacion->total, 2).' (ISV incluido)'
-            ."\nVálida hasta el ".$cotizacion->vence_el->format('d/m/Y').'. Precios sujetos a existencia.';
+        $pdf = route('panel.cotizaciones.pdf', $cotizacion, absolute: false);
     @endphp
 
     <div class="cabecera">
@@ -18,9 +16,9 @@
         </div>
         <div class="cabecera__acciones">
             <a href="{{ route('panel.cotizaciones.index') }}" class="btn btn--borde">← Volver</a>
-            <a href="{{ route('panel.cotizaciones.pdf', $cotizacion) }}" class="btn btn--borde">Descargar PDF</a>
+            <a href="{{ $pdf }}" class="btn btn--borde">Descargar PDF</a>
             <a href="{{ route('panel.cotizaciones.imprimir', $cotizacion) }}" class="btn btn--borde" target="_blank" rel="noopener">Imprimir</a>
-            <a href="https://wa.me/{{ $telefono ? '504'.$telefono : '' }}?text={{ rawurlencode($mensaje) }}" class="btn btn--whatsapp" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+            <a href="{{ $pdf }}" download="Cotizacion-{{ $cotizacion->numero }}.pdf" class="btn btn--whatsapp" data-compartir-cotizacion>Enviar PDF por WhatsApp</a>
             @if ($cotizacion->editable())
                 <a href="{{ route('panel.ventas.create', ['cotizacion_id' => $cotizacion->id]) }}" class="btn btn--primario">Cobrar cotización</a>
                 <a href="{{ route('panel.cotizaciones.edit', $cotizacion) }}" class="btn btn--primario">Editar</a>
@@ -34,6 +32,13 @@
             @endif
         </div>
     </div>
+
+    <div role="status" class="ayuda" data-estado-compartir-cotizacion></div>
+    <p class="alerta alerta--aviso" data-adjuntar-cotizacion hidden>
+        Adjunte el PDF desde <a href="{{ $telefono ? 'https://wa.me/504'.$telefono : 'https://web.whatsapp.com/' }}" target="_blank" rel="noopener noreferrer">WhatsApp</a>.
+        Si aún no lo tiene, <a href="{{ $pdf }}">descargue la cotización</a>.
+    </p>
+    <noscript><p class="ayuda">Descargue el PDF y adjúntelo en WhatsApp.</p></noscript>
 
     @if ($cotizacion->estado === 'vencida')
         <div class="alerta alerta--aviso" role="status">Venció el {{ $cotizacion->vence_el->format('d/m/Y') }}. Para cotizar de nuevo con los precios de hoy, haga una cotización nueva.</div>
@@ -66,3 +71,7 @@
         @endif
     </p>
 @endsection
+
+@push('scripts')
+    <script src="{{ asset('js/compartir-cotizacion.js') }}" defer></script>
+@endpush

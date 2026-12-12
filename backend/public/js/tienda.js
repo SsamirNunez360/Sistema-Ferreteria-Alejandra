@@ -73,7 +73,7 @@ document.querySelectorAll('[data-pestanas]').forEach((grupo) => {
         const precio = document.querySelector('[data-precio]');
         if (precio) precio.textContent = `L ${lempiras.format(dato.precio)}`;
         const aviso = document.querySelector('[data-actualizado]');
-        if (aviso) aviso.textContent = `Existencia en tienda a las ${hora.format(new Date(dato.consultado))} (se actualiza sola)`;
+        if (aviso) aviso.textContent = `Existencia en tienda a las ${hora.format(new Date(dato.consultado))}`;
       }
       if (idsTarjetas.length) {
         (await pedir(`/api/tienda/disponibilidad?ids=${idsTarjetas.join(',')}`)).forEach(pintar);

@@ -4,6 +4,8 @@
 .hoja { max-width: 816px; margin: 0 auto 2rem; padding: 48px 56px; background: #fff; border: 1px solid var(--borde); }
 .hoja__encabezado { display: flex; justify-content: space-between; gap: 2rem; padding-bottom: 1rem; border-bottom: 3px solid var(--marca); margin-bottom: 1.25rem; }
 .hoja__encabezado p { margin: 0.25rem 0 0; font-size: 0.92rem; color: var(--acero-medio); }
+.hoja__marca { display: flex; align-items: center; gap: 0.75rem; }
+.hoja__marca img { flex: none; }
 .hoja__tienda { font-family: var(--fuente-titulos); font-size: 1.8rem; color: var(--acero); }
 .hoja__numero { text-align: right; }
 .hoja__numero h1 { margin: 0; font-size: 1.8rem; color: var(--marca); }

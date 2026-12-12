@@ -8,6 +8,7 @@ use App\Http\Requests\Producto\UpdateProductoRequest;
 use App\Models\Categoria;
 use App\Models\Producto;
 use App\Services\Inventario\Inventario;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -50,7 +51,10 @@ class ProductoController extends Controller
     public function store(StoreProductoRequest $request): RedirectResponse
     {
         $producto = DB::transaction(function () use ($request) {
-            $producto = (new Producto)->guardarDatos($this->datos($request), $request->file('foto'));
+            $datos = $this->datos($request);
+            $categoria = Categoria::lockForUpdate()->findOrFail($datos['categoria_id']);
+            $datos['codigo'] = $categoria->siguienteCodigoProducto();
+            $producto = (new Producto)->guardarDatos($datos, $request->file('foto'));
 
             if ((float) $request->input('existencia_inicial') > 0) {
                 $this->inventario->mover($producto, 'entrada', (float) $request->input('existencia_inicial'), 'Existencia inicial');
@@ -61,6 +65,12 @@ class ProductoController extends Controller
 
         return redirect()->route('panel.productos.show', $producto)
             ->with('estado', "Se registró el producto «{$producto->nombre}».");
+    }
+
+    public function siguienteCodigo(Categoria $categoria): JsonResponse
+    {
+        return response()->json(['codigo' => $categoria->siguienteCodigoProducto()])
+            ->header('Cache-Control', 'no-store');
     }
 
     public function show(Producto $producto): View

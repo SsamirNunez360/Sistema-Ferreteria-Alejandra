@@ -54,7 +54,7 @@
                 <div class="ficha__existencia" data-ficha>
                     <h2 class="sr-only">Disponibilidad</h2>
                     @include('tienda._disponibilidad', ['anunciar' => true])
-                    <p class="ficha__actualizado" data-actualizado>Existencia en tienda a las {{ now()->format('g:i a') }} (se actualiza sola)</p>
+                    <p class="ficha__actualizado" data-actualizado>Existencia en tienda a las {{ now()->format('g:i a') }}</p>
                 </div>
 
                 @if ($producto->disponible() > 0)

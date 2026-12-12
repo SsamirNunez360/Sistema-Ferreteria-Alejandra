@@ -57,6 +57,8 @@ Route::middleware('auth')->prefix('panel')->name('panel.')->group(function () {
     // Módulo 1 · Productos e inventario. Solo administración: crear, editar, eliminar, entradas y ajustes.
     Route::middleware('rol:admin')->group(function () {
         Route::get('productos/papelera', [ProductoController::class, 'papelera'])->name('productos.papelera');
+        Route::get('productos/siguiente-codigo/{categoria}', [ProductoController::class, 'siguienteCodigo'])
+            ->whereNumber('categoria')->name('productos.siguiente-codigo');
         Route::post('productos/{id}/restaurar', [ProductoController::class, 'restaurar'])
             ->whereNumber('id')->name('productos.restaurar');
         Route::resource('productos', ProductoController::class)

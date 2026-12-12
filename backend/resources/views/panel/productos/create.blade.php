@@ -13,3 +13,7 @@
         </div>
     </form>
 @endsection
+
+@push('scripts')
+    <script src="{{ asset('js/codigo-producto.js') }}" defer></script>
+@endpush

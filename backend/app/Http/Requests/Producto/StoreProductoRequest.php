@@ -21,6 +21,9 @@ class StoreProductoRequest extends FormRequest
         foreach (['categoria_id', 'codigo', 'nombre', 'unidad', 'precio'] as $campo) {
             array_unshift($reglas[$campo], 'required');
         }
+        if ($this->routeIs('panel.productos.store')) {
+            unset($reglas['codigo']);
+        }
         $reglas['existencia_inicial'] = ['nullable', 'numeric', 'min:0', 'max:99999999'];
 
         return $reglas;

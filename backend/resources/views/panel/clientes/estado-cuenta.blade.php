@@ -9,6 +9,7 @@
         body { font-family: 'DejaVu Sans', sans-serif; font-size: 10.5px; color: #323F4B; }
         table { width: 100%; border-collapse: collapse; }
         .encabezado td { vertical-align: top; }
+        .encabezado .emblema { width: 54px; padding-right: 12px; }
         .tienda { font-size: 20px; font-weight: bold; color: #0B1F3A; }
         .gris { color: #52606D; }
         .titulo { font-size: 20px; font-weight: bold; color: #123F8C; text-align: right; }
@@ -27,6 +28,7 @@
 <body>
     <table class="encabezado">
         <tr>
+            <td class="emblema"><x-logo-documento :pdf="true" /></td>
             <td>
                 <div class="tienda">{{ config('tienda.nombre') }}</div>
                 <div class="gris">{{ config('tienda.direccion') }}@if (config('tienda.telefono'))<br>Tel. {{ config('tienda.telefono') }}@endif</div>

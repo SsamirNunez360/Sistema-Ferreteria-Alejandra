@@ -5,9 +5,14 @@
 
 <div class="rejilla">
     <div class="campo">
-        <label for="codigo">Código *</label>
-        <input id="codigo" name="codigo" value="{{ old('codigo', $producto->codigo) }}" placeholder="TOR-001" required maxlength="20" @error('codigo') aria-invalid="true" @enderror>
-        @error('codigo') <span class="campo__error">{{ $message }}</span> @enderror
+        <label for="codigo">Código{{ $producto->exists ? ' *' : '' }}</label>
+        @if ($producto->exists)
+            <input id="codigo" name="codigo" value="{{ old('codigo', $producto->codigo) }}" required maxlength="20" @error('codigo') aria-invalid="true" @enderror>
+            @error('codigo') <span class="campo__error">{{ $message }}</span> @enderror
+        @else
+            <input id="codigo" readonly data-codigo-producto placeholder="Seleccione una categoría" aria-describedby="codigo-ayuda">
+            <span id="codigo-ayuda" class="ayuda" role="status">El código se asigna al guardar.</span>
+        @endif
     </div>
     <div class="campo">
         <label for="codigo_barras">Código de barras</label>
@@ -19,7 +24,7 @@
         <select id="categoria_id" name="categoria_id" required @error('categoria_id') aria-invalid="true" @enderror>
             <option value="">Elija…</option>
             @foreach ($categorias as $categoria)
-                <option value="{{ $categoria->id }}" @selected(old('categoria_id', $producto->categoria_id) == $categoria->id)>{{ $categoria->nombre }}</option>
+                <option value="{{ $categoria->id }}" @unless ($producto->exists) data-codigo-url="{{ route('panel.productos.siguiente-codigo', $categoria, absolute: false) }}" @endunless @selected(old('categoria_id', $producto->categoria_id) == $categoria->id)>{{ $categoria->nombre }}</option>
             @endforeach
         </select>
         @error('categoria_id') <span class="campo__error">{{ $message }}</span> @enderror
