@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@hasSection('titulo')@yield('titulo') | @endif{{ config('tienda.nombre') }}</title>
     <meta name="description" content="@yield('descripcion', config('tienda.nombre').' — '.config('tienda.lema').'. '.config('tienda.direccion').'.')">
+    @if (request()->routeIs('login', 'panel.*', 'tienda.carrito*', 'tienda.consultar', 'tienda.pedido.recibido'))
+        <meta name="robots" content="noindex">
+    @endif
     <meta name="theme-color" content="#0B1F3A">
     <link rel="icon" href="{{ asset('favicon.ico') }}?v=2" type="image/vnd.microsoft.icon" sizes="16x16 32x32 48x48">
     <link rel="preconnect" href="https://fonts.googleapis.com">

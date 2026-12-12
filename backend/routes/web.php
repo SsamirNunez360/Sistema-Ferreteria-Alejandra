@@ -12,6 +12,7 @@ use App\Http\Controllers\Web\Panel\ProductoController;
 use App\Http\Controllers\Web\Panel\UsuarioController;
 use App\Http\Controllers\Web\Panel\VentaController;
 use App\Http\Controllers\Web\Tienda\CarritoController;
+use App\Http\Controllers\Web\Tienda\IndexacionController;
 use App\Http\Controllers\Web\Tienda\PedidoController as TiendaPedidoController;
 use App\Http\Controllers\Web\Tienda\TiendaController;
 use Illuminate\Support\Facades\Route;
@@ -23,6 +24,8 @@ Route::get('/', [TiendaController::class, 'inicio'])->name('inicio');
 Route::get('productos', [TiendaController::class, 'catalogo'])->name('tienda.catalogo');
 Route::get('productos/{slug}', [TiendaController::class, 'producto'])->name('tienda.producto');
 Route::get('creditos', [TiendaController::class, 'creditos'])->name('tienda.creditos');
+Route::get('robots.txt', [IndexacionController::class, 'robots'])->name('tienda.robots');
+Route::get('sitemap.xml', [IndexacionController::class, 'sitemap'])->name('tienda.sitemap');
 
 // Pedido en línea: carrito en la sesión, envío (aparta existencia) y consulta con número y teléfono.
 Route::get('mi-pedido', [CarritoController::class, 'index'])->name('tienda.carrito');
