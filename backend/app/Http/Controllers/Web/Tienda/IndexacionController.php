@@ -18,8 +18,8 @@ class IndexacionController extends Controller
     {
         $productos = Producto::enTienda()->orderBy('id')->pluck('slug');
 
-        return response()->view('tienda.sitemap', compact('productos'), 200, [
-            'Content-Type' => 'application/xml; charset=UTF-8',
-        ]);
+        $contenido = '<?xml version="1.0" encoding="UTF-8"?>'."\n".view('tienda.sitemap', compact('productos'))->render();
+
+        return response($contenido, 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
     }
 }
