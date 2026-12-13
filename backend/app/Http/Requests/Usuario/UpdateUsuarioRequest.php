@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Usuario;
 
+use App\Models\User;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rules\Password;
 
@@ -20,13 +21,17 @@ class UpdateUsuarioRequest extends FormRequest
      */
     public function rules(): array
     {
-        $reglas = $this->reglasBase((int) $this->route('id'));
+        $usuario = $this->route('usuario');
+        $reglas = $this->reglasBase($usuario instanceof User ? $usuario->id : (int) $this->route('id'));
 
         foreach ($reglas as $campo => $lista) {
             array_unshift($reglas[$campo], 'sometimes');
         }
 
         $reglas['password'] = ['sometimes', 'nullable', 'string', 'confirmed', Password::min(8)->letters()->numbers()];
+        if ($usuario instanceof User && $this->filled('password_confirmation')) {
+            $reglas['password'][0] = 'required';
+        }
 
         return $reglas;
     }

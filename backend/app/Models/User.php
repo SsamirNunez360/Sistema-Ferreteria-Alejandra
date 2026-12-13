@@ -22,6 +22,8 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use Filtrable, HasApiTokens, HasFactory, Notifiable, RegistraBitacora, SoftDeletes;
 
+    protected $attributes = ['activo' => true];
+
     protected array $buscables = ['name', 'username', 'email'];
 
     protected array $ordenables = ['name', 'username', 'email', 'created_at'];

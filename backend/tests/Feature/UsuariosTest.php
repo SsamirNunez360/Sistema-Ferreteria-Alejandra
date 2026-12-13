@@ -74,6 +74,57 @@ class UsuariosTest extends TestCase
         $this->assertAuthenticatedAs($usuario);
     }
 
+    public function test_administrador_edita_personal_y_la_contrasena_es_opcional(): void
+    {
+        $admin = $this->personal(Role::ADMIN);
+        $vendedor = $this->personal(Role::VENDEDOR);
+        $editar = route('panel.usuarios.edit', $vendedor);
+        $guardar = route('panel.usuarios.update', $vendedor);
+        $anterior = $vendedor->password;
+        $datos = ['name' => 'Nombre actualizado', 'username' => $vendedor->username, 'email' => $vendedor->email];
+
+        $this->get($editar)->assertRedirect(route('login'));
+        $this->actingAs($vendedor)->get($editar)->assertForbidden();
+        $this->put($guardar, $datos)->assertForbidden();
+
+        $this->actingAs($admin)->get(route('panel.usuarios.index'))->assertOk()->assertSee($editar);
+        $this->get($editar)->assertOk()->assertSee('Editar usuario')->assertSee($vendedor->name)->assertDontSee($anterior);
+        $this->from($editar)->put($guardar, array_replace($datos, ['email' => $admin->email]))->assertSessionHasErrors('email');
+        $this->from($editar)->put($guardar, $datos + ['password_confirmation' => 'Contraseña123'])->assertSessionHasErrors('password');
+        $this->put($guardar, $datos + ['password' => ''])->assertRedirect(route('panel.usuarios.index'));
+        $this->assertSame($datos['name'], $vendedor->fresh()->name);
+        $this->assertSame($anterior, $vendedor->fresh()->password);
+
+        $vendedor->createToken('prueba');
+        $this->put($guardar, $datos + ['password' => 'EjemploCambio123', 'password_confirmation' => 'EjemploCambio123'])
+            ->assertRedirect(route('panel.usuarios.index'));
+        $this->assertTrue(Hash::check('EjemploCambio123', $vendedor->fresh()->password));
+        $this->assertSame(0, $vendedor->tokens()->count());
+    }
+
+    public function test_edicion_protege_la_cuenta_propia_y_bloquea_el_acceso_de_usuarios_inactivos(): void
+    {
+        $admin = $this->personal(Role::ADMIN);
+        $vendedor = $this->personal(Role::VENDEDOR);
+        $vendedor->createToken('prueba');
+        $propia = route('panel.usuarios.update', $admin);
+        $editar = route('panel.usuarios.edit', $admin);
+        $guardar = route('panel.usuarios.update', $vendedor);
+
+        $this->actingAs($admin)->from($editar)->put($propia, ['activo' => '0'])->assertSessionHasErrors('activo');
+        $this->from($editar)->put($propia, ['role_id' => $vendedor->role_id])->assertSessionHasErrors('role_id');
+        $this->put($guardar, ['activo' => '0'])->assertRedirect(route('panel.usuarios.index'));
+        $this->assertFalse($vendedor->fresh()->activo);
+        $this->assertSame(0, $vendedor->tokens()->count());
+
+        $this->actingAs($vendedor->fresh())->get(route('panel.inicio'))->assertForbidden();
+        $this->get(route('panel.ventas.index'))->assertForbidden();
+
+        $this->actingAs($admin)->put($guardar, ['activo' => '1', 'role_id' => $admin->role_id])->assertRedirect();
+        $this->assertTrue($vendedor->fresh()->activo);
+        $this->assertSame($admin->role_id, $vendedor->fresh()->role_id);
+    }
+
     private function personal(string $rol, bool $activo = true): User
     {
         return User::factory()->create([

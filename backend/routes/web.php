@@ -51,7 +51,8 @@ Route::post('logout', [SesionController::class, 'destroy'])->middleware('auth')-
 Route::middleware('auth')->prefix('panel')->name('panel.')->group(function () {
     Route::get('/', PanelController::class)->name('inicio');
 
-    Route::resource('usuarios', UsuarioController::class)->only(['index', 'create', 'store'])
+    Route::resource('usuarios', UsuarioController::class)->only(['index', 'create', 'store', 'edit', 'update'])
+        ->parameters(['usuarios' => 'usuario'])->where(['usuario' => '[0-9]+'])
         ->middleware('can:administrar-personal');
 
     // Módulo 1 · Productos e inventario. Solo administración: crear, editar, eliminar, entradas y ajustes.

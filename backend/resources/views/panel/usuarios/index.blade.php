@@ -21,6 +21,7 @@
                         <th scope="col">Correo</th>
                         <th scope="col">Rol</th>
                         <th scope="col">Estado</th>
+                        <th scope="col">Acciones</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -31,6 +32,7 @@
                             <td>{{ $usuario->email }}</td>
                             <td>{{ config('tienda.roles.' . $usuario->role?->nombre, 'Sin rol') }}</td>
                             <td>{{ $usuario->activo ? 'Activo' : 'Inactivo' }}</td>
+                            <td><a href="{{ route('panel.usuarios.edit', $usuario) }}" class="btn btn--primario btn--chico" aria-label="Editar a {{ $usuario->name }}">Editar</a></td>
                         </tr>
                     @endforeach
                 </tbody>

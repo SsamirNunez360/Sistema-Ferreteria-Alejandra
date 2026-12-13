@@ -4,6 +4,9 @@ namespace App\Services\Nucleo;
 
 use App\Models\Role;
 use App\Models\User;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 /**
@@ -11,7 +14,47 @@ use Illuminate\Validation\ValidationException;
  */
 class ProteccionUsuarios
 {
-    public function validarCambio(User $actor, User $usuario, array $datos): void
+    public function actualizar(User $actor, int $id, array $datos): User
+    {
+        return DB::transaction(function () use ($actor, $id, $datos) {
+            $this->bloquearCambiosDePersonal($actor);
+            $usuario = User::lockForUpdate()->findOrFail($id);
+            $this->validarCambio($actor, $usuario, $datos);
+
+            $usuario->fill(Arr::except($datos, ['password']));
+            if (! empty($datos['password'])) {
+                $usuario->password = $datos['password'];
+            }
+            if (! empty($datos['password']) || ($usuario->isDirty('activo') && ! $usuario->activo)) {
+                $usuario->setRememberToken(Str::random(60));
+                $usuario->tokens()->delete();
+            }
+            $usuario->save();
+
+            return $usuario;
+        });
+    }
+
+    public function eliminar(User $actor, int $id): void
+    {
+        DB::transaction(function () use ($actor, $id) {
+            $this->bloquearCambiosDePersonal($actor);
+            $usuario = User::lockForUpdate()->findOrFail($id);
+            $this->validarEliminacion($actor, $usuario);
+            $usuario->tokens()->delete();
+            $usuario->delete();
+        });
+    }
+
+    /** Evita que dos cambios simultáneos se aprueben contando al mismo administrador. */
+    private function bloquearCambiosDePersonal(User $actor): void
+    {
+        $rol = Role::where('nombre', Role::ADMIN)->lockForUpdate()->firstOrFail();
+        $actual = User::find($actor->id);
+        abort_unless($actual?->activo && (int) $actual->role_id === (int) $rol->id, 403);
+    }
+
+    private function validarCambio(User $actor, User $usuario, array $datos): void
     {
         $esElMismo = $actor->is($usuario);
 
@@ -19,7 +62,7 @@ class ProteccionUsuarios
             $this->fallar('activo', 'No puede desactivar su propia cuenta.');
         }
 
-        if ($esElMismo && isset($datos['role_id']) && (int) $datos['role_id'] !== $usuario->role_id) {
+        if ($esElMismo && isset($datos['role_id']) && (int) $datos['role_id'] !== (int) $usuario->role_id) {
             $this->fallar('role_id', 'No puede cambiar su propio rol.');
         }
 
@@ -31,7 +74,7 @@ class ProteccionUsuarios
         }
     }
 
-    public function validarEliminacion(User $actor, User $usuario): void
+    private function validarEliminacion(User $actor, User $usuario): void
     {
         if ($actor->is($usuario)) {
             $this->fallar('id', 'No puede eliminar su propia cuenta.');
@@ -44,7 +87,7 @@ class ProteccionUsuarios
 
     private function esUltimoAdmin(User $usuario): bool
     {
-        if ($usuario->role_id !== $this->idRolAdmin() || ! $usuario->activo) {
+        if ((int) $usuario->role_id !== $this->idRolAdmin() || ! $usuario->activo) {
             return false;
         }
 

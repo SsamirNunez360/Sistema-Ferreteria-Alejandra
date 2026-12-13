@@ -15,6 +15,8 @@ class PanelController extends Controller
 {
     public function __invoke(Request $request): View
     {
+        abort_unless($request->user()->activo, 403);
+
         return view('panel.inicio', [
             'usuario' => $request->user()->load('role'),
             'pedidosNuevos' => Pedido::where('estado', 'recibido')->count(),

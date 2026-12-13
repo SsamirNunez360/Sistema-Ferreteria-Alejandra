@@ -55,23 +55,7 @@ class UsuarioController extends Controller
 
     public function update(UpdateUsuarioRequest $request, int $id): UserResource
     {
-        $usuario = User::findOrFail($id);
-        $datos = $request->validated();
-
-        $this->proteccion->validarCambio($request->user(), $usuario, $datos);
-
-        foreach (['role_id', 'name', 'username', 'email', 'activo'] as $campo) {
-            if (array_key_exists($campo, $datos)) {
-                $usuario->{$campo} = $datos[$campo];
-            }
-        }
-
-        if (! empty($datos['password'])) {
-            $usuario->password = $datos['password'];
-            $usuario->tokens()->delete();
-        }
-
-        $usuario->save();
+        $usuario = $this->proteccion->actualizar($request->user(), $id, $request->validated());
 
         return new UserResource($usuario->load('role'));
     }
@@ -81,12 +65,7 @@ class UsuarioController extends Controller
      */
     public function destroy(Request $request, int $id): JsonResponse
     {
-        $usuario = User::findOrFail($id);
-
-        $this->proteccion->validarEliminacion($request->user(), $usuario);
-
-        $usuario->tokens()->delete();
-        $usuario->delete();
+        $this->proteccion->eliminar($request->user(), $id);
 
         return response()->json(null, 204);
     }

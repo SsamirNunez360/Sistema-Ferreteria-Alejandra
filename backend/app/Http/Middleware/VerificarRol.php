@@ -16,7 +16,7 @@ class VerificarRol
     {
         $user = $request->user();
 
-        if (! $user || ! $user->loadMissing('role')->tieneRol(...$roles)) {
+        if (! $user?->activo || ! $user->loadMissing('role')->tieneRol(...$roles)) {
             $mensaje = 'No tiene permiso para esta acción.';
 
             return $request->is('api/*') || $request->expectsJson()
