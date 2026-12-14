@@ -26,7 +26,7 @@
             <h2 class="pie__titulo">Contacto</h2>
             <ul class="pie__lista">
                 @if (config('tienda.telefono'))
-                    <li><a href="tel:{{ preg_replace('/\D/', '', config('tienda.telefono')) }}">Tel. {{ config('tienda.telefono') }}</a></li>
+                    <li><a href="tel:{{ preg_replace('/[^0-9+]/', '', config('tienda.telefono')) }}">Tel. {{ config('tienda.telefono') }}</a></li>
                 @endif
                 @if (config('tienda.whatsapp'))
                     <li><a href="https://wa.me/{{ config('tienda.whatsapp') }}" target="_blank" rel="noopener">WhatsApp</a></li>

@@ -10,7 +10,7 @@
             <span class="encabezado__contacto-enlaces">
                 <a href="{{ route('tienda.consultar') }}">Consultar mi pedido</a>
                 @if (config('tienda.telefono'))
-                    <a class="encabezado__telefono" href="tel:{{ preg_replace('/\D/', '', config('tienda.telefono')) }}">Tel. {{ config('tienda.telefono') }}</a>
+                    <a class="encabezado__telefono" href="tel:{{ preg_replace('/[^0-9+]/', '', config('tienda.telefono')) }}">Tel. {{ config('tienda.telefono') }}</a>
                 @endif
                 @auth
                     <a href="{{ route('panel.inicio') }}">Panel</a>

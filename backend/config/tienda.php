@@ -8,7 +8,7 @@
 return [
     'nombre' => env('TIENDA_NOMBRE', 'Ferretería Alejandra'),
     'lema' => env('TIENDA_LEMA', 'Todo para su obra, su casa y el campo'),
-    'telefono' => env('TIENDA_TELEFONO'),
+    'telefono' => env('TIENDA_TELEFONO') ?: '+504 8961-8149',
     // Solo dígitos con código de país, por ejemplo 50499999999.
     'whatsapp' => env('TIENDA_WHATSAPP'),
     'direccion' => env('TIENDA_DIRECCION', 'Barrio la estación, Orocuina, Choluteca'),
