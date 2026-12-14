@@ -6,6 +6,11 @@
     @php
         $cliente = $cotizacion->nombreCliente();
         $telefono = preg_replace('/\D/', '', (string) $cotizacion->cliente?->telefono);
+        $whatsapp = match (true) {
+            strlen($telefono) === 8 => 'https://wa.me/504'.$telefono,
+            preg_match('/^504[0-9]{8}$/', $telefono) === 1 => 'https://wa.me/'.$telefono,
+            default => 'https://web.whatsapp.com/',
+        };
         $pdf = route('panel.cotizaciones.pdf', $cotizacion, absolute: false);
     @endphp
 
@@ -16,9 +21,9 @@
         </div>
         <div class="cabecera__acciones">
             <a href="{{ route('panel.cotizaciones.index') }}" class="btn btn--borde">← Volver</a>
-            <a href="{{ $pdf }}" class="btn btn--borde">Descargar PDF</a>
+            <a href="{{ $pdf }}" download="Cotizacion-{{ $cotizacion->numero }}.pdf" class="btn btn--borde" data-descargar-cotizacion>Descargar PDF</a>
             <a href="{{ route('panel.cotizaciones.imprimir', $cotizacion) }}" class="btn btn--borde" target="_blank" rel="noopener">Imprimir</a>
-            <a href="{{ $pdf }}" download="Cotizacion-{{ $cotizacion->numero }}.pdf" class="btn btn--whatsapp" data-compartir-cotizacion>Enviar PDF por WhatsApp</a>
+            <a href="{{ $whatsapp }}" class="btn btn--whatsapp" target="_blank" rel="noopener noreferrer" data-abrir-whatsapp>Abrir WhatsApp</a>
             @if ($cotizacion->editable())
                 <a href="{{ route('panel.ventas.create', ['cotizacion_id' => $cotizacion->id]) }}" class="btn btn--primario">Cobrar cotización</a>
                 <a href="{{ route('panel.cotizaciones.edit', $cotizacion) }}" class="btn btn--primario">Editar</a>
@@ -33,10 +38,9 @@
         </div>
     </div>
 
-    <div role="status" class="ayuda" data-estado-compartir-cotizacion></div>
-    <p class="alerta alerta--aviso" data-adjuntar-cotizacion hidden>
-        Adjunte el PDF desde <a href="{{ $telefono ? 'https://wa.me/504'.$telefono : 'https://web.whatsapp.com/' }}" target="_blank" rel="noopener noreferrer">WhatsApp</a>.
-        Si aún no lo tiene, <a href="{{ $pdf }}">descargue la cotización</a>.
+    <p class="alerta alerta--aviso" role="status" data-adjuntar-cotizacion hidden>
+        En WhatsApp, elija <strong>Adjuntar → Documento</strong> y seleccione <strong>Cotizacion-{{ $cotizacion->numero }}.pdf</strong> en sus descargas.
+        Si el archivo no aparece, pulse <strong>Descargar PDF</strong>.
     </p>
     <noscript><p class="ayuda">Descargue el PDF y adjúntelo en WhatsApp.</p></noscript>
 
